@@ -18,7 +18,7 @@ const SERVICE_ID = /^[a-z0-9]+([.-][a-z0-9]+)*$/;
 const SHA = /^[0-9a-f]{40}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 const REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
-export const RESOURCE_PROVIDER_NAMESPACE = /^[A-Z][A-Za-z0-9]*(\.[A-Z][A-Za-z0-9]*)+$/;
+export const RESOURCE_PROVIDER_NAMESPACE = /^[A-Za-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)+$/;
 // Top-level directories that are never overlays.
 const RESERVED = new Set(["descriptors", "toolchain", "scripts", "node_modules", ".specs", ".toolchain", ".github", ".git"]);
 
@@ -59,7 +59,7 @@ function directory(value, what) {
 /** Validates a resource provider namespace such as `Microsoft.KeyVault`. */
 export function resourceProviderNamespace(value, what) {
   if (typeof value !== "string" || !RESOURCE_PROVIDER_NAMESPACE.test(value))
-    throw new UserError(`${what} must be a dotted PascalCase resource provider namespace (e.g. Microsoft.KeyVault): ${JSON.stringify(value)}`);
+    throw new UserError(`${what} must be a dotted resource provider namespace of two or more alphanumeric segments (e.g. Microsoft.KeyVault): ${JSON.stringify(value)}`);
   return value;
 }
 
@@ -90,7 +90,8 @@ export function parseManifest(text) {
       throw new UserError(`${where} :api-versions must be a non-empty vector of strings`);
     if (new Set(versions).size !== versions.length) throw new UserError(`${where} :api-versions has duplicates`);
     const service = { id, repo, commit, directory: dir, additionalDirectories: extra, apiVersions: versions };
-    // Data-plane services set it; ARM services omit it and the emitter derives it from @armProviderNamespace.
+    // Data-plane services set it unless their overlay uses @@clientOption; ARM services omit it
+    // and the emitter derives it from @armProviderNamespace.
     if (e["resource-provider-namespace"] !== undefined)
       service.resourceProviderNamespace = resourceProviderNamespace(e["resource-provider-namespace"], `${where} :resource-provider-namespace`);
     return service;
@@ -101,8 +102,8 @@ export function parseManifest(text) {
 const MANIFEST_HEADER = `;; Services generated into descriptors/ (architecture section 6.1, ADR 0014).
 ;; Each entry needs an overlay <id>/client.tsp; \`npm run onboard\` writes both.
 ;; :api-versions lists the versions to publish; the scheduled bump check adds new ones.
-;; :resource-provider-namespace is required for data-plane services; ARM services omit it
-;; and the emitter derives it from @armProviderNamespace.
+;; :resource-provider-namespace is set for data-plane services unless their overlay declares it
+;; with @@clientOption; ARM services omit it and the emitter derives it from @armProviderNamespace.
 `;
 
 /** Writes manifest.edn in canonical form (entries sorted by id). */

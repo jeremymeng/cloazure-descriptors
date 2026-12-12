@@ -12,8 +12,8 @@ const manifestText = (ns) => `{:services [{:id "kv"
              ${ns === undefined ? "" : `:resource-provider-namespace ${JSON.stringify(ns)}`}
              :api-versions ["7.6"]}]}`;
 
-test("accepts dotted PascalCase resource provider namespaces", () => {
-  for (const ns of ["Microsoft.KeyVault", "Microsoft.AppConfiguration", "Dynatrace.Observability", "A.B.C1"])
+test("accepts dotted resource provider namespaces, including lowercase segments", () => {
+  for (const ns of ["Microsoft.KeyVault", "Microsoft.AppConfiguration", "Dynatrace.Observability", "A.B.C1", "microsoft.insights", "microsoft.keyVault"])
     assert.equal(parseManifest(manifestText(ns)).services[0].resourceProviderNamespace, ns);
 });
 
@@ -22,7 +22,7 @@ test("the namespace is optional", () => {
 });
 
 test("rejects malformed resource provider namespaces", () => {
-  for (const ns of ["", " Microsoft.KeyVault", "Microsoft.KeyVault ", "KeyVault", "microsoft.keyVault", "Microsoft..KeyVault", "Microsoft.Key-Vault", "Microsoft.KeyVault."])
+  for (const ns of ["", " Microsoft.KeyVault", "Microsoft.KeyVault ", "KeyVault", "insights", "1Microsoft.KeyVault", "Microsoft.1KeyVault", "Microsoft..KeyVault", "Microsoft.Key-Vault", "Microsoft.KeyVault."])
     assert.throws(() => parseManifest(manifestText(ns)), UserError, JSON.stringify(ns));
   assert.throws(
     () => parseManifest(manifestText("x").replace('"x"', "42")),
@@ -60,11 +60,12 @@ test("verify requires the descriptor namespace to match the manifest", () => {
   assert.match(namespaceErrors(dataPlane, "p", {})[0], /has no service.resource-provider-namespace/);
 });
 
-test("verify requires a valid derived namespace when the manifest has none", () => {
+test("verify requires a valid namespace from the overlay or ARM spec when the manifest has none", () => {
   const arm = {};
   const d = (ns) => ({ service: { "resource-provider-namespace": ns } });
   assert.deepEqual(namespaceErrors(arm, "p", d("Microsoft.Resources")), []);
+  assert.deepEqual(namespaceErrors(arm, "p", d("microsoft.insights")), []);
   assert.match(namespaceErrors(arm, "p", { service: {} })[0], /has no/);
-  assert.match(namespaceErrors(arm, "p", d("microsoft.resources"))[0], /invalid/);
+  assert.match(namespaceErrors(arm, "p", d("Microsoft.Key-Vault"))[0], /invalid/);
   assert.match(namespaceErrors(arm, "p", d(""))[0], /invalid/);
 });

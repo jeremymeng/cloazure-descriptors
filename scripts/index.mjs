@@ -29,7 +29,7 @@ export const writeIndex = (manifest) => writeFileSync(INDEX, buildIndex(manifest
 
 /**
  * Every descriptor needs a valid service.resource-provider-namespace: the manifest's
- * value when it sets one (data plane), else the emitter's @armProviderNamespace (ARM).
+ * value when it sets one, else the overlay's @@clientOption or the spec's @armProviderNamespace.
  */
 export function namespaceErrors(service, path, descriptor) {
   const have = descriptor.service?.["resource-provider-namespace"];

@@ -114,16 +114,26 @@ Every descriptor has `service.resource-provider-namespace` (e.g.
 `Microsoft.KeyVault`), which cloazure records as `azure.resource_provider.namespace`.
 It comes from exactly one source:
 
-- data-plane services: `:resource-provider-namespace` in the manifest entry
-  (`--resource-provider-namespace` for `onboard`), passed to the emitter as the
-  `resource-provider-namespace` option;
+- data-plane services, usually: `:resource-provider-namespace` in the manifest
+  entry (`--resource-provider-namespace` for `onboard`), passed to the emitter as
+  the `resource-provider-namespace` option;
+- data-plane services, alternatively: the overlay `<id>/client.tsp`, e.g.
+
+  ```tsp
+  #suppress "@azure-tools/typespec-client-generator-core/client-option" "cloazure resource provider namespace"
+  @@clientOption(KeyVault, "resource-provider-namespace", "Microsoft.KeyVault", "clojure");
+  ```
+
+  with no manifest key;
 - ARM services: the spec's `@armProviderNamespace`, copied verbatim by the
   emitter; the manifest entry omits the key.
 
 The emitter fails (`@cloazure/typespec-emitter/resource-provider-namespace`) when
-both sources or neither are present. Values must match
-`^[A-Z][A-Za-z0-9]*(\.[A-Z][A-Za-z0-9]*)+$`: dot-separated PascalCase segments,
-at least two, with no `Microsoft.` requirement. `manifest.edn` loading checks the
+more than one source or none is present. Values must match
+`^[A-Za-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)+$`: at least two dot-separated
+alphanumeric segments, each starting with a letter (so `microsoft.insights` is
+fine, `Microsoft.Key-Vault` and `KeyVault` aren't), with no `Microsoft.`
+requirement. `manifest.edn` loading checks the
 pattern when the key is set; `npm run verify` checks that every descriptor has a
 valid value equal to the manifest's when the manifest sets one. `bump` and
 `onboard` keep the key when they rewrite the manifest.
