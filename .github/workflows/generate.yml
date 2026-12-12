@@ -35,6 +35,9 @@ jobs:
       - name: Unit tests
         run: npm test
       - name: Verify layout, descriptors and index.json
+        id: verify
+        # Regeneration still runs, so a stale commit gets its outputs uploaded below.
+        continue-on-error: true
         run: npm run verify
       - run: npm ci --no-audit --no-fund
       - name: Cache the packed emitter
@@ -44,12 +47,31 @@ jobs:
           key: emitter-${{ hashFiles('toolchain/emitter.edn') }}
       - name: Regenerate
         run: npm run generate
+      - name: Check for regeneration changes
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload regenerated outputs
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: regenerated-descriptors
+          path: |
+            descriptors/
+            index.json
       - name: Regeneration must not change the committed files
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git status --porcelain
             git --no-pager diff --stat
             git --no-pager diff -- index.json manifest.edn
-            echo "::error::Regenerated output differs from the commit; run 'npm ci && npm run generate' and commit the result."
+            echo "::error::Regenerated output differs from the commit; run 'npm ci && npm run generate' and commit the result, or take it from this run's regenerated-descriptors artifact."
             exit 1
           fi
+      - name: Verify must pass
+        if: steps.verify.outcome == 'failure'
+        run: |
+          echo "::error::npm run verify failed; see the Verify step."
+          exit 1

@@ -150,7 +150,11 @@ Keys are sorted, so the index changes only when a descriptor does.
 - **generate** (PRs touching the manifest, overlays, toolchain, scripts or
   output; pushes to `main`): `npm test`, `npm run verify`, then a full regeneration that must
   leave the checkout unchanged. A PR that changes inputs must commit the
-  regenerated output.
+  regenerated output. When regeneration changes files, the run uploads
+  `descriptors/` and `index.json` as the `regenerated-descriptors` artifact, so
+  contributors who can't build the emitter locally (e.g. behind an npm feed
+  missing a pinned package) can `gh run download <run-id> -n regenerated-descriptors`
+  and commit the result. The job still fails on the diff, and on a failed verify.
 - **bump** (weekly and on demand): moves each service to the latest spec commit
   touching its directory, runs `npm run generate -- --add-versions`, and opens or
   updates a PR from `bump/specs`. It warns when cloazure's `emitter/` has moved
