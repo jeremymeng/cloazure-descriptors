@@ -1,0 +1,3 @@
+# Descriptors, index.json sha256 values and overlay git blob SHAs depend on exact bytes.
+* text=auto eol=lf
+*.tgz binary

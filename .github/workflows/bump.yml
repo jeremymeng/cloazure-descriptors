@@ -1,0 +1,71 @@
+# Scheduled bump check (architecture section 6.1): moves each service to the latest
+# spec commit touching its directory, adds newly declared api-versions, regenerates
+# and opens (or updates) a PR from the bump/specs branch.
+#
+# PRs opened with the default GITHUB_TOKEN don't trigger other workflows, so the
+# generate check won't run on them. Set a BUMP_TOKEN secret (a fine-grained token
+# with contents and pull-requests write on this repository) to have it run.
+name: bump
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: bump
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.BUMP_TOKEN || github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Cache the packed emitter
+        uses: actions/cache@v4
+        with:
+          path: .toolchain/cloazure-typespec-emitter-*
+          key: emitter-${{ hashFiles('toolchain/emitter.edn') }}
+      - name: Bump spec commits
+        run: npm run bump
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BUMP_SUMMARY: ${{ runner.temp }}/bump.md
+      - name: Regenerate and add new api-versions
+        run: npm run generate -- --add-versions
+        env:
+          BUMP_SUMMARY: ${{ runner.temp }}/bump.md
+      - name: Open or update the bump PR
+        env:
+          GH_TOKEN: ${{ secrets.BUMP_TOKEN || github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Everything is up to date." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch=bump/specs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add -A
+          git commit -q -m "Bump spec commits and api-versions ($(date -u +%Y-%m-%d))"
+          git push --force origin "$branch"
+          {
+            echo "Automated bump check. Review the descriptor diff before merging."
+            echo
+            cat "$RUNNER_TEMP/bump.md"
+          } > "$RUNNER_TEMP/body.md"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$branch" --title "Bump spec commits and api-versions" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"
+          fi

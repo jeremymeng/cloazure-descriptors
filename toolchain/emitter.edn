@@ -1,0 +1,6 @@
+;; The cloazure commit whose emitter/ compiles every descriptor (ADR 0014 decision 4).
+;; The generator builds and packs it and installs the tarball into the root node_modules
+;; after `npm ci`. Bumping :commit regenerates every service in one PR.
+{:repo "jeremymeng/cloazure"
+ :commit "f63b2cf6c51a768e9d81ec74e9c777edf6eca042"
+ :directory "emitter"}

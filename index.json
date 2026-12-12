@@ -1,0 +1,77 @@
+{
+  "index-version": 1,
+  "services": {
+    "appconfig": {
+      "api-versions": {
+        "2023-11-01": {
+          "path": "descriptors/appconfig/2023-11-01.json",
+          "sha256": "4abdc58cdbf9d3fd4ccec8e5ffef8222ed711e373ba94bc39e127920d4469ebc"
+        },
+        "2024-09-01": {
+          "path": "descriptors/appconfig/2024-09-01.json",
+          "sha256": "5f92ebbaf794b3eeaf675517d1a61dcb14a7bf3ed7a8037e953ceebde7daa584"
+        },
+        "2026-04-01": {
+          "path": "descriptors/appconfig/2026-04-01.json",
+          "sha256": "b0c6e5badd61e62b135e0e869713126a3ab899d9d199531c6e22bee4a1deb451"
+        },
+        "2026-05-01-preview": {
+          "path": "descriptors/appconfig/2026-05-01-preview.json",
+          "sha256": "9ae27d98d644d13c35c9e82a024dc6af6de72b98c143ae71a1069d9bea80c76d"
+        }
+      }
+    },
+    "arm.resources": {
+      "api-versions": {
+        "2025-04-01": {
+          "path": "descriptors/arm.resources/2025-04-01.json",
+          "sha256": "fa7be0872312e6a67309538d45e08e13701aaf1153024ef3b73da11eaa62e7ca"
+        }
+      }
+    },
+    "keyvault.secrets": {
+      "api-versions": {
+        "2025-06-01-preview": {
+          "path": "descriptors/keyvault.secrets/2025-06-01-preview.json",
+          "sha256": "7e5bf60786b7559555178c354ebd412045cbef7703dd0d9d869cd7f7d2da8c35"
+        },
+        "2025-07-01": {
+          "path": "descriptors/keyvault.secrets/2025-07-01.json",
+          "sha256": "a053c62983f53df1c2d2b1ebdd6e5bcde321f086ab360ca82a8d6c16adc808d9"
+        },
+        "2026-01-01-preview": {
+          "path": "descriptors/keyvault.secrets/2026-01-01-preview.json",
+          "sha256": "57513aed4fd93b2062e383d7cbfba49696d409a44674837cdd9cce5382c38ca3"
+        },
+        "2026-03-01-preview": {
+          "path": "descriptors/keyvault.secrets/2026-03-01-preview.json",
+          "sha256": "26e61afa686a08eac487ebef5d5902cc19b2fc41eba06b1a46dff036e2428429"
+        },
+        "2026-04-01": {
+          "path": "descriptors/keyvault.secrets/2026-04-01.json",
+          "sha256": "6b53fa8fe1dea7915537b932b1962dc843070d9d7d20c6a8dbbe966309670915"
+        },
+        "2026-05-01-preview": {
+          "path": "descriptors/keyvault.secrets/2026-05-01-preview.json",
+          "sha256": "8d6bc48088c0c3747e244a5dc0d11aa8585f5c4e136ff06410d82f3f5f5884a7"
+        },
+        "2026-07-01-preview": {
+          "path": "descriptors/keyvault.secrets/2026-07-01-preview.json",
+          "sha256": "9792f9f80af346ac535434a8789f0e3085205a45bef61693dd570ac982e733fd"
+        },
+        "7.5": {
+          "path": "descriptors/keyvault.secrets/7.5.json",
+          "sha256": "20879736570f996c7067b6a1fdd9565d0aa96075d296893375f20b5f6db3353d"
+        },
+        "7.6": {
+          "path": "descriptors/keyvault.secrets/7.6.json",
+          "sha256": "1b54800b804a7cc3d8fbd2f3041cf75333b06c7499680012ed9ddf190fe9e645"
+        },
+        "7.6-preview.2": {
+          "path": "descriptors/keyvault.secrets/7.6-preview.2.json",
+          "sha256": "012e448057cbc116b14b435ce47edc0bcc55fdedd04bba00190cc81d9de03f5c"
+        }
+      }
+    }
+  }
+}

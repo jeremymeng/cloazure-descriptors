@@ -1,0 +1,5 @@
+node_modules/
+# Sparse spec checkouts and emitter builds made by the generator (ADR 0014).
+.specs/
+.toolchain/
+.tsp-output/
