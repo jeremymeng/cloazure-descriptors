@@ -27,7 +27,7 @@ jobs:
           token: ${{ secrets.BUMP_TOKEN || github.token }}
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Cache the packed emitter

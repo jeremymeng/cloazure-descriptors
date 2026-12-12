@@ -51,7 +51,7 @@ libraries.
 
 ## Generating
 
-Needs Node 20+, npm and git.
+Needs npm and git, and Node 22+ to install and use the pinned toolchain (as cloazure's `.tsp` loading does). Development and CI use Node 24.
 
 ```sh
 npm ci              # the pinned toolchain
