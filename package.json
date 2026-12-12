@@ -6,11 +6,12 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "verify": "node scripts/verify.mjs",
+    "test": "node --test \"scripts/**/*.test.mjs\"",
     "onboard": "node scripts/onboard.mjs",
     "bump": "node scripts/bump.mjs",
     "build-emitter": "node scripts/build-emitter.mjs"

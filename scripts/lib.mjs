@@ -18,6 +18,7 @@ const SERVICE_ID = /^[a-z0-9]+([.-][a-z0-9]+)*$/;
 const SHA = /^[0-9a-f]{40}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 const REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+export const RESOURCE_PROVIDER_NAMESPACE = /^[A-Za-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)+$/;
 // Top-level directories that are never overlays.
 const RESERVED = new Set(["descriptors", "toolchain", "scripts", "node_modules", ".specs", ".toolchain", ".github", ".git"]);
 
@@ -55,9 +56,19 @@ function directory(value, what) {
   return value;
 }
 
+/** Validates a resource provider namespace such as `Microsoft.KeyVault`. */
+export function resourceProviderNamespace(value, what) {
+  if (typeof value !== "string" || !RESOURCE_PROVIDER_NAMESPACE.test(value))
+    throw new UserError(`${what} must be a dotted resource provider namespace of two or more alphanumeric segments (e.g. Microsoft.KeyVault): ${JSON.stringify(value)}`);
+  return value;
+}
+
 /** Reads and validates manifest.edn into plain objects. */
-export function loadManifest() {
-  const data = readEdn(readFileSync(MANIFEST, "utf8"), "manifest.edn");
+export const loadManifest = () => parseManifest(readFileSync(MANIFEST, "utf8"));
+
+/** Parses and validates manifest.edn text into plain objects. */
+export function parseManifest(text) {
+  const data = readEdn(text, "manifest.edn");
   if (!data || !Array.isArray(data.services)) throw new UserError("manifest.edn must be a map with a :services vector");
   const seen = new Set();
   const services = data.services.map((e, n) => {
@@ -78,7 +89,12 @@ export function loadManifest() {
     if (!Array.isArray(versions) || !versions.length || versions.some((v) => typeof v !== "string" || !v))
       throw new UserError(`${where} :api-versions must be a non-empty vector of strings`);
     if (new Set(versions).size !== versions.length) throw new UserError(`${where} :api-versions has duplicates`);
-    return { id, repo, commit, directory: dir, additionalDirectories: extra, apiVersions: versions };
+    const service = { id, repo, commit, directory: dir, additionalDirectories: extra, apiVersions: versions };
+    // Data-plane services set it unless their overlay uses @@clientOption; ARM services omit it
+    // and the emitter derives it from @armProviderNamespace.
+    if (e["resource-provider-namespace"] !== undefined)
+      service.resourceProviderNamespace = resourceProviderNamespace(e["resource-provider-namespace"], `${where} :resource-provider-namespace`);
+    return service;
   });
   return { services };
 }
@@ -86,10 +102,15 @@ export function loadManifest() {
 const MANIFEST_HEADER = `;; Services generated into descriptors/ (architecture section 6.1, ADR 0014).
 ;; Each entry needs an overlay <id>/client.tsp; \`npm run onboard\` writes both.
 ;; :api-versions lists the versions to publish; the scheduled bump check adds new ones.
+;; :resource-provider-namespace is set for data-plane services unless their overlay declares it
+;; with @@clientOption; ARM services omit it and the emitter derives it from @armProviderNamespace.
 `;
 
 /** Writes manifest.edn in canonical form (entries sorted by id). */
-export function writeManifest({ services }) {
+export const writeManifest = (manifest) => writeFileSync(MANIFEST, formatManifest(manifest));
+
+/** manifest.edn text in canonical form (entries sorted by id). */
+export function formatManifest({ services }) {
   const entries = [...services]
     .sort((a, b) => a.id.localeCompare(b.id))
     .map((s) => ({
@@ -101,9 +122,10 @@ export function writeManifest({ services }) {
         directory: s.directory,
         "additional-directories": s.additionalDirectories?.length ? s.additionalDirectories : undefined,
       },
+      "resource-provider-namespace": s.resourceProviderNamespace,
       "api-versions": s.apiVersions,
     }));
-  writeFileSync(MANIFEST, `${MANIFEST_HEADER}${printEdn({ services: entries })}\n`);
+  return `${MANIFEST_HEADER}${printEdn({ services: entries })}\n`;
 }
 
 /** Reads toolchain/emitter.edn: the cloazure commit the emitter is built from and its packed sha256. */

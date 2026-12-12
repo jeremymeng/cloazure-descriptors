@@ -1,7 +1,7 @@
 // Index and consistency checks that need no Node toolchain: `npm run verify`.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { checkLayout, DESCRIPTORS, gitBlob, INDEX, loadManifest, log, sha256, UserError } from "./lib.mjs";
+import { checkLayout, DESCRIPTORS, gitBlob, INDEX, loadManifest, log, RESOURCE_PROVIDER_NAMESPACE, sha256, UserError } from "./lib.mjs";
 
 export const INDEX_VERSION = 1;
 
@@ -26,6 +26,20 @@ export function buildIndex(manifest) {
 }
 
 export const writeIndex = (manifest) => writeFileSync(INDEX, buildIndex(manifest));
+
+/**
+ * Every descriptor needs a valid service.resource-provider-namespace: the manifest's
+ * value when it sets one, else the overlay's @@clientOption or the spec's @armProviderNamespace.
+ */
+export function namespaceErrors(service, path, descriptor) {
+  const have = descriptor.service?.["resource-provider-namespace"];
+  if (have === undefined) return [`${path} has no service.resource-provider-namespace`];
+  if (typeof have !== "string" || !RESOURCE_PROVIDER_NAMESPACE.test(have))
+    return [`${path} has an invalid service.resource-provider-namespace ${JSON.stringify(have)}`];
+  const want = service.resourceProviderNamespace;
+  if (want !== undefined && have !== want) return [`${path} has resource-provider-namespace ${have}, manifest says ${want}`];
+  return [];
+}
 
 /** Fails when the layout, descriptors/ and index.json disagree with manifest.edn. */
 export function verify(manifest = loadManifest()) {
@@ -58,6 +72,7 @@ export function verify(manifest = loadManifest()) {
       };
       for (const k of Object.keys(want))
         if (want[k] !== have[k]) errors.push(`descriptors/${s.id}/${v}.json has ${k} ${have[k]}, manifest says ${want[k]}`);
+      errors.push(...namespaceErrors(s, `descriptors/${s.id}/${v}.json`, d));
       if (p.overlay?.path !== `${s.id}/client.tsp`)
         errors.push(`descriptors/${s.id}/${v}.json provenance.overlay.path is ${p.overlay?.path}`);
       else if (p.overlay["git-blob"] !== gitBlob(p.overlay.path))

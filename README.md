@@ -8,7 +8,7 @@ toolchain that compiles them. See cloazure's
 [ADR 0014](https://github.com/jeremymeng/cloazure/blob/main/docs/adr/0014-client-customization-overlays.md).
 
 ```
-manifest.edn                 ; services: id, spec repo/commit/directory, api-versions
+manifest.edn                 ; services: id, spec repo/commit/directory, resource-provider-namespace, api-versions
 <service-id>/client.tsp      ; overlay: the compile entrypoint for that service (ADR 0014)
 tspconfig.yaml               ; shared, emitter-agnostic settings, passed with --config
 package.json                 ; pinned TypeSpec toolchain (exact versions) ...
@@ -51,12 +51,13 @@ libraries.
 
 ## Generating
 
-Needs Node 20+, npm and git.
+Needs npm and git, and Node 22+ to install and use the pinned toolchain (as cloazure's `.tsp` loading does). Development and CI use Node 24.
 
 ```sh
 npm ci              # the pinned toolchain
 npm run generate    # rebuild descriptors/** and index.json
 npm run verify      # checks only; needs no node_modules
+npm test            # unit tests for the scripts; needs no node_modules
 ```
 
 `npm run generate [-- --only <id>[,<id>...]]`:
@@ -70,8 +71,9 @@ npm run verify      # checks only; needs no node_modules
 3. Makes `.specs/` a sparse (cone), blobless, depth-1 checkout of each spec commit
    with the services' directories. It fails if `.specs/node_modules` exists.
 4. Runs `tsp compile <id>/client.tsp --config tspconfig.yaml --emit @cloazure/typespec-emitter`
-   with `api-version=all`, the manifest's spec fields and the overlay's path and
-   git blob SHA as emitter options.
+   with `api-version=all`, the manifest's spec fields, its
+   `:resource-provider-namespace` when set, and the overlay's path and git blob
+   SHA as emitter options.
 5. Writes the manifest's api-versions to `descriptors/<id>/`, removes everything
    else there, and rewrites `index.json`.
 
@@ -93,7 +95,8 @@ here needs the SHA-256 id; `git hash-object` in any SHA-1 repository, or
 
 ```sh
 npm run onboard -- --id keyvault.keys --directory specification/keyvault/data-plane/Keys \
-  --api-versions 7.5,7.6 [--repo Azure/azure-rest-api-specs] [--commit <sha>]
+  --api-versions 7.5,7.6 --resource-provider-namespace Microsoft.KeyVault \
+  [--repo Azure/azure-rest-api-specs] [--commit <sha>]
 npm run generate
 ```
 
@@ -104,6 +107,36 @@ TCGC augment decorators scoped to `"clojure"`, e.g.
 `@@clientName(KeyVault.getSecrets, "list-secrets", "clojure");`. A spec whose
 relative imports leave its directory needs
 `:additional-directories ["specification/..."]` under `:spec`.
+
+### Resource provider namespace
+
+Every descriptor has `service.resource-provider-namespace` (e.g.
+`Microsoft.KeyVault`), which cloazure records as `azure.resource_provider.namespace`.
+It comes from exactly one source:
+
+- data-plane services, usually: `:resource-provider-namespace` in the manifest
+  entry (`--resource-provider-namespace` for `onboard`), passed to the emitter as
+  the `resource-provider-namespace` option;
+- data-plane services, alternatively: the overlay `<id>/client.tsp`, e.g.
+
+  ```tsp
+  #suppress "@azure-tools/typespec-client-generator-core/client-option" "cloazure resource provider namespace"
+  @@clientOption(KeyVault, "resource-provider-namespace", "Microsoft.KeyVault", "clojure");
+  ```
+
+  with no manifest key;
+- ARM services: the spec's `@armProviderNamespace`, copied verbatim by the
+  emitter; the manifest entry omits the key.
+
+The emitter fails (`@cloazure/typespec-emitter/resource-provider-namespace`) when
+more than one source or none is present. Values must match
+`^[A-Za-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)+$`: at least two dot-separated
+alphanumeric segments, each starting with a letter (so `microsoft.insights` is
+fine, `Microsoft.Key-Vault` and `KeyVault` aren't), with no `Microsoft.`
+requirement. `manifest.edn` loading checks the
+pattern when the key is set; `npm run verify` checks that every descriptor has a
+valid value equal to the manifest's when the manifest sets one. `bump` and
+`onboard` keep the key when they rewrite the manifest.
 
 ## `index.json`
 
@@ -125,9 +158,13 @@ Keys are sorted, so the index changes only when a descriptor does.
 ## Workflows
 
 - **generate** (PRs touching the manifest, overlays, toolchain, scripts or
-  output; pushes to `main`): `npm run verify`, then a full regeneration that must
+  output; pushes to `main`): `npm test`, `npm run verify`, then a full regeneration that must
   leave the checkout unchanged. A PR that changes inputs must commit the
-  regenerated output.
+  regenerated output. When regeneration changes files, the run uploads
+  `descriptors/` and `index.json` as the `regenerated-descriptors` artifact, so
+  contributors who can't build the emitter locally (e.g. behind an npm feed
+  missing a pinned package) can `gh run download <run-id> -n regenerated-descriptors`
+  and commit the result. The job still fails on the diff, and on a failed verify.
 - **bump** (weekly and on demand): moves each service to the latest spec commit
   touching its directory, runs `npm run generate -- --add-versions`, and opens or
   updates a PR from `bump/specs`. It warns when cloazure's `emitter/` has moved
