@@ -1,0 +1,4 @@
+# Shared, emitter-agnostic settings for every overlay (ADR 0014 decision 5).
+# The generator passes this file with --config and all emitter options with --option;
+# per-service tspconfig.yaml files are not allowed, and the specs' own are never read.
+output-dir: "{project-root}/.tsp-output"

@@ -1,0 +1,21 @@
+;; Services generated into descriptors/ (architecture section 6.1, ADR 0014).
+;; Each entry needs an overlay <id>/client.tsp; `npm run onboard` writes both.
+;; :api-versions lists the versions to publish; the scheduled bump check adds new ones.
+{:services [{:id "appconfig"
+             :source :typespec
+             :spec {:repo "Azure/azure-rest-api-specs"
+                    :commit "99aa1b09f5ef59e56dedd40d56a1c76c756afcb5"
+                    :directory "specification/appconfiguration/data-plane/AppConfiguration"}
+             :api-versions ["2023-11-01" "2024-09-01" "2026-04-01" "2026-05-01-preview"]}
+            {:id "arm.resources"
+             :source :typespec
+             :spec {:repo "Azure/azure-rest-api-specs"
+                    :commit "99aa1b09f5ef59e56dedd40d56a1c76c756afcb5"
+                    :directory "specification/resources/resource-manager/Microsoft.Resources/resources"}
+             :api-versions ["2025-04-01"]}
+            {:id "keyvault.secrets"
+             :source :typespec
+             :spec {:repo "Azure/azure-rest-api-specs"
+                    :commit "99aa1b09f5ef59e56dedd40d56a1c76c756afcb5"
+                    :directory "specification/keyvault/data-plane/Secrets"}
+             :api-versions ["7.5" "7.6-preview.2" "7.6" "2025-06-01-preview" "2025-07-01" "2026-01-01-preview" "2026-03-01-preview" "2026-04-01" "2026-05-01-preview" "2026-07-01-preview"]}]}

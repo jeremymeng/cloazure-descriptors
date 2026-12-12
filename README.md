@@ -1,0 +1,144 @@
+# cloazure-descriptors
+
+Generated [cloazure](https://github.com/jeremymeng/cloazure) service descriptors,
+the per-service overlays they are compiled from, and the pinned TypeSpec
+toolchain that compiles them. See cloazure's
+[architecture section 6.1](https://github.com/jeremymeng/cloazure/blob/main/docs/architecture.md),
+[descriptor spec](https://github.com/jeremymeng/cloazure/blob/main/docs/descriptor-spec.md) and
+[ADR 0014](https://github.com/jeremymeng/cloazure/blob/main/docs/adr/0014-client-customization-overlays.md).
+
+```
+manifest.edn                 ; services: id, spec repo/commit/directory, api-versions
+<service-id>/client.tsp      ; overlay: the compile entrypoint for that service (ADR 0014)
+tspconfig.yaml               ; shared, emitter-agnostic settings, passed with --config
+package.json                 ; pinned TypeSpec toolchain (exact versions) ...
+package-lock.json            ; ... and its lockfile; npm ci at the root installs it
+toolchain/emitter.edn        ; cloazure repo + commit whose emitter/ is built and used
+descriptors/<id>/<v>.json    ; generated, one per service and api-version
+index.json                   ; catalog with sha256 per descriptor
+scripts/                     ; generator, checks, onboarding and bump tools
+.specs/  .toolchain/         ; gitignored: sparse spec checkouts and emitter builds
+```
+
+Releases are tags `<year>.<month>.<n>` (e.g. `2026.12.0`). A descriptor's
+`provenance` records the spec repo, commit and directory, the compiler, TCGC
+and emitter versions, and its overlay's path and git blob SHA. The descriptors
+commit is never recorded: it is the tag or SHA you resolve, so descriptors whose
+inputs didn't change stay byte-identical across commits.
+
+## Using the pinned toolchain (W3.6)
+
+Direct `.tsp` loading in cloazure (architecture section 6.3) uses this toolchain,
+never the specs repo's. At a tag or SHA it needs:
+
+- `package.json` and `package-lock.json`: run `npm ci` with them in a directory of
+  its own; they pin only public npm packages.
+- `toolchain/emitter.edn`: `{:repo :commit :directory}` of the emitter. Build it
+  with `npm ci && npm run build` in that directory at that commit, pack it, and
+  `npm install --no-save <tarball>` into the same `node_modules` after `npm ci`.
+  Each GitHub release also attaches the packed emitter
+  (`cloazure-typespec-emitter-<commit>.tgz`) with its sha256 in the notes.
+- The spec directory below that `node_modules`, so library imports walk up to it,
+  and nothing installed inside the spec directory.
+
+The emitter tarball is installed after `npm ci` rather than recorded in the
+lockfile (the choice ADR 0014 decision 4 left to W3b.1), so the lockfile stays
+installable anywhere and the emitter is identified by its cloazure commit.
+npm fails the install when the emitter's peer ranges don't accept the pinned
+libraries.
+
+## Generating
+
+Needs Node 20+, npm and git.
+
+```sh
+npm ci              # the pinned toolchain
+npm run generate    # rebuild descriptors/** and index.json
+npm run verify      # checks only; needs no node_modules
+```
+
+`npm run generate [-- --only <id>[,<id>...]]`:
+
+1. Checks the layout: every manifest entry has an overlay `<id>/client.tsp`, every
+   overlay has an entry, and each overlay imports exactly
+   `../.specs/<spec-directory>/client.tsp` or `.../main.tsp`. Any mismatch fails.
+2. Builds the emitter at the commit in `toolchain/emitter.edn` (a sparse checkout
+   under `.toolchain/`, `npm ci`, `npm run build`, `npm pack`) once per commit and
+   installs it into the root `node_modules`.
+3. Makes `.specs/` a sparse (cone), blobless, depth-1 checkout of each spec commit
+   with the services' directories. It fails if `.specs/node_modules` exists.
+4. Runs `tsp compile <id>/client.tsp --config tspconfig.yaml --emit @cloazure/typespec-emitter`
+   with `api-version=all`, the manifest's spec fields and the overlay's path and
+   git blob SHA as emitter options.
+5. Writes the manifest's api-versions to `descriptors/<id>/`, removes everything
+   else there, and rewrites `index.json`.
+
+Warnings, never failures:
+
+- an overlay imports `main.tsp` but the spec has a `client.tsp` at the pinned
+  commit (switch the import);
+- the spec declares api-versions that `manifest.edn` doesn't list;
+- the root toolchain's versions differ from the emitter's own lockfile at the
+  pinned commit (toolchain drift).
+
+The overlay git blob SHA is the SHA-1 `git hash-object` id of the overlay's
+committed (LF) bytes, as the descriptor contract requires 40-hex SHA-1 ids.
+This repository uses git's SHA-256 object format, so `git log --find-object`
+here needs the SHA-256 id; `git hash-object` in any SHA-1 repository, or
+`scripts/lib.mjs` `gitBlob`, reproduces the recorded value.
+
+## Adding a service
+
+```sh
+npm run onboard -- --id keyvault.keys --directory specification/keyvault/data-plane/Keys \
+  --api-versions 7.5,7.6 [--repo Azure/azure-rest-api-specs] [--commit <sha>]
+npm run generate
+```
+
+`onboard` adds the manifest entry (`--commit` defaults to the latest commit
+touching the directory) and a stub overlay that imports the spec's `client.tsp`,
+or `main.tsp` if it has none. Customize names and visibility in the overlay with
+TCGC augment decorators scoped to `"clojure"`, e.g.
+`@@clientName(KeyVault.getSecrets, "list-secrets", "clojure");`. A spec whose
+relative imports leave its directory needs
+`:additional-directories ["specification/..."]` under `:spec`.
+
+## `index.json`
+
+```json
+{
+  "index-version": 1,
+  "services": {
+    "keyvault.secrets": {
+      "api-versions": {
+        "7.5": { "path": "descriptors/keyvault.secrets/7.5.json", "sha256": "<hex of the file bytes>" }
+      }
+    }
+  }
+}
+```
+
+Keys are sorted, so the index changes only when a descriptor does.
+
+## Workflows
+
+- **generate** (PRs touching the manifest, overlays, toolchain, scripts or
+  output; pushes to `main`): `npm run verify`, then a full regeneration that must
+  leave the checkout unchanged. A PR that changes inputs must commit the
+  regenerated output.
+- **bump** (weekly and on demand): moves each service to the latest spec commit
+  touching its directory, runs `npm run generate -- --add-versions`, and opens or
+  updates a PR from `bump/specs`. It warns when cloazure's `emitter/` has moved
+  past `toolchain/emitter.edn`; emitter bumps are manual PRs that regenerate
+  everything.
+- **release** (run on `main`, or push a tag): regenerates to prove the commit is
+  reproducible, then creates the tag (by default the next `<year>.<month>.<n>`)
+  and a GitHub release with `index.json` and the packed emitter.
+
+Repository settings these need:
+
+- Settings → Actions → General → Workflow permissions: allow GitHub Actions to
+  create and approve pull requests (for **bump**).
+- Optional `BUMP_TOKEN` secret (fine-grained token with contents and
+  pull-requests write on this repository): PRs opened with the default token
+  don't trigger **generate**, so without it bump PRs get no check run.

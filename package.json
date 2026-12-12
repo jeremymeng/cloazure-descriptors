@@ -1,0 +1,32 @@
+{
+  "name": "cloazure-descriptors",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Generated cloazure service descriptors and the pinned TypeSpec toolchain that compiles them (ADR 0014).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "verify": "node scripts/verify.mjs",
+    "onboard": "node scripts/onboard.mjs",
+    "bump": "node scripts/bump.mjs",
+    "build-emitter": "node scripts/build-emitter.mjs"
+  },
+  "dependencies": {
+    "@azure-tools/typespec-azure-core": "0.74.0",
+    "@azure-tools/typespec-azure-resource-manager": "0.74.0",
+    "@azure-tools/typespec-client-generator-core": "0.74.0",
+    "@typespec/compiler": "1.18.0",
+    "@typespec/events": "0.88.0",
+    "@typespec/http": "1.18.0",
+    "@typespec/openapi": "1.18.0",
+    "@typespec/rest": "0.88.0",
+    "@typespec/sse": "0.88.0",
+    "@typespec/streams": "0.88.0",
+    "@typespec/versioning": "0.88.0",
+    "@typespec/xml": "0.88.0"
+  }
+}

@@ -1,0 +1,76 @@
+# Releases are git tags named <year>.<month>.<n>, e.g. 2026.12.0 (architecture section 6.1).
+# Either run this workflow on main (it picks the next tag for the current month unless
+# `version` is given) or push a tag; both regenerate to prove the tagged commit is
+# reproducible, then publish a GitHub release with index.json and the packed emitter.
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Tag to create, e.g. 2026.12.0 (default - the next one for the current month)
+        required: false
+  push:
+    tags:
+      - "[0-9][0-9][0-9][0-9].[0-9]*.[0-9]*"
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Choose the tag
+        id: tag
+        env:
+          INPUT: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            if [ "$GITHUB_REF" != refs/heads/main ]; then echo "::error::Run releases from main."; exit 1; fi
+            tag="$INPUT"
+            if [ -z "$tag" ]; then
+              prefix="$(date -u +%Y).$(date -u +%-m)"
+              last=$(git tag -l "$prefix.*" | sed "s/^$prefix\.//" | grep -E '^[0-9]+$' | sort -n | tail -1)
+              tag="$prefix.$(( ${last:--1} + 1 ))"
+            fi
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then echo "::error::Tag $tag exists."; exit 1; fi
+          fi
+          if ! echo "$tag" | grep -Eq '^[0-9]{4}\.([1-9]|1[0-2])\.(0|[1-9][0-9]*)$'; then
+            echo "::error::Tag $tag is not <year>.<month>.<n>."; exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm run verify
+      - run: npm ci --no-audit --no-fund
+      - name: Cache the packed emitter
+        uses: actions/cache@v4
+        with:
+          path: .toolchain/cloazure-typespec-emitter-*
+          key: emitter-${{ hashFiles('toolchain/emitter.edn') }}
+      - name: Regeneration must reproduce the release commit
+        run: |
+          npm run generate
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --porcelain
+            echo "::error::Regenerated output differs from $GITHUB_SHA; not releasing."
+            exit 1
+          fi
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          tarball=$(npm run --silent build-emitter | tail -n 1)
+          node scripts/release-notes.mjs "$TAG" "$tarball" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" "$tarball" index.json

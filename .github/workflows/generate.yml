@@ -1,0 +1,53 @@
+# Regenerates every service from manifest.edn, the overlays and the pinned toolchain,
+# and fails if the result differs from what the PR commits (architecture section 6.1).
+# Run `npm ci && npm run generate` locally and commit the output.
+name: generate
+
+on:
+  pull_request:
+    paths:
+      - manifest.edn
+      - "*/client.tsp"
+      - tspconfig.yaml
+      - package.json
+      - package-lock.json
+      - toolchain/**
+      - scripts/**
+      - descriptors/**
+      - index.json
+      - .github/workflows/generate.yml
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Verify layout, descriptors and index.json
+        run: npm run verify
+      - run: npm ci --no-audit --no-fund
+      - name: Cache the packed emitter
+        uses: actions/cache@v4
+        with:
+          path: .toolchain/cloazure-typespec-emitter-*
+          key: emitter-${{ hashFiles('toolchain/emitter.edn') }}
+      - name: Regenerate
+        run: npm run generate
+      - name: Regeneration must not change the committed files
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --porcelain
+            git --no-pager diff --stat
+            git --no-pager diff -- index.json manifest.edn
+            echo "::error::Regenerated output differs from the commit; run 'npm ci && npm run generate' and commit the result."
+            exit 1
+          fi
