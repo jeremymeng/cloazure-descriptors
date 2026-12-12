@@ -33,11 +33,13 @@ never the specs repo's. At a tag or SHA it needs:
 
 - `package.json` and `package-lock.json`: run `npm ci` with them in a directory of
   its own; they pin only public npm packages.
-- `toolchain/emitter.edn`: `{:repo :commit :directory}` of the emitter. Build it
-  with `npm ci && npm run build` in that directory at that commit, pack it, and
+- `toolchain/emitter.edn`: `{:repo :commit :directory :sha256}` of the emitter.
+  Each GitHub release attaches the packed emitter
+  (`cloazure-typespec-emitter-<commit>.tgz`); verify it against `:sha256` and
   `npm install --no-save <tarball>` into the same `node_modules` after `npm ci`.
-  Each GitHub release also attaches the packed emitter
-  (`cloazure-typespec-emitter-<commit>.tgz`) with its sha256 in the notes.
+  Packing is reproducible: building with `npm ci && npm run build` in that
+  directory at that commit and packing as `scripts/emitter.mjs` does gives the
+  same bytes, and the generator fails when it doesn't.
 - The spec directory below that `node_modules`, so library imports walk up to it,
   and nothing installed inside the spec directory.
 

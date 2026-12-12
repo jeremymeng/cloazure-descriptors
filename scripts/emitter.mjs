@@ -42,16 +42,31 @@ function checkoutEmitter({ repo, commit, directory }) {
   return join(src, directory);
 }
 
-/** Builds and packs the emitter at the pinned commit; reuses an existing tarball. */
+/**
+ * Builds and packs the emitter at the pinned commit; reuses an existing tarball.
+ * Fails unless the tarball's sha256 is the pinned :sha256, which cloazure's
+ * direct `.tsp` loading verifies downloaded release tarballs against.
+ */
 export function buildEmitter(pin = loadEmitterPin()) {
   const tgz = emitterTarball(pin.commit);
-  if (existsSync(tgz)) return tgz;
-  const dir = checkoutEmitter(pin);
-  log(`building ${EMITTER_NAME} from ${pin.repo}@${pin.commit}`);
-  run("npm", ["ci", "--no-audit", "--no-fund"], { cwd: dir });
-  run("npm", ["run", "build"], { cwd: dir });
-  copyFileSync(join(dir, "package-lock.json"), emitterLock(pin.commit));
-  return packEmitter(dir, tgz);
+  if (!existsSync(tgz)) {
+    const dir = checkoutEmitter(pin);
+    log(`building ${EMITTER_NAME} from ${pin.repo}@${pin.commit}`);
+    run("npm", ["ci", "--no-audit", "--no-fund"], { cwd: dir });
+    run("npm", ["run", "build"], { cwd: dir });
+    copyFileSync(join(dir, "package-lock.json"), emitterLock(pin.commit));
+    packEmitter(dir, tgz);
+  }
+  const actual = sha256(readFileSync(tgz));
+  if (!pin.sha256) {
+    warn(`toolchain/emitter.edn has no :sha256; the packed emitter's is ${actual}`);
+  } else if (actual !== pin.sha256) {
+    throw new UserError(
+      `the packed emitter's sha256 is ${actual} but toolchain/emitter.edn :sha256 is ${pin.sha256}; ` +
+        "set :sha256 to the new value when bumping :commit (packing must be reproducible)",
+    );
+  }
+  return tgz;
 }
 
 /**

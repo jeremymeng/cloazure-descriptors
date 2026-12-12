@@ -16,6 +16,7 @@ export const EMITTER_NAME = "@cloazure/typespec-emitter";
 
 const SERVICE_ID = /^[a-z0-9]+([.-][a-z0-9]+)*$/;
 const SHA = /^[0-9a-f]{40}$/;
+const SHA256 = /^[0-9a-f]{64}$/;
 const REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 // Top-level directories that are never overlays.
 const RESERVED = new Set(["descriptors", "toolchain", "scripts", "node_modules", ".specs", ".toolchain", ".github", ".git"]);
@@ -105,14 +106,20 @@ export function writeManifest({ services }) {
   writeFileSync(MANIFEST, `${MANIFEST_HEADER}${printEdn({ services: entries })}\n`);
 }
 
-/** Reads toolchain/emitter.edn: the cloazure commit the emitter is built from. */
+/** Reads toolchain/emitter.edn: the cloazure commit the emitter is built from and its packed sha256. */
 export function loadEmitterPin() {
   const e = readEdn(readFileSync(EMITTER_PIN, "utf8"), "toolchain/emitter.edn");
   const repo = str(e?.repo, "toolchain/emitter.edn :repo");
   if (!REPO.test(repo)) throw new UserError("toolchain/emitter.edn :repo must be owner/name");
   const commit = str(e.commit, "toolchain/emitter.edn :commit");
   if (!SHA.test(commit)) throw new UserError("toolchain/emitter.edn :commit must be a 40-hex lower-case SHA");
-  return { repo, commit, directory: directory(e.directory, "toolchain/emitter.edn :directory") };
+  const pin = { repo, commit, directory: directory(e.directory, "toolchain/emitter.edn :directory") };
+  if (e.sha256 !== undefined) {
+    const sha = str(e.sha256, "toolchain/emitter.edn :sha256");
+    if (!SHA256.test(sha)) throw new UserError("toolchain/emitter.edn :sha256 must be the 64-hex lower-case sha256 of the packed emitter");
+    pin.sha256 = sha;
+  }
+  return pin;
 }
 
 export const overlayPath = (id) => `${id}/client.tsp`;
