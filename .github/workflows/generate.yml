@@ -49,12 +49,14 @@ jobs:
         run: npm run generate
       - name: Check for regeneration changes
         id: diff
+        # Also after a failed Regenerate: generate writes its outputs before its own verify.
+        if: ${{ !cancelled() }}
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Upload regenerated outputs
-        if: steps.diff.outputs.changed == 'true'
+        if: ${{ !cancelled() && steps.diff.outputs.changed == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: regenerated-descriptors
