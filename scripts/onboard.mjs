@@ -1,10 +1,13 @@
 // `npm run onboard -- --id <service-id> --directory <spec-directory> --api-versions <v>[,<v>...]
+//                    [--resource-provider-namespace <Namespace.Name>]
 //                    [--repo Azure/azure-rest-api-specs] [--commit <sha>]`
 //
 // Adds a manifest.edn entry and the stub overlay <id>/client.tsp (ADR 0014
 // decision 2). The stub imports the spec's client.tsp when the spec directory
 // has one at the commit, and main.tsp otherwise. --commit defaults to the
-// latest commit touching the directory. Run `npm run generate` afterwards.
+// latest commit touching the directory. Data-plane services need
+// --resource-provider-namespace; ARM services omit it (the emitter derives it
+// from @armProviderNamespace and fails on both or neither). Run `npm run generate` afterwards.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { latestCommit } from "./github.mjs";
@@ -36,6 +39,7 @@ main(async () => {
     directory: args.directory.replace(/\/+$/, ""),
     additionalDirectories: [],
     apiVersions: args["api-versions"].split(","),
+    resourceProviderNamespace: args["resource-provider-namespace"],
   };
   manifest.services.push(entry);
   // Validates the new entry before touching any file.

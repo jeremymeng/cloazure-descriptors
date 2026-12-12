@@ -61,6 +61,7 @@ function compile(service) {
     ...opt("spec-repo", service.repo),
     ...opt("spec-commit", service.commit),
     ...opt("spec-directory", service.directory),
+    ...(service.resourceProviderNamespace ? opt("resource-provider-namespace", service.resourceProviderNamespace) : []),
     ...opt("overlay-path", overlay),
     ...opt("overlay-git-blob", gitBlob(overlay)),
   ]);

@@ -11,6 +11,7 @@
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "verify": "node scripts/verify.mjs",
+    "test": "node --test scripts/manifest.test.mjs",
     "onboard": "node scripts/onboard.mjs",
     "bump": "node scripts/bump.mjs",
     "build-emitter": "node scripts/build-emitter.mjs"

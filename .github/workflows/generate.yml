@@ -32,6 +32,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Unit tests
+        run: npm test
       - name: Verify layout, descriptors and index.json
         run: npm run verify
       - run: npm ci --no-audit --no-fund
