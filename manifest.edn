@@ -22,4 +22,11 @@
                     :commit "99aa1b09f5ef59e56dedd40d56a1c76c756afcb5"
                     :directory "specification/keyvault/data-plane/Secrets"}
              :resource-provider-namespace "Microsoft.KeyVault"
-             :api-versions ["7.5" "7.6-preview.2" "7.6" "2025-06-01-preview" "2025-07-01" "2026-01-01-preview" "2026-03-01-preview" "2026-04-01" "2026-05-01-preview" "2026-07-01-preview"]}]}
+             :api-versions ["7.5" "7.6-preview.2" "7.6" "2025-06-01-preview" "2025-07-01" "2026-01-01-preview" "2026-03-01-preview" "2026-04-01" "2026-05-01-preview" "2026-07-01-preview"]}
+            {:id "loadtesting"
+             :source :typespec
+             :spec {:repo "Azure/azure-rest-api-specs"
+                    :commit "e35ce3d9e784cc6c298ae85608b9f79e7c833d28"
+                    :directory "specification/loadtestservice/data-plane/loadtesting"}
+             :resource-provider-namespace "Microsoft.LoadTestService"
+             :api-versions ["2022-11-01" "2026-04-01"]}]}
