@@ -72,6 +72,18 @@
           "sha256": "eaf0368205aac93b23bae081c14d2febb8f255dd3fda9d669726008404d6697a"
         }
       }
+    },
+    "loadtesting": {
+      "api-versions": {
+        "2022-11-01": {
+          "path": "descriptors/loadtesting/2022-11-01.json",
+          "sha256": "0b9f5d231265f12a028fc71aade0816fda91f0c617806f6ef8611ee2921dfcd6"
+        },
+        "2026-04-01": {
+          "path": "descriptors/loadtesting/2026-04-01.json",
+          "sha256": "8cb9cde46fb1639b631f8daac4226ebd83702ed21763648dc5c3f34b6e4b72d1"
+        }
+      }
     }
   }
 }
