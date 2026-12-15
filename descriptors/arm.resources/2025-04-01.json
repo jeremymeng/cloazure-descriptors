@@ -4122,7 +4122,7 @@
       "git-blob": "f182ac258673a00e9094638016dbcbb0be575646",
       "path": "arm.resources/client.tsp"
     },
-    "spec-commit": "99aa1b09f5ef59e56dedd40d56a1c76c756afcb5",
+    "spec-commit": "cf17dcaac5ea8c39a038105a56cf91e115f06c4c",
     "spec-directory": "specification/resources/resource-manager/Microsoft.Resources/resources",
     "spec-repo": "Azure/azure-rest-api-specs",
     "tcgc": "0.74.0",

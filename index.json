@@ -25,7 +25,7 @@
       "api-versions": {
         "2025-04-01": {
           "path": "descriptors/arm.resources/2025-04-01.json",
-          "sha256": "9975e7ffac22bdc4f687791374be6410983da839ef1547587bf682c80eae7471"
+          "sha256": "4cb3b7029ae6226800a34cb9f1a838a29798696360062fdd57fd4e593080410d"
         }
       }
     },
@@ -78,6 +78,34 @@
         "2022-11-01": {
           "path": "descriptors/loadtesting/2022-11-01.json",
           "sha256": "0b9f5d231265f12a028fc71aade0816fda91f0c617806f6ef8611ee2921dfcd6"
+        },
+        "2023-04-01-preview": {
+          "path": "descriptors/loadtesting/2023-04-01-preview.json",
+          "sha256": "5827f47b5eedf2e0eea86b3a075a6806d019cf18bab663678daed913f391a122"
+        },
+        "2024-03-01-preview": {
+          "path": "descriptors/loadtesting/2024-03-01-preview.json",
+          "sha256": "433d0af949763ec78dfc633f4fc308cc214e17f89eed9fabbc09d267b0623aaf"
+        },
+        "2024-05-01-preview": {
+          "path": "descriptors/loadtesting/2024-05-01-preview.json",
+          "sha256": "a7491f6afdfc443aa46b067297a299abadea60a86e8d4603d83b806e01780818"
+        },
+        "2024-07-01-preview": {
+          "path": "descriptors/loadtesting/2024-07-01-preview.json",
+          "sha256": "8cbfbdb0fcbaf74dc059d4f876641aa33a6647018a13f3fdb85e351a612115dc"
+        },
+        "2024-12-01-preview": {
+          "path": "descriptors/loadtesting/2024-12-01-preview.json",
+          "sha256": "c1bb1853aa16ab97b4782c4a9a25fe218e3c804fe6729c9b3b59e77c2ee5adc1"
+        },
+        "2025-03-01-preview": {
+          "path": "descriptors/loadtesting/2025-03-01-preview.json",
+          "sha256": "4ca0131043bb9c8096175d8adc2190497ab6ad1afe17d3a7264eb6e5bf262158"
+        },
+        "2025-11-01-preview": {
+          "path": "descriptors/loadtesting/2025-11-01-preview.json",
+          "sha256": "9c9c79bcc2692d394d3897bdd4db6b038770a8b1d02e67e096710ce78e09e009"
         },
         "2026-04-01": {
           "path": "descriptors/loadtesting/2026-04-01.json",
