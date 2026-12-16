@@ -6,4 +6,5 @@
 ;; Update it together with :commit.
 {:repo "jeremymeng/cloazure"
  :commit "a400c678d056060ab3298717e1eb18692ab42293"
- :directory "emitter"}
+ :directory "emitter"
+ :sha256 "698e530691effbfd64f2f7d136c1f81c5bdc00dcc5483e805e45578a7c2ab146"}
