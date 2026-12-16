@@ -25,7 +25,7 @@
       "api-versions": {
         "2025-04-01": {
           "path": "descriptors/arm.resources/2025-04-01.json",
-          "sha256": "9975e7ffac22bdc4f687791374be6410983da839ef1547587bf682c80eae7471"
+          "sha256": "a658dca15d61e73db37df9de25d2279cc159bba6a7507ba369bd50dcb4b9e3be"
         }
       }
     },
