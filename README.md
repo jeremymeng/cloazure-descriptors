@@ -138,6 +138,19 @@ pattern when the key is set; `npm run verify` checks that every descriptor has a
 valid value equal to the manifest's when the manifest sets one. `bump` and
 `onboard` keep the key when they rewrite the manifest.
 
+### Storage File Share
+
+`storage.file-share` follows the pinned File Storage spec's API versions. It
+uses the `https://storage.azure.com/.default` OAuth scope. For operations that
+require backup intent with OAuth, callers must explicitly send
+`x-ms-file-request-intent: backup`; the descriptor does not default it.
+
+Directory listing returns a single XML segment, preserving the upstream basic
+operation. Pass a nonempty `NextMarker` as the next request's `marker`.
+The upstream `StringEncoded` fields (such as the list prefix and entry names)
+can contain XML text alongside an `Encoded` attribute; this text-plus-attribute
+shape is not faithfully represented by the current descriptor XML codec.
+
 ## `index.json`
 
 ```json
