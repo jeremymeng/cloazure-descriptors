@@ -158,7 +158,8 @@ Keys are sorted, so the index changes only when a descriptor does.
 ## Workflows
 
 - **generate** (PRs touching the manifest, overlays, toolchain, scripts or
-  output; pushes to `main`): `npm test`, `npm run verify`, then a full regeneration that must
+  output; pushes to `main`): checks the emitter pin, runs `npm test` and
+  `npm run verify`, then performs a full regeneration that must
   leave the checkout unchanged. A PR that changes inputs must commit the
   regenerated output. When regeneration changes files, the run uploads
   `descriptors/` and `index.json` as the `regenerated-descriptors` artifact, so
@@ -168,11 +169,19 @@ Keys are sorted, so the index changes only when a descriptor does.
 - **bump** (weekly and on demand): moves each service to the latest spec commit
   touching its directory, runs `npm run generate -- --add-versions`, and opens or
   updates a PR from `bump/specs`. It warns when cloazure's `emitter/` has moved
-  past `toolchain/emitter.edn`; emitter bumps are manual PRs that regenerate
-  everything.
-- **release** (run on `main`, or push a tag): regenerates to prove the commit is
-  reproducible, then creates the tag (by default the next `<year>.<month>.<n>`)
+  past `toolchain/emitter.edn`; emitter bumps are manual PRs.
+- **release** (run on `main`, or push a tag): checks the emitter pin and
+  regenerates to prove the commit is reproducible, then creates the tag
+  (by default the next `<year>.<month>.<n>`)
   and a GitHub release with `index.json` and the packed emitter.
+
+To bump the emitter, land the emitter change in `jeremymeng/cloazure`'s
+`main` first. Update `:commit` in `toolchain/emitter.edn` to a commit reachable
+from that branch, update `:sha256` to match the new packed emitter, and commit
+the regenerated output in the bump PR. Do not pin a feature-branch-only commit:
+cloazure `main` must be able to load what the pinned emitter produces. The
+**generate**, **bump**, and **release** workflows fail if GitHub cannot confirm
+reachability. Run `node scripts/verify-emitter-pin.mjs` to check the pin locally.
 
 Repository settings these need:
 
