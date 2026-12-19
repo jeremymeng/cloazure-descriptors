@@ -30,6 +30,13 @@
                     :directory "specification/loadtestservice/data-plane/loadtesting"}
              :resource-provider-namespace "Microsoft.LoadTestService"
              :api-versions ["2022-11-01" "2026-04-01"]}
+            {:id "storage.file-share"
+             :source :typespec
+             :spec {:repo "Azure/azure-rest-api-specs"
+                    :commit "da3bbe59ba9d7c03f07679671bbdf2112a86abf0"
+                    :directory "specification/storage/data-plane/FileStorage"}
+             :resource-provider-namespace "Microsoft.Storage"
+             :api-versions ["2026-06-06" "2026-10-06" "2026-12-06" "2027-03-07"]}
             {:id "storage.queue"
              :source :typespec
              :spec {:repo "Azure/azure-rest-api-specs"

@@ -85,6 +85,26 @@
         }
       }
     },
+    "storage.file-share": {
+      "api-versions": {
+        "2026-06-06": {
+          "path": "descriptors/storage.file-share/2026-06-06.json",
+          "sha256": "f32c50c2d5263f36251b62d214ce6690a22d2416e3e952e42355f3beae975082"
+        },
+        "2026-10-06": {
+          "path": "descriptors/storage.file-share/2026-10-06.json",
+          "sha256": "6c34a77b0ffe82bc0a312ce2a09be245f74145d23773fe5d9258ea91cd081151"
+        },
+        "2026-12-06": {
+          "path": "descriptors/storage.file-share/2026-12-06.json",
+          "sha256": "3fc7f6ac76d6ad2aa2a6b774599b6447e689575825a013cab68b7c77d21f5eca"
+        },
+        "2027-03-07": {
+          "path": "descriptors/storage.file-share/2027-03-07.json",
+          "sha256": "131b3cb082b2f1cacb16ff2b06b738272ac392bde4e016b42d37ee8391d30bf8"
+        }
+      }
+    },
     "storage.queue": {
       "api-versions": {
         "2026-04-06": {
