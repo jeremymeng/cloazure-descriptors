@@ -29,6 +29,10 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Verify emitter pin is reachable from cloazure main
+        run: node scripts/verify-emitter-pin.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm ci --no-audit --no-fund
       - name: Cache the packed emitter
         uses: actions/cache@v4
