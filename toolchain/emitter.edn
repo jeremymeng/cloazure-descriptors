@@ -5,6 +5,6 @@
 ;; fails when a build differs from it, and cloazure verifies release downloads against it.
 ;; Update it together with :commit.
 {:repo "jeremymeng/cloazure"
- :commit "a400c678d056060ab3298717e1eb18692ab42293"
+ :commit "6b21c8e16ddc8a2fdd94df7dbbb58a4275744eb9"
  :directory "emitter"
- :sha256 "698e530691effbfd64f2f7d136c1f81c5bdc00dcc5483e805e45578a7c2ab146"}
+ :sha256 "102130944311084076d4f5f16bbcf5dcd05a1d81317ae5b2ffc505383f4d9b53"}

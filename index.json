@@ -84,6 +84,14 @@
           "sha256": "8cb9cde46fb1639b631f8daac4226ebd83702ed21763648dc5c3f34b6e4b72d1"
         }
       }
+    },
+    "storage.queue": {
+      "api-versions": {
+        "2026-04-06": {
+          "path": "descriptors/storage.queue/2026-04-06.json",
+          "sha256": "d8008e458baf80fe9435ad6dde22961b709922b7aceb557afb93f834b9e6dcf0"
+        }
+      }
     }
   }
 }

@@ -1,0 +1,4138 @@
+{
+  "auth": [
+    {
+      "scopes": [
+        "https://storage.azure.com/.default"
+      ],
+      "type": "oauth2"
+    }
+  ],
+  "clients": {
+    "queue": {
+      "endpoint": {
+        "params": [
+          {
+            "client-param": true,
+            "docs": "The host name of the queue storage account, e.g. accountName.queue.core.windows.net",
+            "in": "endpoint",
+            "name": "url",
+            "required": true,
+            "style": null,
+            "type": {
+              "format": "url",
+              "kind": "string"
+            },
+            "wire": "url"
+          }
+        ],
+        "template": "{url}"
+      },
+      "name": "queue",
+      "operations": [
+        "queue-create",
+        "queue-get-properties",
+        "queue-delete",
+        "queue-set-metadata",
+        "queue-get-access-policy",
+        "queue-set-access-policy",
+        "queue-receive-messages",
+        "queue-clear",
+        "queue-send-message",
+        "queue-peek-messages",
+        "queue-update-message",
+        "queue-delete-message"
+      ],
+      "params": [],
+      "parent": "queues-client"
+    },
+    "queues-client": {
+      "endpoint": {
+        "params": [
+          {
+            "client-param": true,
+            "docs": "The host name of the queue storage account, e.g. accountName.queue.core.windows.net",
+            "in": "endpoint",
+            "name": "url",
+            "required": true,
+            "style": null,
+            "type": {
+              "format": "url",
+              "kind": "string"
+            },
+            "wire": "url"
+          }
+        ],
+        "template": "{url}"
+      },
+      "name": "queues-client",
+      "operations": [],
+      "params": [
+        {
+          "client-param": true,
+          "default": "2026-04-06",
+          "docs": "Specifies the version of the operation to use for this request.",
+          "in": "header",
+          "name": "api-version",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "x-ms-version"
+        }
+      ],
+      "parent": null
+    },
+    "service": {
+      "endpoint": {
+        "params": [
+          {
+            "client-param": true,
+            "docs": "The host name of the queue storage account, e.g. accountName.queue.core.windows.net",
+            "in": "endpoint",
+            "name": "url",
+            "required": true,
+            "style": null,
+            "type": {
+              "format": "url",
+              "kind": "string"
+            },
+            "wire": "url"
+          }
+        ],
+        "template": "{url}"
+      },
+      "name": "service",
+      "operations": [
+        "service-set-properties",
+        "service-get-properties",
+        "service-get-statistics",
+        "service-get-user-delegation-key",
+        "service-get-queues"
+      ],
+      "params": [],
+      "parent": "queues-client"
+    }
+  },
+  "descriptor-version": 1,
+  "operations": {
+    "queue-clear": {
+      "body": null,
+      "client": "queue",
+      "deprecated": false,
+      "docs": "Deletes all messages from the specified queue.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "delete",
+        "path": "/messages"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "queue-clear",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            }
+          ],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "clear"
+    },
+    "queue-create": {
+      "body": null,
+      "client": "queue",
+      "deprecated": false,
+      "docs": "Creates a new queue. If a queue with the same name already exists, the operation succeeds when the metadata\nis identical. If the metadata differs, the operation fails.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "put",
+        "path": "/"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "queue-create",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "docs": "The metadata headers.",
+          "header-prefix": "x-ms-meta-",
+          "in": "header",
+          "name": "metadata",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "x-ms-meta"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            }
+          ],
+          "status": [
+            201,
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "create"
+    },
+    "queue-delete": {
+      "body": null,
+      "client": "queue",
+      "deprecated": false,
+      "docs": "Permanently deletes the specified queue.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "delete",
+        "path": "/"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "queue-delete",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            }
+          ],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "delete"
+    },
+    "queue-delete-message": {
+      "body": null,
+      "client": "queue",
+      "deprecated": false,
+      "docs": "Deletes the specified message.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "delete",
+        "path": "/messages/{messageId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "queue-delete-message",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "The ID of the queue message.",
+          "in": "path",
+          "name": "message-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "messageId"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque value required to delete the message. If deletion fails using this\nPopReceipt then the message has been dequeued by another client.",
+          "in": "query",
+          "name": "pop-receipt",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "popreceipt"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            }
+          ],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "deleteMessage"
+    },
+    "queue-get-access-policy": {
+      "body": null,
+      "client": "queue",
+      "deprecated": false,
+      "docs": "Gets the access policy for the specified queue.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": ""
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "queue-get-access-policy",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        },
+        {
+          "client-param": false,
+          "constant": "acl",
+          "in": "query",
+          "name": "comp",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "comp"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/xml"
+          ],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            },
+            {
+              "name": "content-type",
+              "type": {
+                "kind": "constant",
+                "value": "application/xml"
+              },
+              "wire": "Content-Type"
+            }
+          ],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "SignedIdentifiers"
+          }
+        }
+      ],
+      "wire": "getAccessPolicy"
+    },
+    "queue-get-properties": {
+      "body": null,
+      "client": "queue",
+      "deprecated": false,
+      "docs": "Returns all user-defined metadata and system properties for the specified queue.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": ""
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "queue-get-properties",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "constant": "metadata",
+          "in": "query",
+          "name": "comp",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "comp"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [
+            {
+              "header-prefix": "x-ms-meta-",
+              "name": "metadata",
+              "type": {
+                "kind": "dict",
+                "values": {
+                  "kind": "string"
+                }
+              },
+              "wire": "x-ms-meta"
+            },
+            {
+              "name": "approximate-messages-count",
+              "type": {
+                "kind": "int64"
+              },
+              "wire": "x-ms-approximate-messages-count"
+            },
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            }
+          ],
+          "status": [
+            200
+          ],
+          "type": null
+        }
+      ],
+      "wire": "getProperties"
+    },
+    "queue-peek-messages": {
+      "body": null,
+      "client": "queue",
+      "deprecated": false,
+      "docs": "Retrieves one or more messages from the front of the queue, but does not alter the visibility of the message.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/messages"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "queue-peek-messages",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "A nonzero integer value that specifies the number of messages to\nretrieve from the queue, up to a maximum of 32. If fewer are visible, the\nvisible messages are returned. By default, a single message is retrieved from\nthe queue with this operation.",
+          "in": "query",
+          "name": "number-of-messages",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "numofmessages"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        },
+        {
+          "client-param": false,
+          "constant": "true",
+          "in": "query",
+          "name": "peekonly",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "peekonly"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/xml"
+          ],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            },
+            {
+              "name": "content-type",
+              "type": {
+                "kind": "constant",
+                "value": "application/xml"
+              },
+              "wire": "Content-Type"
+            }
+          ],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "PeekedMessages"
+          }
+        }
+      ],
+      "wire": "peekMessages"
+    },
+    "queue-receive-messages": {
+      "body": null,
+      "client": "queue",
+      "deprecated": false,
+      "docs": "Retrieves one or more messages from the front of the queue.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/messages"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "queue-receive-messages",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "A nonzero integer value that specifies the number of messages to\nretrieve from the queue, up to a maximum of 32. If fewer are visible, the\nvisible messages are returned. By default, a single message is retrieved from\nthe queue with this operation.",
+          "in": "query",
+          "name": "number-of-messages",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "numofmessages"
+        },
+        {
+          "client-param": false,
+          "docs": "Specifies the new visibility timeout value, in seconds, relative to server time. A specified value must be\nlarger than or equal to 1 second, and cannot be larger than 7 days. The visibility timeout of a message\ncan be set to a value later than the expiry time.",
+          "in": "query",
+          "name": "visibility-timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "visibilitytimeout"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/xml"
+          ],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            },
+            {
+              "name": "content-type",
+              "type": {
+                "kind": "constant",
+                "value": "application/xml"
+              },
+              "wire": "Content-Type"
+            }
+          ],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "ReceivedMessages"
+          }
+        }
+      ],
+      "wire": "receiveMessages"
+    },
+    "queue-send-message": {
+      "body": {
+        "content-types": [
+          "application/xml"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "queue-message",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "QueueMessage"
+          }
+        }
+      },
+      "client": "queue",
+      "deprecated": false,
+      "docs": "Adds a new message to the back of the message queue. A visibility timeout\ncan also be specified to make the message invisible until the visibility timeout\nexpires.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/messages"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "queue-send-message",
+      "paging": null,
+      "params": [
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "docs": "Content-Type header",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "Specifies the new visibility timeout value, in seconds, relative to server time. A specified value must be\nlarger than or equal to 1 second, and cannot be larger than 7 days. The visibility timeout of a message\ncan be set to a value later than the expiry time.",
+          "in": "query",
+          "name": "visibility-timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "visibilitytimeout"
+        },
+        {
+          "client-param": false,
+          "docs": "Specifies the time-to-live interval for the message, in seconds.\nPrior to version 2017-07-29, the maximum time-to-live allowed is 7 days. For\nversion 2017-07-29 or later, the maximum time-to-live can be any positive\nnumber, as well as -1 indicating that the message does not expire. If this\nparameter is omitted, the default time-to-live is 7 days.",
+          "in": "query",
+          "name": "message-time-to-live",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "messagettl"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/xml"
+          ],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            },
+            {
+              "name": "content-type",
+              "type": {
+                "kind": "constant",
+                "value": "application/xml"
+              },
+              "wire": "Content-Type"
+            }
+          ],
+          "status": [
+            201
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "ListOfSentMessage"
+          }
+        }
+      ],
+      "wire": "sendMessage"
+    },
+    "queue-set-access-policy": {
+      "body": {
+        "content-types": [
+          "application/xml"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "queue-acl",
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "SignedIdentifiers"
+          }
+        }
+      },
+      "client": "queue",
+      "deprecated": false,
+      "docs": "Sets the permissions for the specified queue.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "put",
+        "path": ""
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "queue-set-access-policy",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "docs": "The media type of the request.",
+          "in": "header",
+          "name": "content-type",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "constant": "acl",
+          "in": "query",
+          "name": "comp",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "comp"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            }
+          ],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "setAccessPolicy"
+    },
+    "queue-set-metadata": {
+      "body": null,
+      "client": "queue",
+      "deprecated": false,
+      "docs": "Sets user-defined metadata for the specified queue.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "put",
+        "path": ""
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "queue-set-metadata",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "docs": "The metadata headers.",
+          "header-prefix": "x-ms-meta-",
+          "in": "header",
+          "name": "metadata",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "x-ms-meta"
+        },
+        {
+          "client-param": false,
+          "constant": "metadata",
+          "in": "query",
+          "name": "comp",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "comp"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            }
+          ],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "setMetadata"
+    },
+    "queue-update-message": {
+      "body": {
+        "content-types": [
+          "application/xml"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "queue-message",
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "QueueMessage"
+          }
+        }
+      },
+      "client": "queue",
+      "deprecated": false,
+      "docs": "Updates the visibility timeout of a message. This operation can also be used to update the contents of a message.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "put",
+        "path": "/messages/{messageId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "queue-update-message",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "docs": "Content-Type header",
+          "in": "header",
+          "name": "content-type",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "docs": "The ID of the queue message.",
+          "in": "path",
+          "name": "message-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "messageId"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque value required to delete the message. If deletion fails using this\nPopReceipt then the message has been dequeued by another client.",
+          "in": "query",
+          "name": "pop-receipt",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "popreceipt"
+        },
+        {
+          "client-param": false,
+          "docs": "Specifies the new visibility timeout value, in seconds, relative to server time. A specified value must be\nlarger than or equal to 1 second, and cannot be larger than 7 days. The visibility timeout of a message\ncan be set to a value later than the expiry time.",
+          "in": "query",
+          "name": "visibility-timeout",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "visibilitytimeout"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [
+            {
+              "name": "pop-receipt",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-popreceipt"
+            },
+            {
+              "name": "time-next-visible",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "x-ms-time-next-visible"
+            },
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            }
+          ],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "updateMessage"
+    },
+    "service-get-properties": {
+      "body": null,
+      "client": "service",
+      "deprecated": false,
+      "docs": "Retrieves properties of a storage account's Queue service, including properties for Storage Analytics and\nCORS (Cross-Origin Resource Sharing) rules.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": ""
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "service-get-properties",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        },
+        {
+          "client-param": false,
+          "constant": "service",
+          "in": "query",
+          "name": "restype",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "restype"
+        },
+        {
+          "client-param": false,
+          "constant": "properties",
+          "in": "query",
+          "name": "comp",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "comp"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/xml"
+          ],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            },
+            {
+              "name": "content-type",
+              "type": {
+                "kind": "constant",
+                "value": "application/xml"
+              },
+              "wire": "Content-Type"
+            }
+          ],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "QueueServiceProperties"
+          }
+        }
+      ],
+      "wire": "getProperties"
+    },
+    "service-get-queues": {
+      "body": null,
+      "client": "service",
+      "deprecated": false,
+      "docs": "Returns a list of queues.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": ""
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "service-get-queues",
+      "paging": {
+        "continuation": {
+          "request-param": "marker",
+          "response": {
+            "in": "body",
+            "path": [
+              "nextMarker"
+            ]
+          }
+        },
+        "item-path": [
+          "queueItems"
+        ],
+        "next-link-op": null,
+        "next-link-path": null,
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "Filters the results to return only queues whose name begins with the specified prefix.",
+          "in": "query",
+          "name": "prefix",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "prefix"
+        },
+        {
+          "client-param": false,
+          "docs": "Identifies the portion of the list of queues to be returned with the next listing operation. The operation\nreturns the marker value if the listing operation did not return all queues remaining. The marker value can\nbe used as the value for the marker parameter in a subsequent call to request the next page of list items.\nThe marker value is opaque to the client.",
+          "in": "query",
+          "name": "marker",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "marker"
+        },
+        {
+          "client-param": false,
+          "docs": "Specifies the maximum number of queues to return. If the request does not specify maxresults, or specifies\na value greater than 5000, the server will return up to 5000 items.",
+          "in": "query",
+          "name": "maxresults",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxresults"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "docs": "Specify to include additional, optional information.",
+          "in": "query",
+          "name": "include",
+          "required": false,
+          "style": {
+            "collection": "csv"
+          },
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "ListQueuesIncludeType"
+            },
+            "kind": "array"
+          },
+          "wire": "include"
+        },
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        },
+        {
+          "client-param": false,
+          "constant": "list",
+          "in": "query",
+          "name": "comp",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "comp"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/xml"
+          ],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            },
+            {
+              "name": "content-type",
+              "type": {
+                "kind": "constant",
+                "value": "application/xml"
+              },
+              "wire": "Content-Type"
+            }
+          ],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "ListQueuesResponse"
+          }
+        }
+      ],
+      "wire": "getQueues"
+    },
+    "service-get-statistics": {
+      "body": null,
+      "client": "service",
+      "deprecated": false,
+      "docs": "Retrieves statistics related to replication for the Queue service. It is only available on the secondary\nlocation endpoint when read-access geo-redundant replication is enabled for the storage account.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": ""
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "service-get-statistics",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        },
+        {
+          "client-param": false,
+          "constant": "service",
+          "in": "query",
+          "name": "restype",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "restype"
+        },
+        {
+          "client-param": false,
+          "constant": "stats",
+          "in": "query",
+          "name": "comp",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "comp"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/xml"
+          ],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            },
+            {
+              "name": "content-type",
+              "type": {
+                "kind": "constant",
+                "value": "application/xml"
+              },
+              "wire": "Content-Type"
+            }
+          ],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "QueueServiceStats"
+          }
+        }
+      ],
+      "wire": "getStatistics"
+    },
+    "service-get-user-delegation-key": {
+      "body": {
+        "content-types": [
+          "application/xml"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "key-info",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeyInfo"
+          }
+        }
+      },
+      "client": "service",
+      "deprecated": false,
+      "docs": "Retrieves a user delegation key for the Queue service. This is only a valid operation when using bearer\ntoken authentication.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": ""
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "service-get-user-delegation-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "docs": "Content-Type header",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        },
+        {
+          "client-param": false,
+          "constant": "service",
+          "in": "query",
+          "name": "restype",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "restype"
+        },
+        {
+          "client-param": false,
+          "constant": "userdelegationkey",
+          "in": "query",
+          "name": "comp",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "comp"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/xml"
+          ],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            },
+            {
+              "name": "content-type",
+              "type": {
+                "kind": "constant",
+                "value": "application/xml"
+              },
+              "wire": "Content-Type"
+            }
+          ],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "UserDelegationKey"
+          }
+        }
+      ],
+      "wire": "getUserDelegationKey"
+    },
+    "service-set-properties": {
+      "body": {
+        "content-types": [
+          "application/xml"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "queue-service-properties",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "QueueServiceProperties"
+          }
+        }
+      },
+      "client": "service",
+      "deprecated": false,
+      "docs": "Sets properties for a storage account's Queue service endpoint, including properties for Storage Analytics\nand CORS (Cross-Origin Resource Sharing) rules.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "Error"
+        }
+      },
+      "http": {
+        "method": "put",
+        "path": ""
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "service-set-properties",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "An opaque, globally-unique, client-generated string identifier for the request.",
+          "in": "header",
+          "name": "client-request-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "x-ms-client-request-id"
+        },
+        {
+          "client-param": false,
+          "constant": "application/xml",
+          "docs": "Content-Type header",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "docs": "The timeout parameter is expressed in seconds. For more information, see\n<a href=\"https://learn.microsoft.com/en-us/rest/api/storageservices/setting-timeouts-for-queue-service-operations\">Setting Timeouts for Queue Service Operations.</a>",
+          "in": "query",
+          "name": "timeout",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "timeout"
+        },
+        {
+          "client-param": false,
+          "constant": "service",
+          "in": "query",
+          "name": "restype",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "restype"
+        },
+        {
+          "client-param": false,
+          "constant": "properties",
+          "in": "query",
+          "name": "comp",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "comp"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [
+            {
+              "name": "version",
+              "type": {
+                "kind": "string"
+              },
+              "wire": "x-ms-version"
+            },
+            {
+              "name": "request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-request-id"
+            },
+            {
+              "name": "client-request-id",
+              "type": {
+                "format": "uuid",
+                "kind": "string"
+              },
+              "wire": "x-ms-client-request-id"
+            },
+            {
+              "name": "date",
+              "type": {
+                "encoding": "rfc7231",
+                "kind": "datetime"
+              },
+              "wire": "Date"
+            }
+          ],
+          "status": [
+            202
+          ],
+          "type": null
+        }
+      ],
+      "wire": "setProperties"
+    }
+  },
+  "provenance": {
+    "emitter": "0.1.0",
+    "overlay": {
+      "git-blob": "bb4d31578d15e8805091e3c460bd740293f8f98b",
+      "path": "storage.queue/client.tsp"
+    },
+    "spec-commit": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",
+    "spec-directory": "specification/storage/data-plane/QueueStorage",
+    "spec-repo": "Azure/azure-rest-api-specs",
+    "tcgc": "0.74.0",
+    "typespec-compiler": "1.18.0"
+  },
+  "service": {
+    "api-version": "2026-04-06",
+    "api-versions": [
+      "2026-04-06"
+    ],
+    "id": "storage.queue",
+    "resource-provider-namespace": "Microsoft.Storage",
+    "title": "Azure Queue Storage"
+  },
+  "types": {
+    "AccessPolicy": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The access policy.",
+      "kind": "model",
+      "name": "AccessPolicy",
+      "properties": [
+        {
+          "docs": "The date-time the policy is active.",
+          "name": "start",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339-fixed-width",
+            "kind": "datetime"
+          },
+          "wire": "start",
+          "xml": {
+            "name": "Start"
+          }
+        },
+        {
+          "docs": "The date-time the policy expires.",
+          "name": "expiry",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339-fixed-width",
+            "kind": "datetime"
+          },
+          "wire": "expiry",
+          "xml": {
+            "name": "Expiry"
+          }
+        },
+        {
+          "docs": "The permissions for the policy.",
+          "name": "permission",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "permission",
+          "xml": {
+            "name": "Permission"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "AccessPolicy"
+      }
+    },
+    "CorsRule": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The CORS rules.",
+      "kind": "model",
+      "name": "CorsRule",
+      "properties": [
+        {
+          "docs": "The allowed origins.",
+          "name": "allowed-origins",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "allowedOrigins",
+          "xml": {
+            "name": "AllowedOrigins"
+          }
+        },
+        {
+          "docs": "The allowed methods.",
+          "name": "allowed-methods",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "allowedMethods",
+          "xml": {
+            "name": "AllowedMethods"
+          }
+        },
+        {
+          "docs": "The allowed headers.",
+          "name": "allowed-headers",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "allowedHeaders",
+          "xml": {
+            "name": "AllowedHeaders"
+          }
+        },
+        {
+          "docs": "The exposed headers.",
+          "name": "exposed-headers",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "exposedHeaders",
+          "xml": {
+            "name": "ExposedHeaders"
+          }
+        },
+        {
+          "docs": "The maximum age in seconds.",
+          "name": "max-age-in-seconds",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxAgeInSeconds",
+          "xml": {
+            "name": "MaxAgeInSeconds"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "CorsRule"
+      }
+    },
+    "Error": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The error response.",
+      "kind": "model",
+      "name": "Error",
+      "properties": [
+        {
+          "docs": "The error code.",
+          "name": "code",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "StorageErrorCode"
+          },
+          "wire": "code",
+          "xml": {
+            "name": "Code"
+          }
+        },
+        {
+          "docs": "The error message.",
+          "name": "message",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "message",
+          "xml": {
+            "name": "Message"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "Error"
+      }
+    },
+    "GeoReplication": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Geo replication information for the secondary storage location.",
+      "kind": "model",
+      "name": "GeoReplication",
+      "properties": [
+        {
+          "docs": "The status of the secondary location.",
+          "name": "status",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "GeoReplicationStatus"
+          },
+          "wire": "status",
+          "xml": {
+            "name": "Status"
+          }
+        },
+        {
+          "docs": "A GMT date/time value, to the second. All primary writes preceding this value are guaranteed to be available\nfor read operations at the secondary. Primary writes after this point in time may or may not be available\nfor reads.",
+          "name": "last-sync-time",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc7231",
+            "kind": "datetime"
+          },
+          "wire": "lastSyncTime",
+          "xml": {
+            "name": "LastSyncTime"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "GeoReplication"
+      }
+    },
+    "GeoReplicationStatus": {
+      "docs": "The geo replication status.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "GeoReplicationStatus",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "The geo replication is live.",
+          "name": "live",
+          "value": "live"
+        },
+        {
+          "docs": "The geo replication is bootstrap.",
+          "name": "bootstrap",
+          "value": "bootstrap"
+        },
+        {
+          "docs": "The geo replication is unavailable.",
+          "name": "unavailable",
+          "value": "unavailable"
+        }
+      ]
+    },
+    "KeyInfo": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Key information for user delegation key.",
+      "kind": "model",
+      "name": "KeyInfo",
+      "properties": [
+        {
+          "docs": "The date-time the key is active in ISO 8601 UTC time.",
+          "name": "start",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "start",
+          "xml": {
+            "name": "Start"
+          }
+        },
+        {
+          "docs": "The date-time the key expires in ISO 8601 UTC time.",
+          "name": "expiry",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "expiry",
+          "xml": {
+            "name": "Expiry"
+          }
+        },
+        {
+          "docs": "The delegated user tenant ID in Entra ID.",
+          "name": "delegated-user-tid",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "delegatedUserTid",
+          "xml": {
+            "name": "DelegatedUserTid"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "KeyInfo"
+      }
+    },
+    "ListOfSentMessage": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The response of send message.",
+      "kind": "model",
+      "name": "ListOfSentMessage",
+      "properties": [
+        {
+          "docs": "The list of sent messages.",
+          "name": "items",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "SentMessage"
+            },
+            "kind": "array"
+          },
+          "wire": "items",
+          "xml": {
+            "name": "QueueMessage",
+            "unwrapped": true
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "QueueMessagesList"
+      }
+    },
+    "ListQueuesIncludeType": {
+      "docs": "Specify to include additional, optional information.",
+      "extensible": false,
+      "kind": "enum",
+      "name": "ListQueuesIncludeType",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Include queue metadata.",
+          "name": "metadata",
+          "value": "metadata"
+        }
+      ]
+    },
+    "ListQueuesResponse": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The list queues response.",
+      "kind": "model",
+      "name": "ListQueuesResponse",
+      "properties": [
+        {
+          "docs": "The service endpoint.",
+          "name": "service-endpoint",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "serviceEndpoint",
+          "xml": {
+            "attribute": true,
+            "name": "ServiceEndpoint"
+          }
+        },
+        {
+          "docs": "The prefix of the queues.",
+          "name": "prefix",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "prefix",
+          "xml": {
+            "name": "Prefix"
+          }
+        },
+        {
+          "docs": "Identifies the current position in the list queues operation.",
+          "name": "marker",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "marker",
+          "xml": {
+            "name": "Marker"
+          }
+        },
+        {
+          "docs": "The max results.",
+          "name": "max-results",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxResults",
+          "xml": {
+            "name": "MaxResults"
+          }
+        },
+        {
+          "docs": "The list of queues.",
+          "name": "queue-items",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "QueueItem"
+            },
+            "kind": "array"
+          },
+          "wire": "queueItems",
+          "xml": {
+            "item-name": "Queue",
+            "name": "Queues"
+          }
+        },
+        {
+          "docs": "Identifies the portion of the list of queues to be returned with the next listing operation.",
+          "name": "next-marker",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "nextMarker",
+          "xml": {
+            "name": "NextMarker"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "EnumerationResults"
+      }
+    },
+    "Logging": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Azure Analytics Logging settings.",
+      "kind": "model",
+      "name": "Logging",
+      "properties": [
+        {
+          "docs": "The version of the logging properties.",
+          "name": "version",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "version",
+          "xml": {
+            "name": "Version"
+          }
+        },
+        {
+          "docs": "Whether delete operation is logged.",
+          "name": "delete",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "delete",
+          "xml": {
+            "name": "Delete"
+          }
+        },
+        {
+          "docs": "Whether read operation is logged.",
+          "name": "read",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "read",
+          "xml": {
+            "name": "Read"
+          }
+        },
+        {
+          "docs": "Whether write operation is logged.",
+          "name": "write",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "write",
+          "xml": {
+            "name": "Write"
+          }
+        },
+        {
+          "docs": "The retention policy of the logs.",
+          "name": "retention-policy",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "RetentionPolicy"
+          },
+          "wire": "retentionPolicy",
+          "xml": {
+            "name": "RetentionPolicy"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "Logging"
+      }
+    },
+    "Metrics": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The metrics properties.",
+      "kind": "model",
+      "name": "Metrics",
+      "properties": [
+        {
+          "docs": "The version of the metrics properties.",
+          "name": "version",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "version",
+          "xml": {
+            "name": "Version"
+          }
+        },
+        {
+          "docs": "Whether it is enabled.",
+          "name": "enabled",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "enabled",
+          "xml": {
+            "name": "Enabled"
+          }
+        },
+        {
+          "docs": "Whether to include API in the metrics.",
+          "name": "include-apis",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "includeApis",
+          "xml": {
+            "name": "IncludeAPIs"
+          }
+        },
+        {
+          "docs": "The retention policy of the metrics.",
+          "name": "retention-policy",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "RetentionPolicy"
+          },
+          "wire": "retentionPolicy",
+          "xml": {
+            "name": "RetentionPolicy"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "Metrics"
+      }
+    },
+    "PeekedMessage": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The peeked queue message.",
+      "kind": "model",
+      "name": "PeekedMessage",
+      "properties": [
+        {
+          "docs": "The ID of the message.",
+          "name": "message-id",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "messageId",
+          "xml": {
+            "name": "MessageId"
+          }
+        },
+        {
+          "docs": "The time the message was inserted into the queue.",
+          "name": "insertion-time",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc7231",
+            "kind": "datetime"
+          },
+          "wire": "insertionTime",
+          "xml": {
+            "name": "InsertionTime"
+          }
+        },
+        {
+          "docs": "The time that the message will expire and be automatically deleted.",
+          "name": "expiration-time",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc7231",
+            "kind": "datetime"
+          },
+          "wire": "expirationTime",
+          "xml": {
+            "name": "ExpirationTime"
+          }
+        },
+        {
+          "docs": "The number of times the message has been dequeued.",
+          "name": "dequeue-count",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int64"
+          },
+          "wire": "dequeueCount",
+          "xml": {
+            "name": "DequeueCount"
+          }
+        },
+        {
+          "docs": "The content of the message.",
+          "name": "message-text",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "messageText",
+          "xml": {
+            "name": "MessageText"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "QueueMessage"
+      }
+    },
+    "PeekedMessages": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The response of peek messages.",
+      "kind": "model",
+      "name": "PeekedMessages",
+      "properties": [
+        {
+          "docs": "The list of peeked messages.",
+          "name": "items",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "PeekedMessage"
+            },
+            "kind": "array"
+          },
+          "wire": "items",
+          "xml": {
+            "name": "QueueMessage",
+            "unwrapped": true
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "QueueMessagesList"
+      }
+    },
+    "QueueItem": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An Azure Storage Queue.",
+      "kind": "model",
+      "name": "QueueItem",
+      "properties": [
+        {
+          "docs": "The name of the queue.",
+          "name": "name",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name",
+          "xml": {
+            "name": "Name"
+          }
+        },
+        {
+          "docs": "The metadata of the queue.",
+          "name": "metadata",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "metadata",
+          "xml": {
+            "name": "Metadata"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "Queue"
+      }
+    },
+    "QueueMessage": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The queue message.",
+      "kind": "model",
+      "name": "QueueMessage",
+      "properties": [
+        {
+          "docs": "The content of the message.",
+          "name": "message-text",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "messageText",
+          "xml": {
+            "name": "MessageText"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "QueueMessage"
+      }
+    },
+    "QueueServiceProperties": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The service properties.",
+      "kind": "model",
+      "name": "QueueServiceProperties",
+      "properties": [
+        {
+          "docs": "The logging properties.",
+          "name": "logging",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "Logging"
+          },
+          "wire": "logging",
+          "xml": {
+            "name": "Logging"
+          }
+        },
+        {
+          "docs": "The hour metrics properties.",
+          "name": "hour-metrics",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "Metrics"
+          },
+          "wire": "hourMetrics",
+          "xml": {
+            "name": "HourMetrics"
+          }
+        },
+        {
+          "docs": "The minute metrics properties.",
+          "name": "minute-metrics",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "Metrics"
+          },
+          "wire": "minuteMetrics",
+          "xml": {
+            "name": "MinuteMetrics"
+          }
+        },
+        {
+          "docs": "The CORS properties.",
+          "name": "cors",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "CorsRule"
+            },
+            "kind": "array"
+          },
+          "wire": "cors",
+          "xml": {
+            "item-name": "CorsRule",
+            "name": "Cors"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "StorageServiceProperties"
+      }
+    },
+    "QueueServiceStats": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Statistics for the storage queue service.",
+      "kind": "model",
+      "name": "QueueServiceStats",
+      "properties": [
+        {
+          "docs": "The geo replication stats.",
+          "name": "geo-replication",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "GeoReplication"
+          },
+          "wire": "geoReplication",
+          "xml": {
+            "name": "GeoReplication"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "StorageServiceStats"
+      }
+    },
+    "ReceivedMessage": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The received queue message.",
+      "kind": "model",
+      "name": "ReceivedMessage",
+      "properties": [
+        {
+          "docs": "The ID of the message.",
+          "name": "message-id",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "messageId",
+          "xml": {
+            "name": "MessageId"
+          }
+        },
+        {
+          "docs": "The time the message was inserted into the queue.",
+          "name": "insertion-time",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc7231",
+            "kind": "datetime"
+          },
+          "wire": "insertionTime",
+          "xml": {
+            "name": "InsertionTime"
+          }
+        },
+        {
+          "docs": "The time that the message will expire and be automatically deleted.",
+          "name": "expiration-time",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc7231",
+            "kind": "datetime"
+          },
+          "wire": "expirationTime",
+          "xml": {
+            "name": "ExpirationTime"
+          }
+        },
+        {
+          "docs": "An opaque value required to delete the message. If deletion fails using this\nPopReceipt then the message has been dequeued by another client.",
+          "name": "pop-receipt",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "popReceipt",
+          "xml": {
+            "name": "PopReceipt"
+          }
+        },
+        {
+          "docs": "The time that the message will again become visible in the queue.",
+          "name": "time-next-visible",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc7231",
+            "kind": "datetime"
+          },
+          "wire": "timeNextVisible",
+          "xml": {
+            "name": "TimeNextVisible"
+          }
+        },
+        {
+          "docs": "The number of times the message has been dequeued.",
+          "name": "dequeue-count",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int64"
+          },
+          "wire": "dequeueCount",
+          "xml": {
+            "name": "DequeueCount"
+          }
+        },
+        {
+          "docs": "The content of the message.",
+          "name": "message-text",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "messageText",
+          "xml": {
+            "name": "MessageText"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "QueueMessage"
+      }
+    },
+    "ReceivedMessages": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The response of receive messages.",
+      "kind": "model",
+      "name": "ReceivedMessages",
+      "properties": [
+        {
+          "docs": "The list of received messages.",
+          "name": "items",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "ReceivedMessage"
+            },
+            "kind": "array"
+          },
+          "wire": "items",
+          "xml": {
+            "name": "QueueMessage",
+            "unwrapped": true
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "QueueMessagesList"
+      }
+    },
+    "RetentionPolicy": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The retention policy.",
+      "kind": "model",
+      "name": "RetentionPolicy",
+      "properties": [
+        {
+          "docs": "Whether to enable the retention policy.",
+          "name": "enabled",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "enabled",
+          "xml": {
+            "name": "Enabled"
+          }
+        },
+        {
+          "docs": "The number of days to retain the logs.",
+          "name": "days",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "days",
+          "xml": {
+            "name": "Days"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "RetentionPolicy"
+      }
+    },
+    "SentMessage": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The sent queue message.",
+      "kind": "model",
+      "name": "SentMessage",
+      "properties": [
+        {
+          "docs": "The ID of the message.",
+          "name": "message-id",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "messageId",
+          "xml": {
+            "name": "MessageId"
+          }
+        },
+        {
+          "docs": "The time the message was inserted into the queue.",
+          "name": "insertion-time",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc7231",
+            "kind": "datetime"
+          },
+          "wire": "insertionTime",
+          "xml": {
+            "name": "InsertionTime"
+          }
+        },
+        {
+          "docs": "The time that the message will expire and be automatically deleted.",
+          "name": "expiration-time",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc7231",
+            "kind": "datetime"
+          },
+          "wire": "expirationTime",
+          "xml": {
+            "name": "ExpirationTime"
+          }
+        },
+        {
+          "docs": "An opaque value required to delete the message. If deletion fails using this\nPopReceipt then the message has been dequeued by another client.",
+          "name": "pop-receipt",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "popReceipt",
+          "xml": {
+            "name": "PopReceipt"
+          }
+        },
+        {
+          "docs": "The time that the message will again become visible in the queue.",
+          "name": "time-next-visible",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc7231",
+            "kind": "datetime"
+          },
+          "wire": "timeNextVisible",
+          "xml": {
+            "name": "TimeNextVisible"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "QueueMessage"
+      }
+    },
+    "SignedIdentifier": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The signed identifier.",
+      "kind": "model",
+      "name": "SignedIdentifier",
+      "properties": [
+        {
+          "docs": "The unique ID for the signed identifier.",
+          "name": "id",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id",
+          "xml": {
+            "name": "Id"
+          }
+        },
+        {
+          "docs": "The access policy for the signed identifier.",
+          "name": "access-policy",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "AccessPolicy"
+          },
+          "wire": "accessPolicy",
+          "xml": {
+            "name": "AccessPolicy"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "SignedIdentifier"
+      }
+    },
+    "SignedIdentifiers": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An array of signed identifiers.",
+      "kind": "model",
+      "name": "SignedIdentifiers",
+      "properties": [
+        {
+          "docs": "The list of signed identifiers.",
+          "name": "items",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "SignedIdentifier"
+            },
+            "kind": "array"
+          },
+          "wire": "items",
+          "xml": {
+            "name": "SignedIdentifier",
+            "unwrapped": true
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "SignedIdentifiers"
+      }
+    },
+    "StorageErrorCode": {
+      "docs": "Error codes returned by the service",
+      "extensible": true,
+      "kind": "enum",
+      "name": "StorageErrorCode",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "AccountAlreadyExists",
+          "name": "account-already-exists",
+          "value": "AccountAlreadyExists"
+        },
+        {
+          "docs": "AccountBeingCreated",
+          "name": "account-being-created",
+          "value": "AccountBeingCreated"
+        },
+        {
+          "docs": "AccountIsDisabled",
+          "name": "account-is-disabled",
+          "value": "AccountIsDisabled"
+        },
+        {
+          "docs": "AuthenticationFailed",
+          "name": "authentication-failed",
+          "value": "AuthenticationFailed"
+        },
+        {
+          "docs": "AuthorizationFailure",
+          "name": "authorization-failure",
+          "value": "AuthorizationFailure"
+        },
+        {
+          "docs": "ConditionHeadersNotSupported",
+          "name": "condition-headers-not-supported",
+          "value": "ConditionHeadersNotSupported"
+        },
+        {
+          "docs": "ConditionNotMet",
+          "name": "condition-not-met",
+          "value": "ConditionNotMet"
+        },
+        {
+          "docs": "EmptyMetadataKey",
+          "name": "empty-metadata-key",
+          "value": "EmptyMetadataKey"
+        },
+        {
+          "docs": "InsufficientAccountPermissions",
+          "name": "insufficient-account-permissions",
+          "value": "InsufficientAccountPermissions"
+        },
+        {
+          "docs": "InternalError",
+          "name": "internal-error",
+          "value": "InternalError"
+        },
+        {
+          "docs": "InvalidAuthenticationInfo",
+          "name": "invalid-authentication-info",
+          "value": "InvalidAuthenticationInfo"
+        },
+        {
+          "docs": "InvalidHeaderValue",
+          "name": "invalid-header-value",
+          "value": "InvalidHeaderValue"
+        },
+        {
+          "docs": "InvalidHttpVerb",
+          "name": "invalid-http-verb",
+          "value": "InvalidHttpVerb"
+        },
+        {
+          "docs": "InvalidInput",
+          "name": "invalid-input",
+          "value": "InvalidInput"
+        },
+        {
+          "docs": "InvalidMd5",
+          "name": "invalid-md5",
+          "value": "InvalidMd5"
+        },
+        {
+          "docs": "InvalidMetadata",
+          "name": "invalid-metadata",
+          "value": "InvalidMetadata"
+        },
+        {
+          "docs": "InvalidQueryParameterValue",
+          "name": "invalid-query-parameter-value",
+          "value": "InvalidQueryParameterValue"
+        },
+        {
+          "docs": "InvalidRange",
+          "name": "invalid-range",
+          "value": "InvalidRange"
+        },
+        {
+          "docs": "InvalidResourceName",
+          "name": "invalid-resource-name",
+          "value": "InvalidResourceName"
+        },
+        {
+          "docs": "InvalidUri",
+          "name": "invalid-uri",
+          "value": "InvalidUri"
+        },
+        {
+          "docs": "InvalidXmlDocument",
+          "name": "invalid-xml-document",
+          "value": "InvalidXmlDocument"
+        },
+        {
+          "docs": "InvalidXmlNodeValue",
+          "name": "invalid-xml-node-value",
+          "value": "InvalidXmlNodeValue"
+        },
+        {
+          "docs": "Md5Mismatch",
+          "name": "md5-mismatch",
+          "value": "Md5Mismatch"
+        },
+        {
+          "docs": "MetadataTooLarge",
+          "name": "metadata-too-large",
+          "value": "MetadataTooLarge"
+        },
+        {
+          "docs": "MissingContentLengthHeader",
+          "name": "missing-content-length-header",
+          "value": "MissingContentLengthHeader"
+        },
+        {
+          "docs": "MissingRequiredQueryParameter",
+          "name": "missing-required-query-parameter",
+          "value": "MissingRequiredQueryParameter"
+        },
+        {
+          "docs": "MissingRequiredHeader",
+          "name": "missing-required-header",
+          "value": "MissingRequiredHeader"
+        },
+        {
+          "docs": "MissingRequiredXmlNode",
+          "name": "missing-required-xml-node",
+          "value": "MissingRequiredXmlNode"
+        },
+        {
+          "docs": "MultipleConditionHeadersNotSupported",
+          "name": "multiple-condition-headers-not-supported",
+          "value": "MultipleConditionHeadersNotSupported"
+        },
+        {
+          "docs": "OperationTimedOut",
+          "name": "operation-timed-out",
+          "value": "OperationTimedOut"
+        },
+        {
+          "docs": "OutOfRangeInput",
+          "name": "out-of-range-input",
+          "value": "OutOfRangeInput"
+        },
+        {
+          "docs": "OutOfRangeQueryParameterValue",
+          "name": "out-of-range-query-parameter-value",
+          "value": "OutOfRangeQueryParameterValue"
+        },
+        {
+          "docs": "RequestBodyTooLarge",
+          "name": "request-body-too-large",
+          "value": "RequestBodyTooLarge"
+        },
+        {
+          "docs": "ResourceTypeMismatch",
+          "name": "resource-type-mismatch",
+          "value": "ResourceTypeMismatch"
+        },
+        {
+          "docs": "RequestUrlFailedToParse",
+          "name": "request-url-failed-to-parse",
+          "value": "RequestUrlFailedToParse"
+        },
+        {
+          "docs": "ResourceAlreadyExists",
+          "name": "resource-already-exists",
+          "value": "ResourceAlreadyExists"
+        },
+        {
+          "docs": "ResourceNotFound",
+          "name": "resource-not-found",
+          "value": "ResourceNotFound"
+        },
+        {
+          "docs": "ServerBusy",
+          "name": "server-busy",
+          "value": "ServerBusy"
+        },
+        {
+          "docs": "UnsupportedHeader",
+          "name": "unsupported-header",
+          "value": "UnsupportedHeader"
+        },
+        {
+          "docs": "UnsupportedXmlNode",
+          "name": "unsupported-xml-node",
+          "value": "UnsupportedXmlNode"
+        },
+        {
+          "docs": "UnsupportedQueryParameter",
+          "name": "unsupported-query-parameter",
+          "value": "UnsupportedQueryParameter"
+        },
+        {
+          "docs": "UnsupportedHttpVerb",
+          "name": "unsupported-http-verb",
+          "value": "UnsupportedHttpVerb"
+        },
+        {
+          "docs": "InvalidMarker",
+          "name": "invalid-marker",
+          "value": "InvalidMarker"
+        },
+        {
+          "docs": "MessageNotFound",
+          "name": "message-not-found",
+          "value": "MessageNotFound"
+        },
+        {
+          "docs": "MessageTooLarge",
+          "name": "message-too-large",
+          "value": "MessageTooLarge"
+        },
+        {
+          "docs": "PopReceiptMismatch",
+          "name": "pop-receipt-mismatch",
+          "value": "PopReceiptMismatch"
+        },
+        {
+          "docs": "QueueAlreadyExists",
+          "name": "queue-already-exists",
+          "value": "QueueAlreadyExists"
+        },
+        {
+          "docs": "QueueBeingDeleted",
+          "name": "queue-being-deleted",
+          "value": "QueueBeingDeleted"
+        },
+        {
+          "docs": "QueueDisabled",
+          "name": "queue-disabled",
+          "value": "QueueDisabled"
+        },
+        {
+          "docs": "QueueNotEmpty",
+          "name": "queue-not-empty",
+          "value": "QueueNotEmpty"
+        },
+        {
+          "docs": "QueueNotFound",
+          "name": "queue-not-found",
+          "value": "QueueNotFound"
+        },
+        {
+          "docs": "AuthorizationSourceIPMismatch",
+          "name": "authorization-source-ip-mismatch",
+          "value": "AuthorizationSourceIPMismatch"
+        },
+        {
+          "docs": "AuthorizationProtocolMismatch",
+          "name": "authorization-protocol-mismatch",
+          "value": "AuthorizationProtocolMismatch"
+        },
+        {
+          "docs": "AuthorizationPermissionMismatch",
+          "name": "authorization-permission-mismatch",
+          "value": "AuthorizationPermissionMismatch"
+        },
+        {
+          "docs": "AuthorizationServiceMismatch",
+          "name": "authorization-service-mismatch",
+          "value": "AuthorizationServiceMismatch"
+        },
+        {
+          "docs": "AuthorizationResourceTypeMismatch",
+          "name": "authorization-resource-type-mismatch",
+          "value": "AuthorizationResourceTypeMismatch"
+        },
+        {
+          "docs": "FeatureVersionMismatch",
+          "name": "feature-version-mismatch",
+          "value": "FeatureVersionMismatch"
+        }
+      ]
+    },
+    "UserDelegationKey": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A user delegation key.",
+      "kind": "model",
+      "name": "UserDelegationKey",
+      "properties": [
+        {
+          "docs": "The Entra ID object ID in GUID format.",
+          "name": "signed-oid",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "signedOid",
+          "xml": {
+            "name": "SignedOid"
+          }
+        },
+        {
+          "docs": "The Entra ID tenant ID in GUID format.",
+          "name": "signed-tid",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "signedTid",
+          "xml": {
+            "name": "SignedTid"
+          }
+        },
+        {
+          "docs": "The date-time the key is active.",
+          "name": "signed-start",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "signedStart",
+          "xml": {
+            "name": "SignedStart"
+          }
+        },
+        {
+          "docs": "The date-time the key expires.",
+          "name": "signed-expiry",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "signedExpiry",
+          "xml": {
+            "name": "SignedExpiry"
+          }
+        },
+        {
+          "docs": "The service that created the key.",
+          "name": "signed-service",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "signedService",
+          "xml": {
+            "name": "SignedService"
+          }
+        },
+        {
+          "docs": "The service version used when creating the key.",
+          "name": "signed-version",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "signedVersion",
+          "xml": {
+            "name": "SignedVersion"
+          }
+        },
+        {
+          "docs": "The delegated user tenant ID in Entra ID. Return if DelegatedUserTid is specified.",
+          "name": "signed-delegated-user-tid",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "signedDelegatedUserTid",
+          "xml": {
+            "name": "SignedDelegatedUserTid"
+          }
+        },
+        {
+          "docs": "The key as a base64 string.",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "value",
+          "xml": {
+            "name": "Value"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "UserDelegationKey"
+      }
+    }
+  }
+}
