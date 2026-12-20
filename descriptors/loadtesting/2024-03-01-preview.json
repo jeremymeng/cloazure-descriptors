@@ -1,0 +1,5989 @@
+{
+  "auth": [
+    {
+      "scopes": [
+        "https://cnt-prod.loadtesting.azure.com/.default"
+      ],
+      "type": "oauth2"
+    }
+  ],
+  "clients": {
+    "load-test-administration-client": {
+      "endpoint": {
+        "params": [
+          {
+            "client-param": true,
+            "in": "endpoint",
+            "name": "endpoint",
+            "required": true,
+            "style": null,
+            "type": {
+              "format": "url",
+              "kind": "string"
+            },
+            "wire": "endpoint"
+          }
+        ],
+        "template": "https://{endpoint}"
+      },
+      "name": "load-test-administration-client",
+      "operations": [
+        "create-or-update-test",
+        "create-or-update-app-components",
+        "create-or-update-server-metrics-config",
+        "get-app-components",
+        "get-server-metrics-config",
+        "get-test",
+        "get-test-file",
+        "list-test-files",
+        "list-tests",
+        "upload-test-file",
+        "delete-test-file",
+        "delete-test",
+        "create-or-update-trigger",
+        "delete-trigger",
+        "get-trigger",
+        "list-trigger"
+      ],
+      "params": [
+        {
+          "client-param": true,
+          "default": "2024-03-01-preview",
+          "docs": "The API version to use for this operation.",
+          "in": "query",
+          "name": "api-version",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "api-version"
+        }
+      ],
+      "parent": null
+    },
+    "load-test-run-client": {
+      "endpoint": {
+        "params": [
+          {
+            "client-param": true,
+            "in": "endpoint",
+            "name": "endpoint",
+            "required": true,
+            "style": null,
+            "type": {
+              "format": "url",
+              "kind": "string"
+            },
+            "wire": "endpoint"
+          }
+        ],
+        "template": "https://{endpoint}"
+      },
+      "name": "load-test-run-client",
+      "operations": [
+        "create-or-update-test-run",
+        "create-or-update-test-run-app-components",
+        "create-or-update-test-run-server-metrics-config",
+        "delete-test-run",
+        "get-test-run-app-components",
+        "get-test-run-server-metrics-config",
+        "get-test-run",
+        "get-test-run-file",
+        "list-metric-dimension-values",
+        "list-metric-definitions",
+        "list-metric-namespaces",
+        "list-metrics",
+        "list-test-runs",
+        "stop-test-run"
+      ],
+      "params": [
+        {
+          "client-param": true,
+          "default": "2024-03-01-preview",
+          "docs": "The API version to use for this operation.",
+          "in": "query",
+          "name": "api-version",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "api-version"
+        }
+      ],
+      "parent": null
+    }
+  },
+  "descriptor-version": 1,
+  "operations": {
+    "create-or-update-app-components": {
+      "body": {
+        "content-types": [
+          "application/merge-patch+json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "body",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "TestAppComponents"
+          }
+        }
+      },
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Add an app component to a test by providing the resource Id, name and type.",
+      "error": null,
+      "http": {
+        "method": "patch",
+        "path": "/tests/{testId}/app-components"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "create-or-update-app-components",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/merge-patch+json",
+          "docs": "Content type.",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content-type"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            201,
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestAppComponents"
+          }
+        }
+      ],
+      "wire": "createOrUpdateAppComponents"
+    },
+    "create-or-update-server-metrics-config": {
+      "body": {
+        "content-types": [
+          "application/merge-patch+json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "body",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "TestServerMetricsConfiguration"
+          }
+        }
+      },
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Configure server metrics for a test",
+      "error": null,
+      "http": {
+        "method": "patch",
+        "path": "/tests/{testId}/server-metrics-config"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "create-or-update-server-metrics-config",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/merge-patch+json",
+          "docs": "Content type.",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content-type"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            201,
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestServerMetricsConfiguration"
+          }
+        }
+      ],
+      "wire": "createOrUpdateServerMetricsConfig"
+    },
+    "create-or-update-test": {
+      "body": {
+        "content-types": [
+          "application/merge-patch+json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "body",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "Test"
+          }
+        }
+      },
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Create a new test or update an existing test by providing the test Id.",
+      "error": null,
+      "http": {
+        "method": "patch",
+        "path": "/tests/{testId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "create-or-update-test",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique test identifier for the load test, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/merge-patch+json",
+          "docs": "This request has a JSON Merge Patch body.",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            201,
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "Test"
+          }
+        }
+      ],
+      "wire": "createOrUpdateTest"
+    },
+    "create-or-update-test-run": {
+      "body": {
+        "content-types": [
+          "application/merge-patch+json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "body",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "TestRun"
+          }
+        }
+      },
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "Create and start a new test run with the given test run Id.",
+      "error": null,
+      "http": {
+        "method": "patch",
+        "path": "/test-runs/{testRunId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "create-or-update-test-run",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique test run identifier for the load test run, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/merge-patch+json",
+          "docs": "This request has a JSON Merge Patch body.",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "docs": "Existing test run identifier that should be rerun, if this is provided, the\ntest will run with the JMX file, configuration and app components from the\nexisting test run. You can override the configuration values for new test run\nin the request body.",
+          "in": "query",
+          "name": "old-test-run-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "oldTestRunId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            201,
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestRun"
+          }
+        }
+      ],
+      "wire": "createOrUpdateTestRun"
+    },
+    "create-or-update-test-run-app-components": {
+      "body": {
+        "content-types": [
+          "application/merge-patch+json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "body",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunAppComponents"
+          }
+        }
+      },
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "Add an app component to a test run by providing the resource Id, name and type.",
+      "error": null,
+      "http": {
+        "method": "patch",
+        "path": "/test-runs/{testRunId}/app-components"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "create-or-update-test-run-app-components",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/merge-patch+json",
+          "docs": "Content type.",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content-type"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test run, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            201,
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestRunAppComponents"
+          }
+        }
+      ],
+      "wire": "createOrUpdateAppComponents"
+    },
+    "create-or-update-test-run-server-metrics-config": {
+      "body": {
+        "content-types": [
+          "application/merge-patch+json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "body",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunServerMetricsConfiguration"
+          }
+        }
+      },
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "Configure server metrics for a test run",
+      "error": null,
+      "http": {
+        "method": "patch",
+        "path": "/test-runs/{testRunId}/server-metrics-config"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "create-or-update-test-run-server-metrics-config",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/merge-patch+json",
+          "docs": "Content type.",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content-type"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test run, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            201,
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestRunServerMetricsConfiguration"
+          }
+        }
+      ],
+      "wire": "createOrUpdateServerMetricsConfig"
+    },
+    "create-or-update-trigger": {
+      "body": {
+        "content-types": [
+          "application/merge-patch+json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "body",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "Trigger"
+          }
+        }
+      },
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Create a new trigger or update an existing trigger by providing the trigger Id.",
+      "error": null,
+      "http": {
+        "method": "patch",
+        "path": "/triggers/{triggerId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "create-or-update-trigger",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The unique identifier of the trigger.",
+          "in": "path",
+          "name": "trigger-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "triggerId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/merge-patch+json",
+          "docs": "This request has a JSON Merge Patch body.",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            201,
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "Trigger"
+          }
+        }
+      ],
+      "wire": "createOrUpdateTrigger"
+    },
+    "delete-test": {
+      "body": null,
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Delete a test by its test Id.",
+      "error": null,
+      "http": {
+        "method": "delete",
+        "path": "/tests/{testId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "delete-test",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique test identifier for the load test, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "deleteTest"
+    },
+    "delete-test-file": {
+      "body": null,
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Delete file by the file name for a test",
+      "error": null,
+      "http": {
+        "method": "delete",
+        "path": "/tests/{testId}/files/{fileName}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "delete-test-file",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique test identifier for the load test, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "client-param": false,
+          "docs": "Name of the file.",
+          "in": "path",
+          "name": "file-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "fileName"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "deleteTestFile"
+    },
+    "delete-test-run": {
+      "body": null,
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "Delete an existing load test run by providing the testRunId.",
+      "error": null,
+      "http": {
+        "method": "delete",
+        "path": "/test-runs/{testRunId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "delete-test-run",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique test run identifier for the load test run, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "deleteTestRun"
+    },
+    "delete-trigger": {
+      "body": null,
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Delete a trigger by its trigger Id.",
+      "error": null,
+      "http": {
+        "method": "delete",
+        "path": "/triggers/{triggerId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "delete-trigger",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The unique identifier of the trigger.",
+          "in": "path",
+          "name": "trigger-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "triggerId"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "deleteTrigger"
+    },
+    "get-app-components": {
+      "body": null,
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Get associated app component (collection of azure resources) for the given test.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/tests/{testId}/app-components"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-app-components",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestAppComponents"
+          }
+        }
+      ],
+      "wire": "getAppComponents"
+    },
+    "get-server-metrics-config": {
+      "body": null,
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "List server metrics configuration for the given test.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/tests/{testId}/server-metrics-config"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-server-metrics-config",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestServerMetricsConfiguration"
+          }
+        }
+      ],
+      "wire": "getServerMetricsConfig"
+    },
+    "get-test": {
+      "body": null,
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Get load test details by test Id",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/tests/{testId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-test",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique test identifier for the load test, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "Test"
+          }
+        }
+      ],
+      "wire": "getTest"
+    },
+    "get-test-file": {
+      "body": null,
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Get all the files that are associated with a test.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/tests/{testId}/files/{fileName}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-test-file",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique test identifier for the load test, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "client-param": false,
+          "docs": "Name of the file.",
+          "in": "path",
+          "name": "file-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "fileName"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestFileInfo"
+          }
+        }
+      ],
+      "wire": "getTestFile"
+    },
+    "get-test-run": {
+      "body": null,
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "Get test run details by test run Id.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/test-runs/{testRunId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-test-run",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique test run identifier for the load test run, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestRun"
+          }
+        }
+      ],
+      "wire": "getTestRun"
+    },
+    "get-test-run-app-components": {
+      "body": null,
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "Get associated app component (collection of azure resources) for the given test\nrun.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/test-runs/{testRunId}/app-components"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-test-run-app-components",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test run, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestRunAppComponents"
+          }
+        }
+      ],
+      "wire": "getAppComponents"
+    },
+    "get-test-run-file": {
+      "body": null,
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "Get test run file by file name.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/test-runs/{testRunId}/files/{fileName}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-test-run-file",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique test run identifier for the load test run, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "client-param": false,
+          "docs": "Name of the file.",
+          "in": "path",
+          "name": "file-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "fileName"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestRunFileInfo"
+          }
+        }
+      ],
+      "wire": "getTestRunFile"
+    },
+    "get-test-run-server-metrics-config": {
+      "body": null,
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "Get associated server metrics configuration for the given test run.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/test-runs/{testRunId}/server-metrics-config"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-test-run-server-metrics-config",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test run, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestRunServerMetricsConfiguration"
+          }
+        }
+      ],
+      "wire": "getServerMetricsConfig"
+    },
+    "get-trigger": {
+      "body": null,
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Get trigger details by trigger Id.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/triggers/{triggerId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-trigger",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The unique identifier of the trigger.",
+          "in": "path",
+          "name": "trigger-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "triggerId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "Trigger"
+          }
+        }
+      ],
+      "wire": "getTrigger"
+    },
+    "list-metric-definitions": {
+      "body": null,
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "List the metric definitions for a load test run.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/test-runs/{testRunId}/metric-definitions"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "list-metric-definitions",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test run, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "client-param": false,
+          "docs": "Metric namespace to query metric definitions for.",
+          "in": "query",
+          "name": "metric-namespace",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "metricNamespace"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "MetricDefinitionCollection"
+          }
+        }
+      ],
+      "wire": "listMetricDefinitions"
+    },
+    "list-metric-dimension-values": {
+      "body": null,
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "List the dimension values for the given metric dimension name.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/test-runs/{testRunId}/metric-dimensions/{name}/values"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "list-metric-dimension-values",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test run, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "client-param": false,
+          "docs": "Dimension name",
+          "in": "path",
+          "name": "name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        },
+        {
+          "client-param": false,
+          "docs": "Metric name",
+          "in": "query",
+          "name": "metricname",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "metricname"
+        },
+        {
+          "client-param": false,
+          "docs": "The interval (i.e. timegrain) of the query.",
+          "in": "query",
+          "name": "interval",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "ref",
+            "name": "TimeGrain"
+          },
+          "wire": "interval"
+        },
+        {
+          "client-param": false,
+          "docs": "Metric namespace to query metric definitions for.",
+          "in": "query",
+          "name": "metric-namespace",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "metricNamespace"
+        },
+        {
+          "client-param": false,
+          "docs": "The timespan of the query. It is a string with the following format 'startDateTime_ISO/endDateTime_ISO'.",
+          "in": "query",
+          "name": "timespan",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "timespan"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "DimensionValueList"
+          }
+        }
+      ],
+      "wire": "listMetricDimensionValues"
+    },
+    "list-metric-namespaces": {
+      "body": null,
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "List the metric namespaces for a load test run.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/test-runs/{testRunId}/metric-namespaces"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "list-metric-namespaces",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test run, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "MetricNamespaceCollection"
+          }
+        }
+      ],
+      "wire": "listMetricNamespaces"
+    },
+    "list-metrics": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "body",
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "MetricRequestPayload"
+          }
+        }
+      },
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "List the metric values for a load test run.",
+      "error": null,
+      "http": {
+        "method": "post",
+        "path": "/test-runs/{testRunId}/metrics"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "list-metrics",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test run, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "client-param": false,
+          "docs": "The aggregation",
+          "in": "query",
+          "name": "aggregation",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "aggregation"
+        },
+        {
+          "client-param": false,
+          "docs": "Metric name",
+          "in": "query",
+          "name": "metricname",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "metricname"
+        },
+        {
+          "client-param": false,
+          "docs": "The interval (i.e. timegrain) of the query.",
+          "in": "query",
+          "name": "interval",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "ref",
+            "name": "TimeGrain"
+          },
+          "wire": "interval"
+        },
+        {
+          "client-param": false,
+          "docs": "Metric namespace to query metric definitions for.",
+          "in": "query",
+          "name": "metric-namespace",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "metricNamespace"
+        },
+        {
+          "client-param": false,
+          "docs": "The timespan of the query. It is a string with the following format 'startDateTime_ISO/endDateTime_ISO'.",
+          "in": "query",
+          "name": "timespan",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "timespan"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "Metrics"
+          }
+        }
+      ],
+      "wire": "listMetrics"
+    },
+    "list-test-files": {
+      "body": null,
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Get all test files.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/tests/{testId}/files"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "list-test-files",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique test identifier for the load test, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "PagedTestFileInfo"
+          }
+        }
+      ],
+      "wire": "listTestFiles"
+    },
+    "list-test-runs": {
+      "body": null,
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "Get all test runs for the given filters.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/test-runs"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "list-test-runs",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Sort on the supported fields in (field asc/desc) format. eg: createdDateTime asc.\nSupported fields - createdDateTime, executedDateTime (legacy)",
+          "in": "query",
+          "name": "orderby",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "orderby"
+        },
+        {
+          "client-param": false,
+          "docs": "Prefix based, case sensitive search on searchable fields - description,\nexecutedUser. For example, to search for a test run, with description 500 VUs,\nthe search parameter can be 500.",
+          "in": "query",
+          "name": "search",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "search"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name of an existing load test.",
+          "in": "query",
+          "name": "test-id",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "client-param": false,
+          "docs": "Start DateTime(RFC 3339 literal format) of test-run execution time filter range.",
+          "in": "query",
+          "name": "execution-from",
+          "required": false,
+          "style": null,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "executionFrom"
+        },
+        {
+          "client-param": false,
+          "docs": "End DateTime(RFC 3339 literal format) of test-run execution time filter range.",
+          "in": "query",
+          "name": "execution-to",
+          "required": false,
+          "style": null,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "executionTo"
+        },
+        {
+          "client-param": false,
+          "docs": "Comma separated list of test run status.",
+          "in": "query",
+          "name": "status",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "status"
+        },
+        {
+          "client-param": false,
+          "docs": "Number of results in response.",
+          "in": "query",
+          "name": "maxpagesize",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxpagesize"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "PagedTestRun"
+          }
+        }
+      ],
+      "wire": "listTestRuns"
+    },
+    "list-tests": {
+      "body": null,
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Get all load tests by the fully qualified resource Id e.g\nsubscriptions/{subId}/resourceGroups/{rg}/providers/Microsoft.LoadTestService/loadtests/{resName}.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/tests"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "list-tests",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Sort on the supported fields in (field asc/desc) format. eg:\nlastModifiedDateTime asc. Supported fields - lastModifiedDateTime",
+          "in": "query",
+          "name": "orderby",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "orderby"
+        },
+        {
+          "client-param": false,
+          "docs": "Prefix based, case sensitive search on searchable fields - displayName,\ncreatedBy. For example, to search for a test, with display name is Login Test,\nthe search parameter can be Login.",
+          "in": "query",
+          "name": "search",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "search"
+        },
+        {
+          "client-param": false,
+          "docs": "Start DateTime(RFC 3339 literal format) of the last updated time range to filter tests.",
+          "in": "query",
+          "name": "last-modified-start-time",
+          "required": false,
+          "style": null,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastModifiedStartTime"
+        },
+        {
+          "client-param": false,
+          "docs": "End DateTime(RFC 3339 literal format) of the last updated time range to filter tests.",
+          "in": "query",
+          "name": "last-modified-end-time",
+          "required": false,
+          "style": null,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastModifiedEndTime"
+        },
+        {
+          "client-param": false,
+          "docs": "Number of results in response.",
+          "in": "query",
+          "name": "maxpagesize",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxpagesize"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "PagedTest"
+          }
+        }
+      ],
+      "wire": "listTests"
+    },
+    "list-trigger": {
+      "body": null,
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Get all triggers for the given filters.",
+      "error": null,
+      "http": {
+        "method": "get",
+        "path": "/triggers"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "list-trigger",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Search based on triggers associated with the provided test ids.",
+          "in": "query",
+          "name": "test-ids",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testIds"
+        },
+        {
+          "client-param": false,
+          "docs": "Filter triggers based on a comma separated list of states.",
+          "in": "query",
+          "name": "states",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "ref",
+            "name": "TriggerState"
+          },
+          "wire": "states"
+        },
+        {
+          "client-param": false,
+          "docs": "Start DateTime(RFC 3339 literal format) of the last updated time range to filter triggers.",
+          "in": "query",
+          "name": "last-modified-start-time",
+          "required": false,
+          "style": null,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastModifiedStartTime"
+        },
+        {
+          "client-param": false,
+          "docs": "End DateTime(RFC 3339 literal format) of the last updated time range to filter triggers.",
+          "in": "query",
+          "name": "last-modified-end-time",
+          "required": false,
+          "style": null,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastModifiedEndTime"
+        },
+        {
+          "client-param": false,
+          "docs": "Number of results in response. Default page size is 50.",
+          "in": "query",
+          "name": "maxpagesize",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxpagesize"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "PagedTrigger"
+          }
+        }
+      ],
+      "wire": "listTrigger"
+    },
+    "stop-test-run": {
+      "body": null,
+      "client": "load-test-run-client",
+      "deprecated": false,
+      "docs": "Stop test run by test run Id.",
+      "error": null,
+      "http": {
+        "method": "post",
+        "path": "/test-runs/{testRunId}:stop"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "stop-test-run",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique test run identifier for the load test run, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-run-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestRun"
+          }
+        }
+      ],
+      "wire": "stop"
+    },
+    "upload-test-file": {
+      "body": {
+        "content-types": [
+          "application/octet-stream"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "body",
+          "required": true,
+          "type": {
+            "encoding": "binary",
+            "kind": "bytes"
+          }
+        }
+      },
+      "client": "load-test-administration-client",
+      "deprecated": false,
+      "docs": "Upload input file for a given test Id. File size can't be more than 50 MB.\nExisting file with same name for the given test will be overwritten. File\nshould be provided in the request body as application/octet-stream.",
+      "error": null,
+      "http": {
+        "method": "put",
+        "path": "/tests/{testId}/files/{fileName}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "upload-test-file",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/octet-stream",
+          "docs": "Content type.",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content-type"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for the load test, must contain only lower-case alphabetic,\nnumeric, underscore or hyphen characters.",
+          "in": "path",
+          "name": "test-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique name for test file with file extension like : App.jmx",
+          "in": "path",
+          "name": "file-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "fileName"
+        },
+        {
+          "client-param": false,
+          "docs": "File type",
+          "in": "query",
+          "name": "file-type",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "ref",
+            "name": "FileType"
+          },
+          "wire": "fileType"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            201
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "TestFileInfo"
+          }
+        }
+      ],
+      "wire": "uploadTestFile"
+    }
+  },
+  "provenance": {
+    "emitter": "0.1.0",
+    "overlay": {
+      "git-blob": "d83182666148784497497f8b3f82c1dd685c52bf",
+      "path": "loadtesting/client.tsp"
+    },
+    "spec-commit": "6ac69a587b7fe419e684d7145c1aa4a218ec97e7",
+    "spec-directory": "specification/loadtestservice/data-plane/loadtesting",
+    "spec-repo": "Azure/azure-rest-api-specs",
+    "tcgc": "0.74.0",
+    "typespec-compiler": "1.18.0"
+  },
+  "service": {
+    "api-version": "2024-03-01-preview",
+    "api-versions": [
+      "2022-11-01",
+      "2023-04-01-preview",
+      "2024-03-01-preview",
+      "2024-05-01-preview",
+      "2024-07-01-preview",
+      "2024-12-01-preview",
+      "2025-03-01-preview",
+      "2025-11-01-preview",
+      "2026-04-01"
+    ],
+    "docs": "These APIs allow end users to create, view and run load tests using Azure Load Test Service.",
+    "id": "loadtesting",
+    "resource-provider-namespace": "Microsoft.LoadTestService",
+    "title": "Azure Load Testing"
+  },
+  "types": {
+    "Aggregation": {
+      "docs": "Aggregation type.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "Aggregation",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Average value.",
+          "name": "average",
+          "value": "Average"
+        },
+        {
+          "docs": "Total count.",
+          "name": "count",
+          "value": "Count"
+        },
+        {
+          "docs": "Aggregation will be average in this case.",
+          "name": "none",
+          "value": "None"
+        },
+        {
+          "docs": "Total sum.",
+          "name": "total",
+          "value": "Total"
+        },
+        {
+          "docs": "90th percentile.",
+          "name": "percentile90",
+          "value": "Percentile90"
+        },
+        {
+          "docs": "95th percentile.",
+          "name": "percentile95",
+          "value": "Percentile95"
+        },
+        {
+          "docs": "99th percentile.",
+          "name": "percentile99",
+          "value": "Percentile99"
+        }
+      ]
+    },
+    "AppComponent": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An Azure resource object (Refer azure generic resource model :https://learn.microsoft.com/en-us/rest/api/resources/resources/get-by-id#genericresource)",
+      "kind": "model",
+      "name": "AppComponent",
+      "properties": [
+        {
+          "docs": "fully qualified resource Id e.g subscriptions/{subId}/resourceGroups/{rg}/providers/Microsoft.LoadTestService/loadtests/{resName}",
+          "name": "resource-id",
+          "read-only": true,
+          "required": true,
+          "type": {
+            "format": "armId",
+            "kind": "string"
+          },
+          "wire": "resourceId"
+        },
+        {
+          "docs": "Azure resource name, required while creating the app component.",
+          "name": "resource-name",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "resourceName"
+        },
+        {
+          "docs": "Azure resource type, required while creating the app component.",
+          "name": "resource-type",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "resourceType"
+        },
+        {
+          "docs": "Azure resource display name",
+          "name": "display-name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "displayName"
+        },
+        {
+          "docs": "Resource group name of the Azure resource",
+          "name": "resource-group",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "resourceGroup"
+        },
+        {
+          "docs": "Subscription Id of the Azure resource",
+          "name": "subscription-id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "subscriptionId"
+        },
+        {
+          "docs": "Kind of Azure resource type",
+          "name": "kind",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "kind"
+        }
+      ],
+      "subtypes": {}
+    },
+    "ArtifactsContainerInfo": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Artifacts container info.",
+      "kind": "model",
+      "name": "ArtifactsContainerInfo",
+      "properties": [
+        {
+          "docs": "This is a SAS URI to an Azure Storage Container that contains the test run artifacts.",
+          "name": "url",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "format": "url",
+            "kind": "string"
+          },
+          "wire": "url"
+        },
+        {
+          "docs": "Expiry time of the container (RFC 3339 literal format)",
+          "name": "expire-date-time",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "expireDateTime"
+        }
+      ],
+      "subtypes": {}
+    },
+    "AutoStopCriteria": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Auto stop criteria for a test. This will automatically stop a load test if the error percentage is high for a certain time window.",
+      "kind": "model",
+      "name": "AutoStopCriteria",
+      "properties": [
+        {
+          "docs": "Whether auto-stop should be disabled. The default value is false.",
+          "name": "auto-stop-disabled",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "autoStopDisabled"
+        },
+        {
+          "docs": "Threshold percentage of errors on which test run should be automatically stopped. Allowed values are in range of 0.0-100.0",
+          "name": "error-rate",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "errorRate"
+        },
+        {
+          "docs": "Time window during which the error percentage should be evaluated in seconds.",
+          "name": "error-rate-time-window-in-seconds",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "seconds",
+            "kind": "duration",
+            "wire-type": "integer"
+          },
+          "wire": "errorRateTimeWindowInSeconds"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateMetadata": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Certificates metadata",
+      "kind": "model",
+      "name": "CertificateMetadata",
+      "properties": [
+        {
+          "docs": "The value of the certificate for respective type",
+          "name": "value",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "Type of certificate",
+          "name": "type",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateType"
+          },
+          "wire": "type"
+        },
+        {
+          "docs": "Name of the certificate.",
+          "name": "name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateType": {
+      "docs": "Types of certificates supported.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "CertificateType",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "If the certificate is stored in an Azure Key Vault.",
+          "name": "key-vault-certificate-uri",
+          "value": "AKV_CERT_URI"
+        }
+      ]
+    },
+    "DimensionFilter": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Dimension name and values to filter",
+      "kind": "model",
+      "name": "DimensionFilter",
+      "properties": [
+        {
+          "docs": "The dimension name",
+          "name": "name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        },
+        {
+          "docs": "The dimension values. Maximum values can be 20.",
+          "name": "values",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "values"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DimensionValue": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Represents a metric dimension value.",
+      "kind": "model",
+      "name": "DimensionValue",
+      "properties": [
+        {
+          "docs": "The name of the dimension.",
+          "name": "name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        },
+        {
+          "docs": "The value of the dimension.",
+          "name": "value",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DimensionValueList": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Metrics dimension values.",
+      "kind": "model",
+      "name": "DimensionValueList",
+      "properties": [
+        {
+          "docs": "The dimension name",
+          "name": "name",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        },
+        {
+          "docs": "The dimension value",
+          "name": "value",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "Link for the next set of values in case of paginated results, if applicable.",
+          "name": "next-link",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "format": "url",
+            "kind": "string"
+          },
+          "wire": "nextLink"
+        }
+      ],
+      "subtypes": {}
+    },
+    "ErrorDetails": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Error details if there is any failure in load test run",
+      "kind": "model",
+      "name": "ErrorDetails",
+      "properties": [
+        {
+          "docs": "Error details in case test run was not successfully run.",
+          "name": "message",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "message"
+        }
+      ],
+      "subtypes": {}
+    },
+    "FileType": {
+      "docs": "Types of file supported.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "FileType",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "If the file is a JMX script.",
+          "name": "jmx-file",
+          "value": "JMX_FILE"
+        },
+        {
+          "docs": "If the file is a user properties file.",
+          "name": "user-properties",
+          "value": "USER_PROPERTIES"
+        },
+        {
+          "docs": "If the file is not among any of the other supported file types.",
+          "name": "additional-artifacts",
+          "value": "ADDITIONAL_ARTIFACTS"
+        },
+        {
+          "docs": "If the file is a compressed archive containing a collection of various artifacts or resources.",
+          "name": "zipped-artifacts",
+          "value": "ZIPPED_ARTIFACTS"
+        },
+        {
+          "docs": "If the file is a JSON config file to define the requests for a URL test.",
+          "name": "url-test-config",
+          "value": "URL_TEST_CONFIG"
+        },
+        {
+          "docs": "If the file is a test script.",
+          "name": "test-script",
+          "value": "TEST_SCRIPT"
+        }
+      ]
+    },
+    "FileValidationStatus": {
+      "docs": "File status.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "FileValidationStatus",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "File is not validated.",
+          "name": "not-validated",
+          "value": "NOT_VALIDATED"
+        },
+        {
+          "docs": "File is validated.",
+          "name": "validation-success",
+          "value": "VALIDATION_SUCCESS"
+        },
+        {
+          "docs": "File validation is failed.",
+          "name": "validation-failure",
+          "value": "VALIDATION_FAILURE"
+        },
+        {
+          "docs": "File validation is in progress.",
+          "name": "validation-initiated",
+          "value": "VALIDATION_INITIATED"
+        },
+        {
+          "docs": "Validation is not required.",
+          "name": "validation-not-required",
+          "value": "VALIDATION_NOT_REQUIRED"
+        }
+      ]
+    },
+    "LoadTestConfiguration": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Configurations for the load test.",
+      "kind": "model",
+      "name": "LoadTestConfiguration",
+      "properties": [
+        {
+          "docs": "The number of engine instances to execute load test. Supported values are in range of 1-400. Required for creating a new test.",
+          "name": "engine-instances",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "engineInstances"
+        },
+        {
+          "docs": "If false, Azure Load Testing copies and processes your input files unmodified\nacross all test engine instances. If true, Azure Load Testing splits the CSV\ninput data evenly across all engine instances. If you provide multiple CSV\nfiles, each file will be split evenly.",
+          "name": "split-all-cs-vs",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "splitAllCSVs"
+        },
+        {
+          "docs": "If true, optionalLoadTestConfig is required and JMX script for the load test is\nnot required to upload.",
+          "name": "quick-start-test",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "quickStartTest"
+        },
+        {
+          "docs": "Configuration for quick load test",
+          "name": "optional-load-test-config",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "OptionalLoadTestConfiguration"
+          },
+          "wire": "optionalLoadTestConfig"
+        },
+        {
+          "docs": "Region distribution configuration for the load test.",
+          "name": "regional-load-test-config",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "RegionalConfiguration"
+            },
+            "kind": "array"
+          },
+          "wire": "regionalLoadTestConfig"
+        }
+      ],
+      "subtypes": {}
+    },
+    "MetricAvailability": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Metric availability specifies the time grain (aggregation interval or frequency)",
+      "kind": "model",
+      "name": "MetricAvailability",
+      "properties": [
+        {
+          "docs": "The time grain specifies the aggregation interval for the metric. Expressed as\na duration 'PT1M', 'PT1H', etc.",
+          "name": "time-grain",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TimeGrain"
+          },
+          "wire": "timeGrain"
+        }
+      ],
+      "subtypes": {}
+    },
+    "MetricDefinition": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Metric definition",
+      "kind": "model",
+      "name": "MetricDefinition",
+      "properties": [
+        {
+          "docs": "List of dimensions",
+          "name": "dimensions",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "NameAndDescription"
+            },
+            "kind": "array"
+          },
+          "wire": "dimensions"
+        },
+        {
+          "docs": "The metric description",
+          "name": "description",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "description"
+        },
+        {
+          "docs": "The metric name",
+          "name": "name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        },
+        {
+          "docs": "The namespace the metric belongs to.",
+          "name": "namespace",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "namespace"
+        },
+        {
+          "docs": "The primary aggregation type value defining how to use the values for display.",
+          "name": "primary-aggregation-type",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "Aggregation"
+          },
+          "wire": "primaryAggregationType"
+        },
+        {
+          "docs": "The collection of what all aggregation types are supported.",
+          "name": "supported-aggregation-types",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "supportedAggregationTypes"
+        },
+        {
+          "docs": "The unit of the metric.",
+          "name": "unit",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "MetricUnit"
+          },
+          "wire": "unit"
+        },
+        {
+          "docs": "Metric availability specifies the time grain (aggregation interval or\nfrequency).",
+          "name": "metric-availabilities",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "MetricAvailability"
+            },
+            "kind": "array"
+          },
+          "wire": "metricAvailabilities"
+        }
+      ],
+      "subtypes": {}
+    },
+    "MetricDefinitionCollection": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Represents collection of metric definitions.",
+      "kind": "model",
+      "name": "MetricDefinitionCollection",
+      "properties": [
+        {
+          "docs": "the values for the metric definitions.",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "MetricDefinition"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "MetricNamespace": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Metric namespace class specifies the metadata for a metric namespace.",
+      "kind": "model",
+      "name": "MetricNamespace",
+      "properties": [
+        {
+          "docs": "The namespace description.",
+          "name": "description",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "description"
+        },
+        {
+          "docs": "The metric namespace name.",
+          "name": "name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        }
+      ],
+      "subtypes": {}
+    },
+    "MetricNamespaceCollection": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Represents collection of metric namespaces.",
+      "kind": "model",
+      "name": "MetricNamespaceCollection",
+      "properties": [
+        {
+          "docs": "The values for the metric namespaces.",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "MetricNamespace"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "MetricRequestPayload": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Filters to fetch the set of metric.",
+      "kind": "model",
+      "name": "MetricRequestPayload",
+      "properties": [
+        {
+          "docs": "Get metrics for specific dimension values. Example: Metric contains dimension\nlike SamplerName, Error. To retrieve all the time series data where SamplerName\nis equals to HTTPRequest1 or HTTPRequest2, the DimensionFilter value will be\n{\"SamplerName\", [\"HTTPRequest1\", \"HTTPRequest2\"}",
+          "name": "filters",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DimensionFilter"
+            },
+            "kind": "array"
+          },
+          "wire": "filters"
+        }
+      ],
+      "subtypes": {}
+    },
+    "MetricUnit": {
+      "docs": "Metric unit.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "MetricUnit",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "No unit specified.",
+          "name": "not-specified",
+          "value": "NotSpecified"
+        },
+        {
+          "docs": "Percentage.",
+          "name": "percent",
+          "value": "Percent"
+        },
+        {
+          "docs": "Value count.",
+          "name": "count",
+          "value": "Count"
+        },
+        {
+          "docs": "Seconds.",
+          "name": "seconds",
+          "value": "Seconds"
+        },
+        {
+          "docs": "Milliseconds",
+          "name": "milliseconds",
+          "value": "Milliseconds"
+        },
+        {
+          "docs": "Bytes",
+          "name": "bytes",
+          "value": "Bytes"
+        },
+        {
+          "docs": "Bytes per second",
+          "name": "bytes-per-second",
+          "value": "BytesPerSecond"
+        },
+        {
+          "docs": "Count per second",
+          "name": "count-per-second",
+          "value": "CountPerSecond"
+        }
+      ]
+    },
+    "MetricValue": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Represents a metric value.",
+      "kind": "model",
+      "name": "MetricValue",
+      "properties": [
+        {
+          "docs": "The timestamp for the metric value in RFC 3339 format.",
+          "name": "timestamp",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "timestamp"
+        },
+        {
+          "docs": "The metric value.",
+          "name": "value",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "Metrics": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The response to a metrics query.",
+      "kind": "model",
+      "name": "Metrics",
+      "properties": [
+        {
+          "docs": "The TimeSeriesElement items on this page",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "TimeSeriesElement"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "The link to the next page of items",
+          "name": "next-link",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "format": "url",
+            "kind": "string"
+          },
+          "wire": "nextLink"
+        }
+      ],
+      "subtypes": {}
+    },
+    "NameAndDescription": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The name and description",
+      "kind": "model",
+      "name": "NameAndDescription",
+      "properties": [
+        {
+          "docs": "The description",
+          "name": "description",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "description"
+        },
+        {
+          "docs": "The name",
+          "name": "name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        }
+      ],
+      "subtypes": {}
+    },
+    "OptionalLoadTestConfiguration": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Configuration for quick load test",
+      "kind": "model",
+      "name": "OptionalLoadTestConfiguration",
+      "properties": [
+        {
+          "docs": "Test URL. Provide the complete HTTP URL. For example, https://contoso-app.azurewebsites.net/login",
+          "name": "endpoint-url",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "endpointUrl"
+        },
+        {
+          "docs": "Target throughput (requests per second). This may not be necessarily achieved. The actual throughput will be lower if the application is not capable of handling it.",
+          "name": "requests-per-second",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "requestsPerSecond"
+        },
+        {
+          "docs": "Maximum response time in milliseconds of the API/endpoint.",
+          "name": "max-response-time-in-ms",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxResponseTimeInMs"
+        },
+        {
+          "docs": "No of concurrent virtual users.",
+          "name": "virtual-users",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "virtualUsers"
+        },
+        {
+          "docs": "Ramp up time in seconds.",
+          "name": "ramp-up-time",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "rampUpTime"
+        },
+        {
+          "docs": "Test run duration in seconds.",
+          "name": "duration",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "seconds",
+            "kind": "duration",
+            "wire-type": "integer"
+          },
+          "wire": "duration"
+        }
+      ],
+      "subtypes": {}
+    },
+    "PFMetrics": {
+      "docs": "Metrics for pass/fail criteria.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "PFMetrics",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Pass fail criteria for response time metric in milliseconds.",
+          "name": "response-time-in-milliseconds",
+          "value": "response_time_ms"
+        },
+        {
+          "docs": "Pass fail criteria for latency metric in milliseconds.",
+          "name": "latency",
+          "value": "latency"
+        },
+        {
+          "docs": "Pass fail criteria for error metric.",
+          "name": "error",
+          "value": "error"
+        },
+        {
+          "docs": "Pass fail criteria for total requests.",
+          "name": "requests",
+          "value": "requests"
+        },
+        {
+          "docs": "Pass fail criteria for request per second.",
+          "name": "requests-per-second",
+          "value": "requests_per_sec"
+        }
+      ]
+    },
+    "PagedTest": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Paged collection of Test items",
+      "kind": "model",
+      "name": "PagedTest",
+      "properties": [
+        {
+          "docs": "The Test items on this page",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "Test"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "The link to the next page of items",
+          "name": "next-link",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "format": "url",
+            "kind": "string"
+          },
+          "wire": "nextLink"
+        }
+      ],
+      "subtypes": {}
+    },
+    "PagedTestFileInfo": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Paged collection of TestFileInfo items",
+      "kind": "model",
+      "name": "PagedTestFileInfo",
+      "properties": [
+        {
+          "docs": "The TestFileInfo items on this page",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "TestFileInfo"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "The link to the next page of items",
+          "name": "next-link",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "format": "url",
+            "kind": "string"
+          },
+          "wire": "nextLink"
+        }
+      ],
+      "subtypes": {}
+    },
+    "PagedTestRun": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Paged collection of TestRun items",
+      "kind": "model",
+      "name": "PagedTestRun",
+      "properties": [
+        {
+          "docs": "The TestRun items on this page",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "TestRun"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "The link to the next page of items",
+          "name": "next-link",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "format": "url",
+            "kind": "string"
+          },
+          "wire": "nextLink"
+        }
+      ],
+      "subtypes": {}
+    },
+    "PagedTrigger": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Paged collection of Trigger items",
+      "kind": "model",
+      "name": "PagedTrigger",
+      "properties": [
+        {
+          "docs": "The Trigger items on this page",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "Trigger"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "The link to the next page of items",
+          "name": "next-link",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "format": "url",
+            "kind": "string"
+          },
+          "wire": "nextLink"
+        }
+      ],
+      "subtypes": {}
+    },
+    "PassFailAction": {
+      "docs": "Action to take on failure of pass/fail criteria.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "PassFailAction",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Test will continue to run even if pass fail metric criteria metric gets failed.",
+          "name": "continue",
+          "value": "continue"
+        },
+        {
+          "docs": "Test run will stop if pass fail criteria metric is not passed.",
+          "name": "stop",
+          "value": "stop"
+        }
+      ]
+    },
+    "PassFailAggregationFunction": {
+      "docs": "Aggregation functions for pass/fail criteria.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "PassFailAggregationFunction",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Criteria applies for count value.",
+          "name": "count",
+          "value": "count"
+        },
+        {
+          "docs": "Criteria applies for given percentage value.",
+          "name": "percentage",
+          "value": "percentage"
+        },
+        {
+          "docs": "Criteria applies for avg value.",
+          "name": "average",
+          "value": "avg"
+        },
+        {
+          "docs": "Criteria applies for 50th percentile value.",
+          "name": "percentile50",
+          "value": "p50"
+        },
+        {
+          "docs": "Criteria applies for 90th percentile value.",
+          "name": "percentile90",
+          "value": "p90"
+        },
+        {
+          "docs": "Criteria applies for 95th percentile value.",
+          "name": "percentile95",
+          "value": "p95"
+        },
+        {
+          "docs": "Criteria applies for 99th percentile value.",
+          "name": "percentile99",
+          "value": "p99"
+        },
+        {
+          "docs": "Criteria applies for minimum value.",
+          "name": "minimum",
+          "value": "min"
+        },
+        {
+          "docs": "Criteria applies for maximum value.",
+          "name": "maximum",
+          "value": "max"
+        }
+      ]
+    },
+    "PassFailCriteria": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Pass fail criteria for a test.",
+      "kind": "model",
+      "name": "PassFailCriteria",
+      "properties": [
+        {
+          "docs": "Map of id and pass fail metrics { id  : pass fail metrics }.",
+          "name": "pass-fail-metrics",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "ref",
+              "name": "PassFailMetric"
+            }
+          },
+          "wire": "passFailMetrics"
+        }
+      ],
+      "subtypes": {}
+    },
+    "PassFailMetric": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Pass fail metric",
+      "kind": "model",
+      "name": "PassFailMetric",
+      "properties": [
+        {
+          "docs": "The client metric on which the criteria should be applied.",
+          "name": "client-metric",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "PFMetrics"
+          },
+          "wire": "clientMetric"
+        },
+        {
+          "docs": "The aggregation function to be applied on the client metric. Allowed functions\n- ‘percentage’ - for error metric , ‘avg’, percentiles like ‘p50’, ‘p90’, & so on, ‘min’,\n‘max’ - for response_time_ms and latency metric, ‘avg’ - for requests_per_sec,\n‘count’ - for requests",
+          "name": "aggregate",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "PassFailAggregationFunction"
+          },
+          "wire": "aggregate"
+        },
+        {
+          "docs": "The comparison operator. Supported types ‘>’, ‘<’ ",
+          "name": "condition",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "condition"
+        },
+        {
+          "docs": "Request name for which the Pass fail criteria has to be applied ",
+          "name": "request-name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "requestName"
+        },
+        {
+          "docs": "The value to compare with the client metric. Allowed values - ‘error : [0.0 ,\n100.0] unit- % ’, response_time_ms and latency : any integer value unit- ms.",
+          "name": "value",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "Action taken after the threshold is met. Default is ‘continue’.",
+          "name": "action",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "PassFailAction"
+          },
+          "wire": "action"
+        },
+        {
+          "docs": "The actual value of the client metric for the test run.",
+          "name": "actual-value",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "actualValue"
+        },
+        {
+          "docs": "Outcome of the test run.",
+          "name": "result",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "PassFailResult"
+          },
+          "wire": "result"
+        }
+      ],
+      "subtypes": {}
+    },
+    "PassFailResult": {
+      "docs": "Pass/fail criteria result.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "PassFailResult",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Given pass fail criteria metric has passed.",
+          "name": "passed",
+          "value": "passed"
+        },
+        {
+          "docs": "Given pass fail criteria metric couldn't determine.",
+          "name": "undetermined",
+          "value": "undetermined"
+        },
+        {
+          "docs": "Given pass fail criteria metric has failed.",
+          "name": "failed",
+          "value": "failed"
+        }
+      ]
+    },
+    "PassFailTestResult": {
+      "docs": "Test result based on pass/fail criteria.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "PassFailTestResult",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Pass/fail criteria has passed.",
+          "name": "passed",
+          "value": "PASSED"
+        },
+        {
+          "docs": "Pass/fail criteria is not applicable.",
+          "name": "not-applicable",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "docs": "Pass/fail criteria has failed.",
+          "name": "failed",
+          "value": "FAILED"
+        }
+      ]
+    },
+    "RegionalConfiguration": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Region distribution configuration for the load test.",
+      "kind": "model",
+      "name": "RegionalConfiguration",
+      "properties": [
+        {
+          "docs": "  The number of engine instances to execute load test in specified region. Supported values are in range of 1-400.",
+          "name": "engine-instances",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "engineInstances"
+        },
+        {
+          "docs": "Azure region name.\nThe region name should of format accepted by ARM, and should be a region supported by Azure Load Testing. For example, East US should be passed as \"eastus\".\nThe region name must match one of the strings in the \"Name\" column returned from running the \"az account list-locations -o table\" Azure CLI command.",
+          "name": "region",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "region"
+        }
+      ],
+      "subtypes": {}
+    },
+    "ResourceMetric": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Associated metric definition for particular metrics of the azure resource (\nRefer :\nhttps://learn.microsoft.com/en-us/rest/api/monitor/metric-definitions/list#metricdefinition).",
+      "kind": "model",
+      "name": "ResourceMetric",
+      "properties": [
+        {
+          "docs": "Unique name for metric.",
+          "name": "id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "Azure resource id.",
+          "name": "resource-id",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "format": "armId",
+            "kind": "string"
+          },
+          "wire": "resourceId"
+        },
+        {
+          "docs": "Metric name space.",
+          "name": "metric-namespace",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "metricNamespace"
+        },
+        {
+          "docs": "Metric description.",
+          "name": "display-description",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "displayDescription"
+        },
+        {
+          "docs": "The invariant value of metric name",
+          "name": "name",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        },
+        {
+          "docs": "Metric aggregation.",
+          "name": "aggregation",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "aggregation"
+        },
+        {
+          "docs": "Metric unit.",
+          "name": "unit",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "unit"
+        },
+        {
+          "docs": "Azure resource type.",
+          "name": "resource-type",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "resourceType"
+        }
+      ],
+      "subtypes": {}
+    },
+    "Secret": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Secret",
+      "kind": "model",
+      "name": "Secret",
+      "properties": [
+        {
+          "docs": "The value of the secret for the respective type",
+          "name": "value",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "Type of secret",
+          "name": "type",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "SecretType"
+          },
+          "wire": "type"
+        }
+      ],
+      "subtypes": {}
+    },
+    "SecretType": {
+      "docs": "Types of secrets supported.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "SecretType",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "If the secret is stored in an Azure Key Vault.",
+          "name": "key-vault-secret-uri",
+          "value": "AKV_SECRET_URI"
+        },
+        {
+          "docs": "If the secret value provided as plain text.",
+          "name": "secret-value",
+          "value": "SECRET_VALUE"
+        }
+      ]
+    },
+    "StateDetails": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "State details of the trigger.",
+      "kind": "model",
+      "name": "StateDetails",
+      "properties": [
+        {
+          "docs": "The error message if the trigger is in disabled state.",
+          "name": "message",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "message"
+        }
+      ],
+      "subtypes": {}
+    },
+    "Test": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Load test model.",
+      "kind": "model",
+      "name": "Test",
+      "properties": [
+        {
+          "docs": "Pass fail criteria for a test.",
+          "name": "pass-fail-criteria",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "PassFailCriteria"
+          },
+          "wire": "passFailCriteria"
+        },
+        {
+          "docs": "Auto stop criteria for a test. This will automatically stop a load test if the error percentage is high for a certain time window.",
+          "name": "auto-stop-criteria",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "AutoStopCriteria"
+          },
+          "wire": "autoStopCriteria"
+        },
+        {
+          "docs": "Secrets can be stored in an Azure Key Vault or any other secret store. If the\nsecret is stored in an Azure Key Vault, the value should be the secret\nidentifier and the type should be AKV_SECRET_URI. If the secret is stored\nelsewhere, the secret value should be provided directly and the type should be\nSECRET_VALUE.",
+          "name": "secrets",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "ref",
+              "name": "Secret"
+            }
+          },
+          "wire": "secrets"
+        },
+        {
+          "docs": "Certificates metadata.",
+          "name": "certificate",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateMetadata"
+          },
+          "wire": "certificate"
+        },
+        {
+          "docs": "Environment variables which are defined as a set of <name,value> pairs.",
+          "name": "environment-variables",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "environmentVariables"
+        },
+        {
+          "docs": "The load test configuration.",
+          "name": "load-test-configuration",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "LoadTestConfiguration"
+          },
+          "wire": "loadTestConfiguration"
+        },
+        {
+          "docs": "Id of the test run to be marked as baseline to view trends of client-side metrics from recent test runs",
+          "name": "baseline-test-run-id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "baselineTestRunId"
+        },
+        {
+          "docs": "The input artifacts for the test.",
+          "name": "input-artifacts",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestInputArtifacts"
+          },
+          "wire": "inputArtifacts"
+        },
+        {
+          "docs": "Unique test identifier for the load test, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "name": "test-id",
+          "read-only": true,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "docs": "The test description.",
+          "name": "description",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "description"
+        },
+        {
+          "docs": "Display name of a test.",
+          "name": "display-name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "displayName"
+        },
+        {
+          "docs": "Subnet ID on which the load test instances should run.",
+          "name": "subnet-id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "subnetId"
+        },
+        {
+          "docs": "Kind of test.",
+          "name": "kind",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestKind"
+          },
+          "wire": "kind"
+        },
+        {
+          "docs": "Inject load test engines without deploying public IP for outbound access",
+          "name": "public-ip-disabled",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "publicIPDisabled"
+        },
+        {
+          "docs": "Type of the managed identity referencing the Key vault.",
+          "name": "keyvault-reference-identity-type",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "keyvaultReferenceIdentityType"
+        },
+        {
+          "docs": "Resource Id of the managed identity referencing the Key vault.",
+          "name": "keyvault-reference-identity-id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "keyvaultReferenceIdentityId"
+        },
+        {
+          "docs": "The creation datetime(RFC 3339 literal format).",
+          "name": "created-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "createdDateTime"
+        },
+        {
+          "docs": "The user that created.",
+          "name": "created-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "createdBy"
+        },
+        {
+          "docs": "The last Modified datetime(RFC 3339 literal format).",
+          "name": "last-modified-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastModifiedDateTime"
+        },
+        {
+          "docs": "The user that last modified.",
+          "name": "last-modified-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "lastModifiedBy"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TestAppComponents": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Test app components",
+      "kind": "model",
+      "name": "TestAppComponents",
+      "properties": [
+        {
+          "docs": "Azure resource collection { resource id (fully qualified resource Id e.g\nsubscriptions/{subId}/resourceGroups/{rg}/providers/Microsoft.LoadTestService/loadtests/{resName})\n: resource object } ",
+          "name": "components",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "ref",
+              "name": "AppComponent"
+            }
+          },
+          "wire": "components"
+        },
+        {
+          "docs": "Test identifier",
+          "name": "test-id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "docs": "The creation datetime(RFC 3339 literal format).",
+          "name": "created-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "createdDateTime"
+        },
+        {
+          "docs": "The user that created.",
+          "name": "created-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "createdBy"
+        },
+        {
+          "docs": "The last Modified datetime(RFC 3339 literal format).",
+          "name": "last-modified-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastModifiedDateTime"
+        },
+        {
+          "docs": "The user that last modified.",
+          "name": "last-modified-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "lastModifiedBy"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TestFileInfo": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Test file info.",
+      "kind": "model",
+      "name": "TestFileInfo",
+      "properties": [
+        {
+          "docs": "Name of the file.",
+          "name": "file-name",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "fileName"
+        },
+        {
+          "docs": "File URL.",
+          "name": "url",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "format": "url",
+            "kind": "string"
+          },
+          "wire": "url"
+        },
+        {
+          "docs": "File type",
+          "name": "file-type",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "FileType"
+          },
+          "wire": "fileType"
+        },
+        {
+          "docs": "Expiry time of the file (RFC 3339 literal format)",
+          "name": "expire-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "expireDateTime"
+        },
+        {
+          "docs": "Validation status of the file",
+          "name": "validation-status",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "FileValidationStatus"
+          },
+          "wire": "validationStatus"
+        },
+        {
+          "docs": "Validation failure error details",
+          "name": "validation-failure-details",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "validationFailureDetails"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TestInputArtifacts": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The input artifacts for the test.",
+      "kind": "model",
+      "name": "TestInputArtifacts",
+      "properties": [
+        {
+          "docs": "The load test YAML file that contains the the test configuration",
+          "name": "config-file-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestFileInfo"
+          },
+          "wire": "configFileInfo"
+        },
+        {
+          "docs": "The test script file for the test run",
+          "name": "test-script-file-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestFileInfo"
+          },
+          "wire": "testScriptFileInfo"
+        },
+        {
+          "docs": "The user properties file",
+          "name": "user-prop-file-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestFileInfo"
+          },
+          "wire": "userPropFileInfo"
+        },
+        {
+          "docs": "The zip file with all input artifacts",
+          "name": "input-artifacts-zip-file-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestFileInfo"
+          },
+          "wire": "inputArtifactsZipFileInfo"
+        },
+        {
+          "docs": "The config json file for url based test",
+          "name": "url-test-config-file-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestFileInfo"
+          },
+          "wire": "urlTestConfigFileInfo"
+        },
+        {
+          "docs": "Additional supported files for the test run",
+          "name": "additional-file-info",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "TestFileInfo"
+            },
+            "kind": "array"
+          },
+          "wire": "additionalFileInfo"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TestKind": {
+      "docs": "Test kind",
+      "extensible": true,
+      "kind": "enum",
+      "name": "TestKind",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "URL Test",
+          "name": "url",
+          "value": "URL"
+        },
+        {
+          "docs": "JMX Test",
+          "name": "jmx",
+          "value": "JMX"
+        },
+        {
+          "docs": "Locust Test",
+          "name": "locust",
+          "value": "Locust"
+        }
+      ]
+    },
+    "TestRun": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Load test run model",
+      "kind": "model",
+      "name": "TestRun",
+      "properties": [
+        {
+          "docs": "Unique test run identifier for the load test run, must contain only lower-case alphabetic, numeric, underscore or hyphen characters.",
+          "name": "test-run-id",
+          "read-only": true,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "docs": "Pass fail criteria for a test.",
+          "name": "pass-fail-criteria",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "PassFailCriteria"
+          },
+          "wire": "passFailCriteria"
+        },
+        {
+          "docs": "Auto stop criteria for a test. This will automatically stop a load test if the error percentage is high for a certain time window.",
+          "name": "auto-stop-criteria",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "AutoStopCriteria"
+          },
+          "wire": "autoStopCriteria"
+        },
+        {
+          "docs": "Secrets can be stored in an Azure Key Vault or any other secret store. If the\nsecret is stored in an Azure Key Vault, the value should be the secret\nidentifier and the type should be AKV_SECRET_URI. If the secret is stored\nelsewhere, the secret value should be provided directly and the type should be\nSECRET_VALUE.",
+          "name": "secrets",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "ref",
+              "name": "Secret"
+            }
+          },
+          "wire": "secrets"
+        },
+        {
+          "docs": "Certificates metadata",
+          "name": "certificate",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateMetadata"
+          },
+          "wire": "certificate"
+        },
+        {
+          "docs": "Environment variables which are defined as a set of <name,value> pairs.",
+          "name": "environment-variables",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "environmentVariables"
+        },
+        {
+          "docs": "Error details if there is any failure in load test run",
+          "name": "error-details",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "ErrorDetails"
+            },
+            "kind": "array"
+          },
+          "wire": "errorDetails"
+        },
+        {
+          "docs": "Test run statistics. Key is the sampler name and value is the set of statistics for performance metrics like response time, throughput, etc. from the load test run.\nThe sampler name is the same as the name mentioned in the test script.\nSampler name \"Total\" represents the aggregated statistics of all the samplers.",
+          "name": "test-run-statistics",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "ref",
+              "name": "TestRunStatistics"
+            }
+          },
+          "wire": "testRunStatistics"
+        },
+        {
+          "docs": "Regional statistics. Key is the Azure region name and value is the test run statistics.\nThe region name should of format accepted by ARM, and should be a region supported by Azure Load Testing. For example, East US should be passed as \"eastus\".\nThe region name must match one of the strings in the \"Name\" column returned from running the \"az account list-locations -o table\" Azure CLI command.",
+          "name": "regional-statistics",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "ref",
+              "name": "TestRunStatistics"
+            }
+          },
+          "wire": "regionalStatistics"
+        },
+        {
+          "docs": "The load test configuration.",
+          "name": "load-test-configuration",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "LoadTestConfiguration"
+          },
+          "wire": "loadTestConfiguration"
+        },
+        {
+          "docs": "Collection of test run artifacts",
+          "name": "test-artifacts",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunArtifacts"
+          },
+          "wire": "testArtifacts"
+        },
+        {
+          "docs": "Test result for pass/Fail criteria used during the test run.",
+          "name": "test-result",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "PassFailTestResult"
+          },
+          "wire": "testResult"
+        },
+        {
+          "docs": "Number of virtual users, for which test has been run.",
+          "name": "virtual-users",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "virtualUsers"
+        },
+        {
+          "docs": "Display name of a testRun.",
+          "name": "display-name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "displayName"
+        },
+        {
+          "docs": "Associated test Id.",
+          "name": "test-id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "docs": "The test run description.",
+          "name": "description",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "description"
+        },
+        {
+          "docs": "The test run status.",
+          "name": "status",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunStatus"
+          },
+          "wire": "status"
+        },
+        {
+          "docs": "The test run start DateTime(RFC 3339 literal format).",
+          "name": "start-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "startDateTime"
+        },
+        {
+          "docs": "The test run end DateTime(RFC 3339 literal format).",
+          "name": "end-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "endDateTime"
+        },
+        {
+          "docs": "Test run initiated time. This is legacy, new developments should use createdDateTime.",
+          "name": "executed-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "executedDateTime"
+        },
+        {
+          "docs": "Portal url.",
+          "name": "portal-url",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "portalUrl"
+        },
+        {
+          "docs": "Test run duration in milliseconds.",
+          "name": "duration",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "int64"
+          },
+          "wire": "duration"
+        },
+        {
+          "docs": "Subnet ID on which the load test instances should run.",
+          "name": "subnet-id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "subnetId"
+        },
+        {
+          "docs": "Type of test.",
+          "name": "kind",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestKind"
+          },
+          "wire": "kind"
+        },
+        {
+          "docs": "Inject load test engines without deploying public IP for outbound access",
+          "name": "public-ip-disabled",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "publicIPDisabled"
+        },
+        {
+          "docs": "The creation datetime(RFC 3339 literal format).",
+          "name": "created-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "createdDateTime"
+        },
+        {
+          "docs": "The user that created.",
+          "name": "created-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "createdBy"
+        },
+        {
+          "docs": "The last Modified datetime(RFC 3339 literal format).",
+          "name": "last-modified-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastModifiedDateTime"
+        },
+        {
+          "docs": "The user that last modified.",
+          "name": "last-modified-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "lastModifiedBy"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TestRunAppComponents": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Test run app component",
+      "kind": "model",
+      "name": "TestRunAppComponents",
+      "properties": [
+        {
+          "docs": "Azure resource collection { resource id (fully qualified resource Id e.g\nsubscriptions/{subId}/resourceGroups/{rg}/providers/Microsoft.LoadTestService/loadtests/{resName})\n: resource object } ",
+          "name": "components",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "ref",
+              "name": "AppComponent"
+            }
+          },
+          "wire": "components"
+        },
+        {
+          "docs": "Test run identifier",
+          "name": "test-run-id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "docs": "The creation datetime(RFC 3339 literal format).",
+          "name": "created-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "createdDateTime"
+        },
+        {
+          "docs": "The user that created.",
+          "name": "created-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "createdBy"
+        },
+        {
+          "docs": "The last Modified datetime(RFC 3339 literal format).",
+          "name": "last-modified-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastModifiedDateTime"
+        },
+        {
+          "docs": "The user that last modified.",
+          "name": "last-modified-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "lastModifiedBy"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TestRunArtifacts": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Collection of test run artifacts",
+      "kind": "model",
+      "name": "TestRunArtifacts",
+      "properties": [
+        {
+          "docs": "The input artifacts for the test run.",
+          "name": "input-artifacts",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunInputArtifacts"
+          },
+          "wire": "inputArtifacts"
+        },
+        {
+          "docs": "The output artifacts for the test run.",
+          "name": "output-artifacts",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunOutputArtifacts"
+          },
+          "wire": "outputArtifacts"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TestRunFileInfo": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Test run file info.",
+      "kind": "model",
+      "name": "TestRunFileInfo",
+      "properties": [
+        {
+          "docs": "Name of the file.",
+          "name": "file-name",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "fileName"
+        },
+        {
+          "docs": "File URL.",
+          "name": "url",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "format": "url",
+            "kind": "string"
+          },
+          "wire": "url"
+        },
+        {
+          "docs": "File type",
+          "name": "file-type",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "FileType"
+          },
+          "wire": "fileType"
+        },
+        {
+          "docs": "Expiry time of the file (RFC 3339 literal format)",
+          "name": "expire-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "expireDateTime"
+        },
+        {
+          "docs": "Validation status of the file",
+          "name": "validation-status",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "FileValidationStatus"
+          },
+          "wire": "validationStatus"
+        },
+        {
+          "docs": "Validation failure error details",
+          "name": "validation-failure-details",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "validationFailureDetails"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TestRunInputArtifacts": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The input artifacts for the test run.",
+      "kind": "model",
+      "name": "TestRunInputArtifacts",
+      "properties": [
+        {
+          "docs": "The load test YAML file that contains the the test configuration",
+          "name": "config-file-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunFileInfo"
+          },
+          "wire": "configFileInfo"
+        },
+        {
+          "docs": "The test script file for the test run",
+          "name": "test-script-file-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunFileInfo"
+          },
+          "wire": "testScriptFileInfo"
+        },
+        {
+          "docs": "The user properties file",
+          "name": "user-prop-file-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunFileInfo"
+          },
+          "wire": "userPropFileInfo"
+        },
+        {
+          "docs": "The zip file for all input artifacts",
+          "name": "input-artifacts-zip-file-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunFileInfo"
+          },
+          "wire": "inputArtifactsZipFileInfo"
+        },
+        {
+          "docs": "The config json file for url based test",
+          "name": "url-test-config-file-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunFileInfo"
+          },
+          "wire": "urlTestConfigFileInfo"
+        },
+        {
+          "docs": "Additional supported files for the test run",
+          "name": "additional-file-info",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "TestRunFileInfo"
+            },
+            "kind": "array"
+          },
+          "wire": "additionalFileInfo"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TestRunOutputArtifacts": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The output artifacts for the test run.",
+      "kind": "model",
+      "name": "TestRunOutputArtifacts",
+      "properties": [
+        {
+          "docs": "The test run results file",
+          "name": "result-file-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunFileInfo"
+          },
+          "wire": "resultFileInfo"
+        },
+        {
+          "docs": "The test run report with metrics",
+          "name": "logs-file-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TestRunFileInfo"
+          },
+          "wire": "logsFileInfo"
+        },
+        {
+          "docs": "The container for test run artifacts.",
+          "name": "artifacts-container-info",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "ArtifactsContainerInfo"
+          },
+          "wire": "artifactsContainerInfo"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TestRunServerMetricsConfiguration": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Test run server metrics configuration",
+      "kind": "model",
+      "name": "TestRunServerMetricsConfiguration",
+      "properties": [
+        {
+          "docs": "Test run identifier",
+          "name": "test-run-id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testRunId"
+        },
+        {
+          "docs": "Azure resource metrics collection {metric id : metrics object} (Refer :\nhttps://learn.microsoft.com/en-us/rest/api/monitor/metric-definitions/list#metricdefinition\nfor metric id).",
+          "name": "metrics",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "ref",
+              "name": "ResourceMetric"
+            }
+          },
+          "wire": "metrics"
+        },
+        {
+          "docs": "The creation datetime(RFC 3339 literal format).",
+          "name": "created-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "createdDateTime"
+        },
+        {
+          "docs": "The user that created.",
+          "name": "created-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "createdBy"
+        },
+        {
+          "docs": "The last Modified datetime(RFC 3339 literal format).",
+          "name": "last-modified-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastModifiedDateTime"
+        },
+        {
+          "docs": "The user that last modified.",
+          "name": "last-modified-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "lastModifiedBy"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TestRunStatistics": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Test run statistics.",
+      "kind": "model",
+      "name": "TestRunStatistics",
+      "properties": [
+        {
+          "docs": "Transaction name.",
+          "name": "transaction",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "transaction"
+        },
+        {
+          "docs": "Sampler count.",
+          "name": "sample-count",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "sampleCount"
+        },
+        {
+          "docs": "Error count.",
+          "name": "error-count",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "errorCount"
+        },
+        {
+          "docs": "Error percentage.",
+          "name": "error-pct",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "errorPct"
+        },
+        {
+          "docs": "Mean response time.",
+          "name": "mean-res-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "meanResTime"
+        },
+        {
+          "docs": "Median response time.",
+          "name": "median-res-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "medianResTime"
+        },
+        {
+          "docs": "Max response time.",
+          "name": "max-res-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "maxResTime"
+        },
+        {
+          "docs": "Minimum response time.",
+          "name": "min-res-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "minResTime"
+        },
+        {
+          "docs": "90 percentile response time.",
+          "name": "pct1-res-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "pct1ResTime"
+        },
+        {
+          "docs": "95 percentile response time.",
+          "name": "pct2-res-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "pct2ResTime"
+        },
+        {
+          "docs": "99 percentile response time.",
+          "name": "pct3-res-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "pct3ResTime"
+        },
+        {
+          "docs": "Throughput.",
+          "name": "throughput",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "throughput"
+        },
+        {
+          "docs": "Received network bytes.",
+          "name": "received-k-bytes-per-sec",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "receivedKBytesPerSec"
+        },
+        {
+          "docs": "Send network bytes.",
+          "name": "sent-k-bytes-per-sec",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "sentKBytesPerSec"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TestRunStatus": {
+      "docs": "Test run status.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "TestRunStatus",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Test run request is accepted.",
+          "name": "accepted",
+          "value": "ACCEPTED"
+        },
+        {
+          "docs": "Test run is not yet started.",
+          "name": "not-started",
+          "value": "NOTSTARTED"
+        },
+        {
+          "docs": "Test run is provisioning.",
+          "name": "provisioning",
+          "value": "PROVISIONING"
+        },
+        {
+          "docs": "Test run is provisioned.",
+          "name": "provisioned",
+          "value": "PROVISIONED"
+        },
+        {
+          "docs": "Test run is getting configured.",
+          "name": "configuring",
+          "value": "CONFIGURING"
+        },
+        {
+          "docs": "Test run configuration is done.",
+          "name": "configured",
+          "value": "CONFIGURED"
+        },
+        {
+          "docs": "Test run has started executing.",
+          "name": "executing",
+          "value": "EXECUTING"
+        },
+        {
+          "docs": "Test run execution is completed.",
+          "name": "executed",
+          "value": "EXECUTED"
+        },
+        {
+          "docs": "Test run is getting deprovisioned.",
+          "name": "deprovisioning",
+          "value": "DEPROVISIONING"
+        },
+        {
+          "docs": "Test run is deprovisioned.",
+          "name": "deprovisioned",
+          "value": "DEPROVISIONED"
+        },
+        {
+          "docs": "Test run is completed.",
+          "name": "done",
+          "value": "DONE"
+        },
+        {
+          "docs": "Test run is being cancelled.",
+          "name": "cancelling",
+          "value": "CANCELLING"
+        },
+        {
+          "docs": "Test run request is cancelled.",
+          "name": "cancelled",
+          "value": "CANCELLED"
+        },
+        {
+          "docs": "Test run request is failed.",
+          "name": "failed",
+          "value": "FAILED"
+        },
+        {
+          "docs": "Test run JMX file is validated.",
+          "name": "validation-success",
+          "value": "VALIDATION_SUCCESS"
+        },
+        {
+          "docs": "Test run JMX file validation is failed.",
+          "name": "validation-failure",
+          "value": "VALIDATION_FAILURE"
+        }
+      ]
+    },
+    "TestServerMetricsConfiguration": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Test server metrics configuration",
+      "kind": "model",
+      "name": "TestServerMetricsConfiguration",
+      "properties": [
+        {
+          "docs": "Test identifier",
+          "name": "test-id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "testId"
+        },
+        {
+          "docs": "Azure resource metrics collection {metric id : metrics object} (Refer :\nhttps://learn.microsoft.com/en-us/rest/api/monitor/metric-definitions/list#metricdefinition\nfor metric id).",
+          "name": "metrics",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "ref",
+              "name": "ResourceMetric"
+            }
+          },
+          "wire": "metrics"
+        },
+        {
+          "docs": "The creation datetime(RFC 3339 literal format).",
+          "name": "created-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "createdDateTime"
+        },
+        {
+          "docs": "The user that created.",
+          "name": "created-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "createdBy"
+        },
+        {
+          "docs": "The last Modified datetime(RFC 3339 literal format).",
+          "name": "last-modified-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastModifiedDateTime"
+        },
+        {
+          "docs": "The user that last modified.",
+          "name": "last-modified-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "lastModifiedBy"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TimeGrain": {
+      "docs": "Time Grain",
+      "extensible": true,
+      "kind": "enum",
+      "name": "TimeGrain",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "5 seconds, available only if test run duration is less than 10 minutes.",
+          "name": "pt5-s",
+          "value": "PT5S"
+        },
+        {
+          "docs": "10 seconds, available only if test run duration is less than 10 minutes.",
+          "name": "pt10-s",
+          "value": "PT10S"
+        },
+        {
+          "docs": "1 minute",
+          "name": "pt1-m",
+          "value": "PT1M"
+        },
+        {
+          "docs": "5 minutes, available only if test run duration is greater than 1 minute.",
+          "name": "pt5-m",
+          "value": "PT5M"
+        },
+        {
+          "docs": "1 hour, available only if test run duration is greater than 1 minute.",
+          "name": "pt1-h",
+          "value": "PT1H"
+        }
+      ]
+    },
+    "TimeSeriesElement": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The time series returned when a data query is performed.",
+      "kind": "model",
+      "name": "TimeSeriesElement",
+      "properties": [
+        {
+          "docs": "An array of data points representing the metric values.",
+          "name": "data",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "MetricValue"
+            },
+            "kind": "array"
+          },
+          "wire": "data"
+        },
+        {
+          "docs": "The dimension values ",
+          "name": "dimension-values",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DimensionValue"
+            },
+            "kind": "array"
+          },
+          "wire": "dimensionValues"
+        }
+      ],
+      "subtypes": {}
+    },
+    "Trigger": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": {
+        "property": "kind"
+      },
+      "discriminator-value": null,
+      "docs": "Trigger model.",
+      "kind": "model",
+      "name": "Trigger",
+      "properties": [
+        {
+          "docs": "The unique identifier of the trigger.",
+          "name": "trigger-id",
+          "read-only": true,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "triggerId"
+        },
+        {
+          "docs": "The name of the trigger.",
+          "name": "display-name",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "displayName"
+        },
+        {
+          "docs": "The description of the trigger.",
+          "name": "description",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "description"
+        },
+        {
+          "docs": "The type of the trigger.",
+          "name": "kind",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "TriggerType"
+          },
+          "wire": "kind"
+        },
+        {
+          "docs": "The current state of the trigger.",
+          "name": "state",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "TriggerState"
+          },
+          "wire": "state"
+        },
+        {
+          "docs": "Details of current state of the trigger.",
+          "name": "state-details",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "StateDetails"
+          },
+          "wire": "stateDetails"
+        },
+        {
+          "docs": "The creation datetime(RFC 3339 literal format).",
+          "name": "created-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "createdDateTime"
+        },
+        {
+          "docs": "The user that created.",
+          "name": "created-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "createdBy"
+        },
+        {
+          "docs": "The last Modified datetime(RFC 3339 literal format).",
+          "name": "last-modified-date-time",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastModifiedDateTime"
+        },
+        {
+          "docs": "The user that last modified.",
+          "name": "last-modified-by",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "lastModifiedBy"
+        }
+      ],
+      "subtypes": {}
+    },
+    "TriggerState": {
+      "docs": "Current state of a trigger.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "TriggerState",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "The trigger is active.",
+          "name": "active",
+          "value": "Active"
+        },
+        {
+          "docs": "The trigger is paused manually.",
+          "name": "paused",
+          "value": "Paused"
+        },
+        {
+          "docs": "The trigger is completed.",
+          "name": "completed",
+          "value": "Completed"
+        },
+        {
+          "docs": "The trigger is disabled due to error.",
+          "name": "disabled",
+          "value": "Disabled"
+        }
+      ]
+    },
+    "TriggerType": {
+      "docs": "Type of a trigger.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "TriggerType",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Trigger is a Scheduled Trigger on a Test.",
+          "name": "schedule-tests-trigger",
+          "value": "ScheduleTestsTrigger"
+        }
+      ]
+    }
+  }
+}

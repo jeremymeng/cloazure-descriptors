@@ -3431,7 +3431,7 @@
       "git-blob": "d83182666148784497497f8b3f82c1dd685c52bf",
       "path": "loadtesting/client.tsp"
     },
-    "spec-commit": "e35ce3d9e784cc6c298ae85608b9f79e7c833d28",
+    "spec-commit": "6ac69a587b7fe419e684d7145c1aa4a218ec97e7",
     "spec-directory": "specification/loadtestservice/data-plane/loadtesting",
     "spec-repo": "Azure/azure-rest-api-specs",
     "tcgc": "0.74.0",

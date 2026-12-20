@@ -5,19 +5,19 @@
       "api-versions": {
         "2023-11-01": {
           "path": "descriptors/appconfig/2023-11-01.json",
-          "sha256": "2345147b9ccc5ad8f7adad962293d62c531501286936aeb5a8170348ad179d43"
+          "sha256": "5f1eef2f3e57a0835449801df300cb0ea4ddc9d7102f96c8dc2556907796e39c"
         },
         "2024-09-01": {
           "path": "descriptors/appconfig/2024-09-01.json",
-          "sha256": "7a0f70be55fe4b637b636ea56554ec5b55e4d9e1545fac9e37e42feb99ae394f"
+          "sha256": "bb76bcd35f62b0a24f80e593ffa71ed9a09cb76fbfa90bbba5e94c015901c6cf"
         },
         "2026-04-01": {
           "path": "descriptors/appconfig/2026-04-01.json",
-          "sha256": "c0623c1a28683cffebb4ba9a2e2d97954a7f7bfa87022a4e42967b47b1992aa7"
+          "sha256": "dd414af7be0e31440f3e3480653c2a1612367dde78ab5de96b1bc6365a2c93c7"
         },
         "2026-05-01-preview": {
           "path": "descriptors/appconfig/2026-05-01-preview.json",
-          "sha256": "d46fef14b87bcd2ec3465776ad52115ff1b9732a81c65a1fb370b67eb02b7776"
+          "sha256": "738197610af69ae5a03c915e232b70f5faed133ad6197f5968af6c5fcdb3c530"
         }
       }
     },
@@ -25,7 +25,7 @@
       "api-versions": {
         "2025-04-01": {
           "path": "descriptors/arm.resources/2025-04-01.json",
-          "sha256": "a658dca15d61e73db37df9de25d2279cc159bba6a7507ba369bd50dcb4b9e3be"
+          "sha256": "3bc9c72d436965ff379e53c17056b86217aff1447d84549025ff88ddf64ecbc3"
         }
       }
     },
@@ -77,11 +77,39 @@
       "api-versions": {
         "2022-11-01": {
           "path": "descriptors/loadtesting/2022-11-01.json",
-          "sha256": "0b9f5d231265f12a028fc71aade0816fda91f0c617806f6ef8611ee2921dfcd6"
+          "sha256": "139b2b0d95d70559e0983a7e412d4c2fc254b4259b9bffc23d00b9203473409e"
+        },
+        "2023-04-01-preview": {
+          "path": "descriptors/loadtesting/2023-04-01-preview.json",
+          "sha256": "c44ed01a598306bf59cde07c774d8726d2b681fa004589de36a5b66edf6e352c"
+        },
+        "2024-03-01-preview": {
+          "path": "descriptors/loadtesting/2024-03-01-preview.json",
+          "sha256": "af07e784344b9c39df790ab1ce80cc7d6046f2b41120334ee997b2f9ed6add67"
+        },
+        "2024-05-01-preview": {
+          "path": "descriptors/loadtesting/2024-05-01-preview.json",
+          "sha256": "0f672c6bf0c51e1d3640d2e6937a8595838e3eda4cd3d7644923504237163c13"
+        },
+        "2024-07-01-preview": {
+          "path": "descriptors/loadtesting/2024-07-01-preview.json",
+          "sha256": "accb588e52ad6a9fe1aff43c5c0a44cdb9f2b8d920c9f540039f9dc491ecc7d1"
+        },
+        "2024-12-01-preview": {
+          "path": "descriptors/loadtesting/2024-12-01-preview.json",
+          "sha256": "ce3d58034702fbfd743ca3193ff921efd83aac0ef9f9e1eba7cb5ddff69d7122"
+        },
+        "2025-03-01-preview": {
+          "path": "descriptors/loadtesting/2025-03-01-preview.json",
+          "sha256": "3c11a0a33b8b4ad222f12056414057583ffba28c4a43640e76e1bc0b715e73ec"
+        },
+        "2025-11-01-preview": {
+          "path": "descriptors/loadtesting/2025-11-01-preview.json",
+          "sha256": "784d10f1194b789c78ad8dbd4afaa9754ffcc24295a77e7eec1a567f5a20f47f"
         },
         "2026-04-01": {
           "path": "descriptors/loadtesting/2026-04-01.json",
-          "sha256": "8cb9cde46fb1639b631f8daac4226ebd83702ed21763648dc5c3f34b6e4b72d1"
+          "sha256": "db7e532322d2bfebd762e90e9185c5cea4f792c44b915939353b18637a8f47e9"
         }
       }
     },
