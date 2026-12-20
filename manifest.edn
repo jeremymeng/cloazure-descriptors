@@ -37,6 +37,13 @@
                     :directory "specification/storage/data-plane/BlobStorage"}
              :resource-provider-namespace "Microsoft.Storage"
              :api-versions ["2025-11-05" "2026-02-06" "2026-04-06" "2026-06-06" "2026-10-06" "2026-12-06" "2027-03-07"]}
+            {:id "storage.datalake"
+             :source :typespec
+             :spec {:repo "Azure/azure-rest-api-specs"
+                    :commit "da3bbe59ba9d7c03f07679671bbdf2112a86abf0"
+                    :directory "specification/storage/data-plane/DataLakeStorage"}
+             :resource-provider-namespace "Microsoft.Storage"
+             :api-versions ["2026-06-06"]}
             {:id "storage.file-share"
              :source :typespec
              :spec {:repo "Azure/azure-rest-api-specs"

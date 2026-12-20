@@ -171,6 +171,24 @@ shape is not faithfully represented by the current descriptor XML codec.
 Hierarchical listing pages hold both `Blob` and `BlobPrefix` entries, but the
 paged items are only the blobs; read prefixes from the pages.
 
+### Storage DataLake
+
+`storage.datalake` follows the pinned Data Lake Storage spec's API versions and
+uses the `https://storage.azure.com/.default` OAuth scope. Its overlay:
+
+- gives operations on the account, filesystem or path URL itself (filesystem
+  create, properties and delete, and path create, update, lease, read,
+  properties and delete) an empty path, as for `storage.blob`;
+- makes `BlobItem`'s `Deleted` and `Snapshot` optional, as for `storage.blob`.
+
+`list-paths` and `list-file-systems` return JSON and continue through the
+`x-ms-continuation` response header into the next request's `continuation`.
+`list-blob-hierarchy-segment` returns XML and continues through `NextMarker`;
+its paged items are only the blobs, so read prefixes from the pages.
+`path-update` requires a body, as upstream declares; send empty bytes for
+actions without data, or use the dedicated `path-flush-data`,
+`path-set-access-control` and `path-set-access-control-recursive` operations.
+
 ## `index.json`
 
 ```json

@@ -145,6 +145,14 @@
         }
       }
     },
+    "storage.datalake": {
+      "api-versions": {
+        "2026-06-06": {
+          "path": "descriptors/storage.datalake/2026-06-06.json",
+          "sha256": "bca272e98719736044011834e7bec52254673663b3ffee1e2570dc9dfb9e32e6"
+        }
+      }
+    },
     "storage.file-share": {
       "api-versions": {
         "2026-06-06": {
