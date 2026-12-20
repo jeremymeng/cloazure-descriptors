@@ -1,10 +1,8 @@
 // cloazure customizations for storage.blob (ADR 0014; cloazure ADR 0039).
 import "../.specs/specification/storage/data-plane/BlobStorage/client.tsp";
 import "@azure-tools/typespec-client-generator-core";
-import "@typespec/versioning";
 
 using Azure.ClientGenerator.Core;
-using TypeSpec.Versioning;
 
 namespace CloazureCustomizations;
 
@@ -22,11 +20,12 @@ namespace CloazureCustomizations;
 // Blob batch (multipart/mixed) and quick query are out of scope for the descriptors.
 // @@scope(..., "!clojure") can't exclude them: the spec's own negation @@scope on each
 // (e.g. "!rust,!cpp") is applied after this overlay and TCGC keeps only the last one.
-// This overlay is compiled only for "clojure", so removing them from the first
-// published version drops them from every descriptor.
-@@removed(Storage.Blob.Service.submitBatch, Storage.Blob.Versions.v2025_11_05);
-@@removed(Storage.Blob.Container.submitBatch, Storage.Blob.Versions.v2025_11_05);
-@@removed(Storage.Blob.BlockBlob.query, Storage.Blob.Versions.v2025_11_05);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Out of descriptor scope"
+@@clientOption(Storage.Blob.Service.submitBatch, "exclude", true, "clojure");
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Out of descriptor scope"
+@@clientOption(Storage.Blob.Container.submitBatch, "exclude", true, "clojure");
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Out of descriptor scope"
+@@clientOption(Storage.Blob.BlockBlob.query, "exclude", true, "clojure");
 // Operations on the blob URL itself have no @route, so TypeSpec gives them the path "/", which
 // the client appends to the blob URL ("<blob>/" names a different blob). A bare "?" route
 // gives the empty path that the spec's C#/Python/JavaScript customizations also produce.
