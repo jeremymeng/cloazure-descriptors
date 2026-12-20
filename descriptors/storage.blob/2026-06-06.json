@@ -18044,7 +18044,7 @@
   "provenance": {
     "emitter": "0.1.0",
     "overlay": {
-      "git-blob": "f2013766903236edb4e00cb0802ed45c5e29e54b",
+      "git-blob": "4294c570286041c651de1783d7449f578068fd37",
       "path": "storage.blob/client.tsp"
     },
     "spec-commit": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",
@@ -18422,7 +18422,7 @@
           "docs": "Whether the blob is deleted.",
           "name": "deleted",
           "read-only": false,
-          "required": true,
+          "required": false,
           "type": {
             "kind": "boolean"
           },
@@ -18435,7 +18435,7 @@
           "docs": "The snapshot of the blob.",
           "name": "snapshot",
           "read-only": false,
-          "required": true,
+          "required": false,
           "type": {
             "kind": "string"
           },
