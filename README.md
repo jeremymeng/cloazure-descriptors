@@ -160,9 +160,10 @@ shape is not faithfully represented by the current descriptor XML codec.
   prefix collections. The `x-ms-or-` collection also contains
   `x-ms-or-policy-id`, which is also decoded on its own;
 - drops `submitBatch` (service and container, `multipart/mixed`) and
-  `BlockBlob.query` (quick query). The spec already negation-scopes each of them
-  with `@@scope`, and TCGC keeps only the last negation `@@scope`, which is the
-  spec's, so the overlay uses `@@removed` at the first published version instead;
+  `BlockBlob.query` (quick query) with the emitter's
+  `@@clientOption(op, "exclude", true, "clojure")`. `@@scope(op, "!clojure")`
+  doesn't work: the spec already negation-scopes each of them, and TCGC keeps
+  only the last negation `@@scope`, which is the spec's;
 - gives operations on the blob URL itself (download, get properties, delete,
   creates, uploads and copies) an empty path. Without it they get `/`, and
   `<blob>/` names a different blob.
