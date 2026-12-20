@@ -85,6 +85,38 @@
         }
       }
     },
+    "storage.blob": {
+      "api-versions": {
+        "2025-11-05": {
+          "path": "descriptors/storage.blob/2025-11-05.json",
+          "sha256": "59523bfae2fa5e1c6b17a83681b2b6f04258e2282b88d472e28390fc9281d24a"
+        },
+        "2026-02-06": {
+          "path": "descriptors/storage.blob/2026-02-06.json",
+          "sha256": "b2030d45f22ce3156e56687cda949d3f94461c8378ef719b7af178bf5d8d4749"
+        },
+        "2026-04-06": {
+          "path": "descriptors/storage.blob/2026-04-06.json",
+          "sha256": "aa4462b55a7d28d6b433432f66c24c973065d1b538efcc5714303d794ff20d24"
+        },
+        "2026-06-06": {
+          "path": "descriptors/storage.blob/2026-06-06.json",
+          "sha256": "eee920ca7ca6866f049f1dc09c4ee885de97f9650c33963986bdcfb098197657"
+        },
+        "2026-10-06": {
+          "path": "descriptors/storage.blob/2026-10-06.json",
+          "sha256": "e6c15ff174947a8e1e025d85e3d882acdb7b34d762e3729004992f1c459d72c4"
+        },
+        "2026-12-06": {
+          "path": "descriptors/storage.blob/2026-12-06.json",
+          "sha256": "3171999e35a86bcac31186b94f8c32850fb01e44b2ecb2ee347ee5cb3d01cb04"
+        },
+        "2027-03-07": {
+          "path": "descriptors/storage.blob/2027-03-07.json",
+          "sha256": "92c3b6120d9fcb94168952558cf112bc88e9e8c416738705c99e3be4c6090a1a"
+        }
+      }
+    },
     "storage.file-share": {
       "api-versions": {
         "2026-06-06": {

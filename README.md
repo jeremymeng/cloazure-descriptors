@@ -151,6 +151,25 @@ The upstream `StringEncoded` fields (such as the list prefix and entry names)
 can contain XML text alongside an `Encoded` attribute; this text-plus-attribute
 shape is not faithfully represented by the current descriptor XML codec.
 
+### Storage Blob
+
+`storage.blob` follows the pinned Blob Storage spec's API versions and uses the
+`https://storage.azure.com/.default` OAuth scope. Its overlay:
+
+- maps `x-ms-meta-*` and the object replication `x-ms-or-*` response headers to
+  prefix collections. The `x-ms-or-` collection also contains
+  `x-ms-or-policy-id`, which is also decoded on its own;
+- drops `submitBatch` (service and container, `multipart/mixed`) and
+  `BlockBlob.query` (quick query). The spec already negation-scopes each of them
+  with `@@scope`, and TCGC keeps only the last negation `@@scope`, which is the
+  spec's, so the overlay uses `@@removed` at the first published version instead;
+- gives operations on the blob URL itself (download, get properties, delete,
+  creates, uploads and copies) an empty path. Without it they get `/`, and
+  `<blob>/` names a different blob.
+
+Hierarchical listing pages hold both `Blob` and `BlobPrefix` entries, but the
+paged items are only the blobs; read prefixes from the pages.
+
 ## `index.json`
 
 ```json
