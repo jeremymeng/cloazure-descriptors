@@ -6,14 +6,14 @@
 {:services [{:id "appconfig"
              :source :typespec
              :spec {:repo "Azure/azure-rest-api-specs"
-                    :commit "99aa1b09f5ef59e56dedd40d56a1c76c756afcb5"
+                    :commit "c3ac69fc9791f83f6a16e2adb6d4666d271883b0"
                     :directory "specification/appconfiguration/data-plane/AppConfiguration"}
              :resource-provider-namespace "Microsoft.AppConfiguration"
              :api-versions ["2023-11-01" "2024-09-01" "2026-04-01" "2026-05-01-preview"]}
             {:id "arm.resources"
              :source :typespec
              :spec {:repo "Azure/azure-rest-api-specs"
-                    :commit "99aa1b09f5ef59e56dedd40d56a1c76c756afcb5"
+                    :commit "8d26a90e002e0d93d4f557a1affe5b70d9331458"
                     :directory "specification/resources/resource-manager/Microsoft.Resources/resources"}
              :api-versions ["2025-04-01"]}
             {:id "keyvault.secrets"
@@ -26,10 +26,10 @@
             {:id "loadtesting"
              :source :typespec
              :spec {:repo "Azure/azure-rest-api-specs"
-                    :commit "e35ce3d9e784cc6c298ae85608b9f79e7c833d28"
+                    :commit "6ac69a587b7fe419e684d7145c1aa4a218ec97e7"
                     :directory "specification/loadtestservice/data-plane/loadtesting"}
              :resource-provider-namespace "Microsoft.LoadTestService"
-             :api-versions ["2022-11-01" "2026-04-01"]}
+             :api-versions ["2022-11-01" "2026-04-01" "2023-04-01-preview" "2024-03-01-preview" "2024-05-01-preview" "2024-07-01-preview" "2024-12-01-preview" "2025-03-01-preview" "2025-11-01-preview"]}
             {:id "storage.blob"
              :source :typespec
              :spec {:repo "Azure/azure-rest-api-specs"

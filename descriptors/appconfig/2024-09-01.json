@@ -3323,7 +3323,7 @@
       "git-blob": "9d320f6b25458d8b362d4090d252aed4423c1b81",
       "path": "appconfig/client.tsp"
     },
-    "spec-commit": "99aa1b09f5ef59e56dedd40d56a1c76c756afcb5",
+    "spec-commit": "c3ac69fc9791f83f6a16e2adb6d4666d271883b0",
     "spec-directory": "specification/appconfiguration/data-plane/AppConfiguration",
     "spec-repo": "Azure/azure-rest-api-specs",
     "tcgc": "0.74.0",
