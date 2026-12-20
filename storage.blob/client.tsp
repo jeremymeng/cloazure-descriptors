@@ -6,6 +6,19 @@ using Azure.ClientGenerator.Core;
 
 namespace CloazureCustomizations;
 
+// Ordinary list results can omit Deleted and Snapshot. Keep the upstream property
+// metadata, including XML names, while relaxing only those two fields.
+@doc("Represents a blob.")
+@TypeSpec.Xml.name("Blob")
+@clientName("BlobItem", "clojure")
+model BlobItemForClojure {
+  ...PickProperties<Storage.Blob.BlobItem, "name">;
+  ...OptionalProperties<PickProperties<Storage.Blob.BlobItem, "deleted" | "snapshot">>;
+  ...OmitProperties<Storage.Blob.BlobItem, "name" | "deleted" | "snapshot">;
+}
+
+@@alternateType(Storage.Blob.BlobItem, BlobItemForClojure, "clojure");
+
 // x-ms-meta-* headers are a prefix collection, as in the spec's csharp/javascript/cpp customizations.
 @@alternateType(Storage.Blob.MetadataHeaders.metadata, Record<string>, "clojure");
 #suppress "@azure-tools/typespec-client-generator-core/client-option" "Storage collection header"
