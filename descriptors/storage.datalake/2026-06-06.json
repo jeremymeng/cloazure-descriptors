@@ -5080,7 +5080,7 @@
   "provenance": {
     "emitter": "0.1.0",
     "overlay": {
-      "git-blob": "badfd5e3023f4e2fca2269ed7556c3c258e0fb3d",
+      "git-blob": "bc995ec93a31bd70de2c0ab353137a19f773e0ae",
       "path": "storage.datalake/client.tsp"
     },
     "spec-commit": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",

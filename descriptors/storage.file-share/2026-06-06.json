@@ -3310,7 +3310,7 @@
       },
       "http": {
         "method": "put",
-        "path": "/"
+        "path": ""
       },
       "kind": "basic",
       "lro": null,
@@ -4422,7 +4422,7 @@
       },
       "http": {
         "method": "delete",
-        "path": "/"
+        "path": ""
       },
       "kind": "basic",
       "lro": null,
@@ -4557,7 +4557,7 @@
       },
       "http": {
         "method": "get",
-        "path": "/"
+        "path": ""
       },
       "kind": "basic",
       "lro": null,
@@ -5190,7 +5190,7 @@
       },
       "http": {
         "method": "head",
-        "path": "/"
+        "path": ""
       },
       "kind": "basic",
       "lro": null,
@@ -7358,7 +7358,7 @@
       },
       "http": {
         "method": "put",
-        "path": "/"
+        "path": ""
       },
       "kind": "basic",
       "lro": null,
@@ -8367,7 +8367,7 @@
       },
       "http": {
         "method": "get",
-        "path": "/"
+        "path": ""
       },
       "kind": "basic",
       "lro": null,
@@ -8533,7 +8533,7 @@
       },
       "http": {
         "method": "post",
-        "path": "/"
+        "path": ""
       },
       "kind": "basic",
       "lro": null,
@@ -8686,7 +8686,7 @@
       },
       "http": {
         "method": "get",
-        "path": "/"
+        "path": ""
       },
       "kind": "paging",
       "lro": null,
@@ -8910,7 +8910,7 @@
       },
       "http": {
         "method": "put",
-        "path": "/"
+        "path": ""
       },
       "kind": "basic",
       "lro": null,
