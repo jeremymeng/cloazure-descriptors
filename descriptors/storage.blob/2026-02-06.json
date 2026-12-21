@@ -17863,7 +17863,7 @@
   "provenance": {
     "emitter": "0.1.0",
     "overlay": {
-      "git-blob": "4294c570286041c651de1783d7449f578068fd37",
+      "git-blob": "c56ef93ea220a4e8acbbddf13516b8ee4493d35c",
       "path": "storage.blob/client.tsp"
     },
     "spec-commit": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",

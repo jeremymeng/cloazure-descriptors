@@ -39,15 +39,3 @@ model BlobItemForClojure {
 @@clientOption(Storage.Blob.Container.submitBatch, "exclude", true, "clojure");
 #suppress "@azure-tools/typespec-client-generator-core/client-option" "Out of descriptor scope"
 @@clientOption(Storage.Blob.BlockBlob.query, "exclude", true, "clojure");
-// Operations on the blob URL itself have no @route, so TypeSpec gives them the path "/", which
-// the client appends to the blob URL ("<blob>/" names a different blob). A bare "?" route
-// gives the empty path that the spec's C#/Python/JavaScript customizations also produce.
-@@TypeSpec.Http.route(Storage.Blob.Blob.download, "?");
-@@TypeSpec.Http.route(Storage.Blob.Blob.getProperties, "?");
-@@TypeSpec.Http.route(Storage.Blob.Blob.delete, "?");
-@@TypeSpec.Http.route(Storage.Blob.Blob.startCopyFromUrl, "?");
-@@TypeSpec.Http.route(Storage.Blob.Blob.copyFromUrl, "?");
-@@TypeSpec.Http.route(Storage.Blob.PageBlob.create, "?");
-@@TypeSpec.Http.route(Storage.Blob.AppendBlob.create, "?");
-@@TypeSpec.Http.route(Storage.Blob.BlockBlob.upload, "?");
-@@TypeSpec.Http.route(Storage.Blob.BlockBlob.uploadBlobFromUrl, "?");

@@ -223,7 +223,7 @@
       },
       "http": {
         "method": "put",
-        "path": "/"
+        "path": ""
       },
       "kind": "basic",
       "lro": null,
@@ -334,7 +334,7 @@
       },
       "http": {
         "method": "delete",
-        "path": "/"
+        "path": ""
       },
       "kind": "basic",
       "lro": null,
