@@ -5080,7 +5080,7 @@
   "provenance": {
     "emitter": "0.1.0",
     "overlay": {
-      "git-blob": "ace8691485fa8f5783e8086146e3d4452cab639c",
+      "git-blob": "badfd5e3023f4e2fca2269ed7556c3c258e0fb3d",
       "path": "storage.datalake/client.tsp"
     },
     "spec-commit": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",
@@ -6135,7 +6135,7 @@
           "read-only": false,
           "required": false,
           "type": {
-            "kind": "boolean"
+            "kind": "string"
           },
           "wire": "isDirectory"
         },
@@ -6166,7 +6166,7 @@
           "read-only": false,
           "required": false,
           "type": {
-            "kind": "int64"
+            "kind": "string"
           },
           "wire": "contentLength"
         },

@@ -12665,7 +12665,7 @@
   "provenance": {
     "emitter": "0.1.0",
     "overlay": {
-      "git-blob": "b44f3a4bd1327300b2badcc4f42e86a1575d80a3",
+      "git-blob": "a65387eedead224ee5c0dc1600157df5b87ef2c0",
       "path": "storage.file-share/client.tsp"
     },
     "spec-commit": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",
@@ -12980,7 +12980,7 @@
           "required": false,
           "type": {
             "kind": "ref",
-            "name": "FileProperty"
+            "name": "DirectoryProperty"
           },
           "wire": "properties",
           "xml": {
@@ -13017,6 +13017,118 @@
       "subtypes": {},
       "xml": {
         "name": "Directory"
+      }
+    },
+    "DirectoryProperty": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "File properties.",
+      "kind": "model",
+      "name": "DirectoryProperty",
+      "properties": [
+        {
+          "docs": "Content length of the file. This value may not be up-to-date since an SMB\nclient may have modified the file locally. The value of Content-Length may not\nreflect that fact until the handle is closed or the op-lock is broken. To\nretrieve current property values, call Get File Properties.",
+          "name": "content-length",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int64"
+          },
+          "wire": "contentLength",
+          "xml": {
+            "name": "Content-Length"
+          }
+        },
+        {
+          "docs": "The creation time.",
+          "name": "creation-time",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "creationTime",
+          "xml": {
+            "name": "CreationTime"
+          }
+        },
+        {
+          "docs": "The last access time.",
+          "name": "last-access-time",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastAccessTime",
+          "xml": {
+            "name": "LastAccessTime"
+          }
+        },
+        {
+          "docs": "The last write time.",
+          "name": "last-write-time",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastWriteTime",
+          "xml": {
+            "name": "LastWriteTime"
+          }
+        },
+        {
+          "docs": "The change time.",
+          "name": "change-time",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "changeTime",
+          "xml": {
+            "name": "ChangeTime"
+          }
+        },
+        {
+          "docs": "The last modified time.",
+          "name": "last-modified",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "rfc7231",
+            "kind": "datetime"
+          },
+          "wire": "lastModified",
+          "xml": {
+            "name": "Last-Modified"
+          }
+        },
+        {
+          "docs": "The ETag of the file.",
+          "name": "e-tag",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "format": "eTag",
+            "kind": "string"
+          },
+          "wire": "eTag",
+          "xml": {
+            "name": "Etag"
+          }
+        }
+      ],
+      "subtypes": {},
+      "xml": {
+        "name": "FileProperty"
       }
     },
     "Error": {
@@ -13840,7 +13952,7 @@
           "docs": "The prefix.",
           "name": "prefix",
           "read-only": false,
-          "required": true,
+          "required": false,
           "type": {
             "kind": "ref",
             "name": "StringEncoded"

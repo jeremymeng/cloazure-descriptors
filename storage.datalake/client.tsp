@@ -34,3 +34,8 @@ model BlobItemForClojure {
 @@TypeSpec.Http.route(Storage.DataLake.Path.read, "?");
 @@TypeSpec.Http.route(Storage.DataLake.Path.getProperties, "?");
 @@TypeSpec.Http.route(Storage.DataLake.Path.delete, "?");
+
+// DFS list-paths returns isDirectory and contentLength as JSON strings ("true", "123"), as the
+// spec's C# customization also models them.
+@@alternateType(Storage.DataLake.PathItem.isDirectory, string, "clojure");
+@@alternateType(Storage.DataLake.PathItem.contentLength, string, "clojure");
