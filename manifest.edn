@@ -13,7 +13,7 @@
             {:id "arm.resources"
              :source :typespec
              :spec {:repo "Azure/azure-rest-api-specs"
-                    :commit "8d26a90e002e0d93d4f557a1affe5b70d9331458"
+                    :commit "8e2a40a8f8e89f9b39930fe27b17c8b2af45bd4c"
                     :directory "specification/resources/resource-manager/Microsoft.Resources/resources"}
              :api-versions ["2025-04-01"]}
             {:id "keyvault.secrets"
