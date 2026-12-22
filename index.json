@@ -113,6 +113,22 @@
         }
       }
     },
+    "monitor.query-logs": {
+      "api-versions": {
+        "v1": {
+          "path": "descriptors/monitor.query-logs/v1.json",
+          "sha256": "1629c004144e893a819a28da9f8bee8312038363e803d7e5af49da3306e5a5c3"
+        }
+      }
+    },
+    "monitor.query-metrics": {
+      "api-versions": {
+        "2024-02-01": {
+          "path": "descriptors/monitor.query-metrics/2024-02-01.json",
+          "sha256": "3bc1ce424c0f80fc71210b134e2ceefd20e8e31c191d6af0b8b21cd08626dba7"
+        }
+      }
+    },
     "storage.blob": {
       "api-versions": {
         "2025-11-05": {
