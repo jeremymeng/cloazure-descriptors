@@ -1,0 +1,1045 @@
+{
+  "auth": [
+    {
+      "scopes": [
+        "https://api.loganalytics.io/.default"
+      ],
+      "type": "oauth2"
+    }
+  ],
+  "clients": {
+    "monitor-query-logs-client": {
+      "endpoint": {
+        "params": [
+          {
+            "client-param": true,
+            "default": "https://api.loganalytics.io",
+            "docs": "The Log Analytics service endpoint.",
+            "in": "endpoint",
+            "name": "endpoint",
+            "required": true,
+            "style": null,
+            "type": {
+              "format": "url",
+              "kind": "string"
+            },
+            "wire": "endpoint"
+          },
+          {
+            "client-param": true,
+            "default": "v1",
+            "docs": "The service API version.",
+            "in": "endpoint",
+            "name": "api-version",
+            "required": true,
+            "style": null,
+            "type": {
+              "kind": "ref",
+              "name": "Versions"
+            },
+            "wire": "apiVersion"
+          }
+        ],
+        "template": "{endpoint}/{apiVersion}"
+      },
+      "name": "monitor-query-logs-client",
+      "operations": [
+        "query-workspace",
+        "query-resource",
+        "query-batch"
+      ],
+      "params": [],
+      "parent": null
+    }
+  },
+  "descriptor-version": 1,
+  "operations": {
+    "query-batch": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "body",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "BatchRequest"
+          }
+        }
+      },
+      "client": "monitor-query-logs-client",
+      "deprecated": false,
+      "docs": "Executes a batch of Analytics queries for data.\n[Here](https://learn.microsoft.com/azure/azure-monitor/logs/api/batch-queries)\nis an example for using POST with an Analytics query.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "ErrorResponse"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/$batch"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "query-batch",
+      "paging": null,
+      "params": [
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body Parameter content-type",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content-type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "BatchResponse"
+          }
+        }
+      ],
+      "wire": "batch"
+    },
+    "query-resource": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "body",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "QueryBody"
+          }
+        }
+      },
+      "client": "monitor-query-logs-client",
+      "deprecated": false,
+      "docs": "Executes an Analytics query for data in the context of a resource.\n[Here](https://learn.microsoft.com/azure/azure-monitor/logs/api/azure-resource-queries)\nis an example for using POST with an Analytics query.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "ErrorResponse"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/{resourceId}/query"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "query-resource",
+      "paging": null,
+      "params": [
+        {
+          "client-param": false,
+          "docs": "The identifier of the resource.",
+          "in": "path",
+          "name": "resource-id",
+          "required": true,
+          "style": {
+            "allow-reserved": true
+          },
+          "type": {
+            "kind": "string"
+          },
+          "wire": "resourceId"
+        },
+        {
+          "client-param": false,
+          "docs": "Optional. The prefer header to set server timeout, query statistics and\nvisualization information.",
+          "in": "header",
+          "name": "prefer",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Prefer"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body Parameter content-type",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content-type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "QueryResults"
+          }
+        }
+      ],
+      "wire": "executeWithResourceId"
+    },
+    "query-workspace": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "body",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "QueryBody"
+          }
+        }
+      },
+      "client": "monitor-query-logs-client",
+      "deprecated": false,
+      "docs": "Executes an Analytics query for data.\n[Here](https://learn.microsoft.com/azure/azure-monitor/logs/api/request-format)\nis an example for using POST with an Analytics query.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "ErrorResponse"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/workspaces/{workspaceId}/query"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "query-workspace",
+      "paging": null,
+      "params": [
+        {
+          "client-param": false,
+          "docs": "Primary Workspace ID of the query. This is the Workspace ID from the Properties\nblade in the Azure portal.",
+          "in": "path",
+          "name": "workspace-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "workspaceId"
+        },
+        {
+          "client-param": false,
+          "docs": "Optional. The prefer header to set server timeout, query statistics and visualization information.",
+          "in": "header",
+          "name": "prefer",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Prefer"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body Parameter content-type",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content-type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "QueryResults"
+          }
+        }
+      ],
+      "wire": "execute"
+    }
+  },
+  "provenance": {
+    "emitter": "0.1.0",
+    "overlay": {
+      "git-blob": "81e79ad53fe0da436677cac2074ee3b9e3374a6d",
+      "path": "monitor.query-logs/client.tsp"
+    },
+    "spec-commit": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",
+    "spec-directory": "specification/monitor/data-plane/OperationalInsights",
+    "spec-repo": "Azure/azure-rest-api-specs",
+    "tcgc": "0.74.0",
+    "typespec-compiler": "1.18.0"
+  },
+  "service": {
+    "api-version": "v1",
+    "api-versions": [
+      "v1"
+    ],
+    "id": "monitor.query-logs",
+    "resource-provider-namespace": "Microsoft.OperationalInsights",
+    "title": "Monitor Query Logs"
+  },
+  "types": {
+    "BatchQueryRequest": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A single request in a batch.",
+      "kind": "model",
+      "name": "BatchQueryRequest",
+      "properties": [
+        {
+          "docs": "Unique ID corresponding to each request in the batch.",
+          "name": "id",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "Headers of the request. Can use prefer header to set server timeout and to\nquery statistics and visualization information.",
+          "name": "headers",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "headers"
+        },
+        {
+          "docs": "The Analytics query. Learn more about the\n[Analytics query syntax](https://azure.microsoft.com/documentation/articles/app-insights-analytics-reference/)",
+          "name": "body",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "QueryBody"
+          },
+          "wire": "body"
+        },
+        {
+          "docs": "The path for the batch query request.",
+          "name": "path",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "constant",
+            "value": "/query"
+          },
+          "wire": "path"
+        },
+        {
+          "docs": "The method of a single request in a batch.",
+          "name": "method",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "constant",
+            "value": "POST"
+          },
+          "wire": "method"
+        },
+        {
+          "docs": "Primary Workspace ID of the query. This is the Workspace ID from the Properties\nblade in the Azure portal.",
+          "name": "workspace",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "workspace"
+        }
+      ],
+      "subtypes": {}
+    },
+    "BatchQueryResponse": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Contains the batch query response and the headers, id, and status of the request",
+      "kind": "model",
+      "name": "BatchQueryResponse",
+      "properties": [
+        {
+          "docs": "Unique ID corresponding to each request in the batch.",
+          "name": "id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "The HTTP status code of the response.",
+          "name": "status",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "status"
+        },
+        {
+          "docs": "Contains the tables, columns & rows resulting from a query.",
+          "name": "body",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "BatchQueryResults"
+          },
+          "wire": "body"
+        },
+        {
+          "docs": "Dictionary of <string>",
+          "name": "headers",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "headers"
+        }
+      ],
+      "subtypes": {}
+    },
+    "BatchQueryResults": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Contains the tables, columns & rows resulting from a query.",
+      "kind": "model",
+      "name": "BatchQueryResults",
+      "properties": [
+        {
+          "docs": "The results of the query in tabular format.",
+          "name": "tables",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "Table"
+            },
+            "kind": "array"
+          },
+          "wire": "tables"
+        },
+        {
+          "docs": "Statistics represented in JSON format.",
+          "name": "statistics",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "unknown"
+            }
+          },
+          "wire": "statistics"
+        },
+        {
+          "docs": "Visualization data in JSON format.",
+          "name": "render",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "unknown"
+            }
+          },
+          "wire": "render"
+        },
+        {
+          "docs": "The code and message for an error.",
+          "name": "error",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "ErrorInfo"
+          },
+          "wire": "error"
+        }
+      ],
+      "subtypes": {}
+    },
+    "BatchRequest": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An array of requests.",
+      "kind": "model",
+      "name": "BatchRequest",
+      "properties": [
+        {
+          "docs": "An single request in a batch.",
+          "name": "requests",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "BatchQueryRequest"
+            },
+            "kind": "array"
+          },
+          "wire": "requests"
+        }
+      ],
+      "subtypes": {}
+    },
+    "BatchResponse": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Response to a batch query.",
+      "kind": "model",
+      "name": "BatchResponse",
+      "properties": [
+        {
+          "docs": "An array of responses corresponding to each individual request in a batch.",
+          "name": "responses",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "BatchQueryResponse"
+            },
+            "kind": "array"
+          },
+          "wire": "responses"
+        }
+      ],
+      "subtypes": {}
+    },
+    "Column": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A column in a table.",
+      "kind": "model",
+      "name": "Column",
+      "properties": [
+        {
+          "docs": "The name of this column.",
+          "name": "name",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        },
+        {
+          "docs": "The data type of this column.",
+          "name": "type",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "ColumnDataType"
+          },
+          "wire": "type"
+        }
+      ],
+      "subtypes": {}
+    },
+    "ColumnDataType": {
+      "docs": "The data type of a column.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "ColumnDataType",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Boolean data type",
+          "name": "bool",
+          "value": "bool"
+        },
+        {
+          "docs": "DateTime data type",
+          "name": "datetime",
+          "value": "datetime"
+        },
+        {
+          "docs": "Dynamic data type",
+          "name": "dynamic",
+          "value": "dynamic"
+        },
+        {
+          "docs": "Integer data type",
+          "name": "int",
+          "value": "int"
+        },
+        {
+          "docs": "Long integer data type",
+          "name": "long",
+          "value": "long"
+        },
+        {
+          "docs": "Real/floating point data type",
+          "name": "real",
+          "value": "real"
+        },
+        {
+          "docs": "String data type",
+          "name": "string",
+          "value": "string"
+        },
+        {
+          "docs": "GUID data type",
+          "name": "guid",
+          "value": "guid"
+        },
+        {
+          "docs": "Decimal data type",
+          "name": "decimal",
+          "value": "decimal"
+        },
+        {
+          "docs": "Timespan data type",
+          "name": "timespan",
+          "value": "timespan"
+        }
+      ]
+    },
+    "ErrorDetail": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Error details.",
+      "kind": "model",
+      "name": "ErrorDetail",
+      "properties": [
+        {
+          "docs": "The error's code.",
+          "name": "code",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "code"
+        },
+        {
+          "docs": "A human readable error message.",
+          "name": "message",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "message"
+        },
+        {
+          "docs": "Indicates which property in the request is responsible for the error.",
+          "name": "target",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "target"
+        },
+        {
+          "docs": "Indicates which value in 'target' is responsible for the error.",
+          "name": "value",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "Indicates resources which were responsible for the error.",
+          "name": "resources",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "resources"
+        },
+        {
+          "docs": "Additional properties that can be provided on the error details object",
+          "name": "additional-properties",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "unknown"
+            }
+          },
+          "wire": "additionalProperties"
+        }
+      ],
+      "subtypes": {}
+    },
+    "ErrorInfo": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The code and message for an error.",
+      "kind": "model",
+      "name": "ErrorInfo",
+      "properties": [
+        {
+          "docs": "A machine readable error code.",
+          "name": "code",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "code"
+        },
+        {
+          "docs": "A human readable error message.",
+          "name": "message",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "message"
+        },
+        {
+          "docs": "error details.",
+          "name": "details",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "ErrorDetail"
+            },
+            "kind": "array"
+          },
+          "wire": "details"
+        },
+        {
+          "docs": "Inner error details if they exist.",
+          "name": "innererror",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "ErrorInfo"
+          },
+          "wire": "innererror"
+        },
+        {
+          "docs": "Additional properties that can be provided on the error info object",
+          "name": "additional-properties",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "unknown"
+            }
+          },
+          "wire": "additionalProperties"
+        }
+      ],
+      "subtypes": {}
+    },
+    "ErrorResponse": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Contains details when the response code indicates an error.",
+      "kind": "model",
+      "name": "ErrorResponse",
+      "properties": [
+        {
+          "docs": "The error details.",
+          "name": "error",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "ErrorInfo"
+          },
+          "wire": "error"
+        }
+      ],
+      "subtypes": {}
+    },
+    "QueryBody": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The Analytics query. Learn more about the\n[Analytics query syntax](https://azure.microsoft.com/documentation/articles/app-insights-analytics-reference/)",
+      "kind": "model",
+      "name": "QueryBody",
+      "properties": [
+        {
+          "docs": "The query to execute.",
+          "name": "query",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "query"
+        },
+        {
+          "docs": "Optional. The timespan over which to query data. This is an ISO8601 time period\nvalue.  This timespan is applied in addition to any that are specified in the\nquery expression.",
+          "name": "timespan",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "timespan"
+        },
+        {
+          "docs": "A list of workspaces to query in addition to the primary workspace.",
+          "name": "workspaces",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "workspaces"
+        }
+      ],
+      "subtypes": {}
+    },
+    "QueryResults": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Contains the tables, columns & rows resulting from a query.",
+      "kind": "model",
+      "name": "QueryResults",
+      "properties": [
+        {
+          "docs": "The results of the query in tabular format.",
+          "name": "tables",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "Table"
+            },
+            "kind": "array"
+          },
+          "wire": "tables"
+        },
+        {
+          "docs": "Statistics represented in JSON format.",
+          "name": "statistics",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "unknown"
+            }
+          },
+          "wire": "statistics"
+        },
+        {
+          "docs": "Visualization data in JSON format.",
+          "name": "render",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "unknown"
+            }
+          },
+          "wire": "render"
+        },
+        {
+          "docs": "The code and message for an error.",
+          "name": "error",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "ErrorInfo"
+          },
+          "wire": "error"
+        }
+      ],
+      "subtypes": {}
+    },
+    "Table": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Contains the columns and rows for one table in a query response.",
+      "kind": "model",
+      "name": "Table",
+      "properties": [
+        {
+          "docs": "The name of the table.",
+          "name": "name",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        },
+        {
+          "docs": "The list of columns in this table.",
+          "name": "columns",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "Column"
+            },
+            "kind": "array"
+          },
+          "wire": "columns"
+        },
+        {
+          "docs": "The resulting rows from this query.",
+          "name": "rows",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "items": {
+                "kind": "unknown"
+              },
+              "kind": "array"
+            },
+            "kind": "array"
+          },
+          "wire": "rows"
+        }
+      ],
+      "subtypes": {}
+    },
+    "Versions": {
+      "docs": "Service API versions",
+      "extensible": false,
+      "kind": "enum",
+      "name": "Versions",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "The V1 API version.",
+          "name": "v1",
+          "value": "v1"
+        }
+      ]
+    }
+  }
+}

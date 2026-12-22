@@ -189,6 +189,26 @@ its paged items are only the blobs, so read prefixes from the pages.
 actions without data, or use the dedicated `path-flush-data`,
 `path-set-access-control` and `path-set-access-control-recursive` operations.
 
+### Monitor Metrics Query
+
+`monitor.query-metrics` follows the pinned Insights data-plane spec (`2024-02-01`)
+and uses the `https://metrics.monitor.azure.com/.default` OAuth scope. Its only
+operation, `query-resources`, posts a batch of resource IDs to
+`/subscriptions/{subscriptionId}/metrics:getBatch`. The endpoint is regional
+(`https://<region>.metrics.monitor.azure.com`) and has no default: the region
+must match the queried resources. `metric-names` is a CSV query array; the
+times are plain strings and `interval` an ISO 8601 duration string or `FULL`.
+
+### Monitor Logs Query
+
+`monitor.query-logs` follows the pinned OperationalInsights data-plane spec and
+uses the `https://api.loganalytics.io/.default` OAuth scope. The spec versions
+the API as `v1` in the server URL (`{endpoint}/{apiVersion}`), so `api-version`
+is an endpoint parameter defaulting to `v1`, and `endpoint` defaults to
+`https://api.loganalytics.io`. Its overlay renames the client's operations to
+the Go and .NET names: `query-workspace`, `query-resource` (the resource ID is
+an `allow-reserved` path parameter) and `query-batch`. Query results are tables
+of columns and rows; partial failures return 200 with an `error` property.
 ## `index.json`
 
 ```json
