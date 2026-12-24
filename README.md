@@ -156,6 +156,25 @@ Both operations require `model-id` and support `pages`, `locale`, `features`
 also exposes direct result retrieval, figure and PDF retrieval, and result
 deletion, but not model administration, classification, or batch analysis.
 
+### Key Vault Keys
+
+`keyvault.keys` publishes only stable `2026-04-01`. It imports the spec's
+`client.tsp` like `keyvault.secrets` and uses the same
+`https://vault.azure.net/.default` scope and `{vaultBaseUrl}` endpoint.
+
+- Every `/keys/{key-name}/{key-version}...` operation (`get-key`,
+  `update-key`, `sign`, `verify`, `encrypt`, `wrap-key` and the rest) has an
+  optional `key-version`, as in `get-secret`. The upstream `client.tsp`
+  `@@override`s that make the version required for non-Rust languages don't
+  apply to the `clojure` scope. Omitting it targets the latest version.
+- `get-keys`, `get-key-versions` and `get-deleted-keys` page through `nextLink`
+  with items under `value` and accept an optional `maxresults` (1 to 25).
+- `sign` takes `parameters` with `algorithm` (wire `alg`) and `value`. `verify`
+  takes `algorithm`, `digest` and `signature` (wire `value`). Their bytes are
+  base64url-encoded, as is `KeyOperationResult.result` (wire `value`).
+  `KeyVerifyResult.value` is a boolean. `external_mu` and `context` only appear
+  in `2026-05-01-preview`.
+
 ### Storage File Share
 
 `storage.file-share` follows the pinned File Storage spec's API versions. It

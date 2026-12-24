@@ -23,6 +23,13 @@
                     :directory "specification/ai/data-plane/DocumentIntelligence"}
              :resource-provider-namespace "Microsoft.CognitiveServices"
              :api-versions ["2024-11-30"]}
+            {:id "keyvault.keys"
+             :source :typespec
+             :spec {:repo "Azure/azure-rest-api-specs"
+                    :commit "da3bbe59ba9d7c03f07679671bbdf2112a86abf0"
+                    :directory "specification/keyvault/data-plane/Keys"}
+             :resource-provider-namespace "Microsoft.KeyVault"
+             :api-versions ["2026-04-01"]}
             {:id "keyvault.secrets"
              :source :typespec
              :spec {:repo "Azure/azure-rest-api-specs"
