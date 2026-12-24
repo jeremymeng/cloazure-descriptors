@@ -156,6 +156,49 @@ Both operations require `model-id` and support `pages`, `locale`, `features`
 also exposes direct result retrieval, figure and PDF retrieval, and result
 deletion, but not model administration, classification, or batch analysis.
 
+### Key Vault Keys
+
+`keyvault.keys` publishes only stable `2026-04-01`. It imports the spec's
+`client.tsp` like `keyvault.secrets` and uses the same
+`https://vault.azure.net/.default` scope and `{vaultBaseUrl}` endpoint.
+
+- Every `/keys/{key-name}/{key-version}...` operation (`get-key`,
+  `update-key`, `sign`, `verify`, `encrypt`, `wrap-key` and the rest) has an
+  optional `key-version`, as in `get-secret`. The upstream `client.tsp`
+  `@@override`s that make the version required for non-Rust languages don't
+  apply to the `clojure` scope. Omitting it targets the latest version.
+- `get-keys`, `get-key-versions` and `get-deleted-keys` page through `nextLink`
+  with items under `value` and accept an optional `maxresults` (1 to 25).
+- `sign` takes `parameters` with `algorithm` (wire `alg`) and `value`. `verify`
+  takes `algorithm`, `digest` and `signature` (wire `value`). Their bytes are
+  base64url-encoded, as is `KeyOperationResult.result` (wire `value`).
+  `KeyVerifyResult.value` is a boolean. `external_mu` and `context` only appear
+  in `2026-05-01-preview`.
+
+### Key Vault Certificates
+
+`keyvault.certificates` publishes only stable `2026-04-01`. It imports the
+spec's `client.tsp` like the other Key Vault services and uses the same
+`https://vault.azure.net/.default` scope and `{vaultBaseUrl}` endpoint.
+
+- `create-certificate` (`POST /certificates/{certificate-name}/create`) takes
+  `parameters` (`CertificateCreateParameters`) and returns `202` with a
+  `CertificateOperation`. The spec has no LRO metadata, so it is a `basic`
+  operation with no `lro`: poll `get-certificate-operation`
+  (`GET /certificates/{certificate-name}/pending`) until `status` (a free-form
+  string such as `inProgress` or `completed`) settles. `update-certificate-operation`
+  (`PATCH .../pending`, body `certificate-operation` with required
+  `cancellation-requested`, wire `cancellation_requested`) cancels it,
+  `delete-certificate-operation` deletes it and `merge-certificate`
+  (`POST .../pending/merge`, `201` `CertificateBundle`) merges an externally
+  signed certificate.
+- `get-certificate` and `update-certificate` have an optional
+  `certificate-version`, as in `get-key`; omitting it targets the latest version.
+- `get-certificates`, `get-certificate-versions`, `get-deleted-certificates` and
+  `get-certificate-issuers` page through `nextLink` with items under `value`
+  and accept an optional `maxresults`. `get-certificates` and
+  `get-deleted-certificates` also accept an optional `include-pending`.
+
 ### Storage File Share
 
 `storage.file-share` follows the pinned File Storage spec's API versions. It

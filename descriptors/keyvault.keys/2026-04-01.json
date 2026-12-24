@@ -1,0 +1,4688 @@
+{
+  "auth": [
+    {
+      "scopes": [
+        "https://vault.azure.net/.default"
+      ],
+      "type": "oauth2"
+    }
+  ],
+  "clients": {
+    "key-vault-client": {
+      "docs": "The key vault client performs cryptographic key operations and vault operations against the Key Vault service.",
+      "endpoint": {
+        "params": [
+          {
+            "client-param": true,
+            "in": "endpoint",
+            "name": "vault-base-url",
+            "required": true,
+            "style": null,
+            "type": {
+              "format": "url",
+              "kind": "string"
+            },
+            "wire": "vaultBaseUrl"
+          }
+        ],
+        "template": "{vaultBaseUrl}"
+      },
+      "name": "key-vault-client",
+      "operations": [
+        "create-key",
+        "rotate-key",
+        "import-key",
+        "delete-key",
+        "update-key",
+        "get-key",
+        "get-key-versions",
+        "get-keys",
+        "backup-key",
+        "restore-key",
+        "encrypt",
+        "decrypt",
+        "sign",
+        "verify",
+        "wrap-key",
+        "secure-wrap-key",
+        "secure-unwrap-key",
+        "unwrap-key",
+        "release",
+        "get-deleted-keys",
+        "get-deleted-key",
+        "purge-deleted-key",
+        "recover-deleted-key",
+        "get-key-rotation-policy",
+        "update-key-rotation-policy",
+        "get-random-bytes",
+        "get-key-attestation"
+      ],
+      "params": [
+        {
+          "client-param": true,
+          "default": "2026-04-01",
+          "docs": "The API version to use for this operation.",
+          "in": "query",
+          "name": "api-version",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "api-version"
+        }
+      ],
+      "parent": null
+    }
+  },
+  "descriptor-version": 1,
+  "operations": {
+    "backup-key": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The Key Backup operation exports a key from Azure Key Vault in a protected form. Note that this operation does NOT return key material in a form that can be used outside the Azure Key Vault system, the returned key material is either protected to a Azure Key Vault HSM or to Azure Key Vault itself. The intent of this operation is to allow a client to GENERATE a key in one Azure Key Vault instance, BACKUP the key, and then RESTORE it into another Azure Key Vault instance. The BACKUP operation may be used to export, in protected form, any key type from Azure Key Vault. Individual versions of a key cannot be backed up. BACKUP / RESTORE can be performed within geographical boundaries only; meaning that a BACKUP from one geographical area cannot be restored to another geographical area. For example, a backup from the US geographical area cannot be restored in an EU geographical area. This operation requires the key/backup permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/{key-name}/backup"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "backup-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "BackupKeyResult"
+          }
+        }
+      ],
+      "wire": "backupKey"
+    },
+    "create-key": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeyCreateParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The create key operation can be used to create any key type in Azure Key Vault. If the named key already exists, Azure Key Vault creates a new version of the key. It requires the keys/create permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/{key-name}/create"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "create-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name for the new key. The system will generate the version name for the new key. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyBundle"
+          }
+        }
+      ],
+      "wire": "createKey"
+    },
+    "decrypt": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeyOperationsParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The DECRYPT operation decrypts a well-formed block of ciphertext using the target encryption key and specified algorithm. This operation is the reverse of the ENCRYPT operation; only a single block of data may be decrypted, the size of this block is dependent on the target key and the algorithm to be used. The DECRYPT operation applies to asymmetric and symmetric keys stored in Azure Key Vault since it uses the private portion of the key. This operation requires the keys/decrypt permission. Microsoft recommends not to use CBC algorithms for decryption without first ensuring the integrity of the ciphertext using an HMAC, for example. See https://learn.microsoft.com/dotnet/standard/security/vulnerabilities-cbc-mode for more information.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/{key-name}/{key-version}/decrypt"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "decrypt",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "The version of the key.",
+          "in": "path",
+          "name": "key-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyOperationResult"
+          }
+        }
+      ],
+      "wire": "decrypt"
+    },
+    "delete-key": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The delete key operation cannot be used to remove individual versions of a key. This operation removes the cryptographic material associated with the key, which means the key is not usable for Sign/Verify, Wrap/Unwrap or Encrypt/Decrypt operations. This operation requires the keys/delete permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "delete",
+        "path": "/keys/{key-name}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "delete-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key to delete.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "DeletedKeyBundle"
+          }
+        }
+      ],
+      "wire": "deleteKey"
+    },
+    "encrypt": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeyOperationsParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The ENCRYPT operation encrypts an arbitrary sequence of bytes using an encryption key that is stored in Azure Key Vault. Note that the ENCRYPT operation only supports a single block of data, the size of which is dependent on the target key and the encryption algorithm to be used. The ENCRYPT operation is only strictly necessary for symmetric keys stored in Azure Key Vault since protection with an asymmetric key can be performed using public portion of the key. This operation is supported for asymmetric keys as a convenience for callers that have a key-reference but do not have access to the public key material. This operation requires the keys/encrypt permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/{key-name}/{key-version}/encrypt"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "encrypt",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "The version of the key.",
+          "in": "path",
+          "name": "key-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyOperationResult"
+          }
+        }
+      ],
+      "wire": "encrypt"
+    },
+    "get-deleted-key": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The Get Deleted Key operation is applicable for soft-delete enabled vaults. While the operation can be invoked on any vault, it will return an error if invoked on a non soft-delete enabled vault. This operation requires the keys/get permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/deletedkeys/{key-name}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-deleted-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "DeletedKeyBundle"
+          }
+        }
+      ],
+      "wire": "getDeletedKey"
+    },
+    "get-deleted-keys": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Retrieves a list of the keys in the Key Vault as JSON Web Key structures that contain the public part of a deleted key. This operation includes deletion-specific information. The Get Deleted Keys operation is applicable for vaults enabled for soft-delete. While the operation can be invoked on any vault, it will return an error if invoked on a non soft-delete enabled vault. This operation requires the keys/list permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/deletedkeys"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "get-deleted-keys",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Maximum number of results to return in a page. If not specified the service will return up to 25 results.",
+          "in": "query",
+          "name": "maxresults",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxresults"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "DeletedKeyListResult"
+          }
+        }
+      ],
+      "wire": "getDeletedKeys"
+    },
+    "get-key": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The get key operation is applicable to all key types. If the requested key is symmetric, then no key material is released in the response. This operation requires the keys/get permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/keys/{key-name}/{key-version}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key to get.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "Adding the version parameter retrieves a specific version of a key. This URI fragment is optional. If not specified, the latest version of the key is returned.",
+          "in": "path",
+          "name": "key-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyBundle"
+          }
+        }
+      ],
+      "wire": "getKey"
+    },
+    "get-key-attestation": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The get key attestation operation returns the key along with its attestation blob. This operation requires the keys/get permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/keys/{key-name}/{key-version}/attestation"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-key-attestation",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key to retrieve attestation for.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "Adding the version parameter retrieves attestation blob for specific version of a key. This URI fragment is optional. If not specified, the latest version of the key attestation blob is returned.",
+          "in": "path",
+          "name": "key-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyBundle"
+          }
+        }
+      ],
+      "wire": "getKeyAttestation"
+    },
+    "get-key-rotation-policy": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The GetKeyRotationPolicy operation returns the specified key policy resources in the specified key vault. This operation requires the keys/get permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/keys/{key-name}/rotationpolicy"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-key-rotation-policy",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key in a given key vault.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyRotationPolicy"
+          }
+        }
+      ],
+      "wire": "getKeyRotationPolicy"
+    },
+    "get-key-versions": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The full key identifier, attributes, and tags are provided in the response. This operation requires the keys/list permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/keys/{key-name}/versions"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "get-key-versions",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "Maximum number of results to return in a page. If not specified the service will return up to 25 results.",
+          "in": "query",
+          "name": "maxresults",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxresults"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyListResult"
+          }
+        }
+      ],
+      "wire": "getKeyVersions"
+    },
+    "get-keys": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Retrieves a list of the keys in the Key Vault as JSON Web Key structures that contain the public part of a stored key. The LIST operation is applicable to all key types, however only the base key identifier, attributes, and tags are provided in the response. Individual versions of a key are not listed in the response. This operation requires the keys/list permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/keys"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "get-keys",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Maximum number of results to return in a page. If not specified the service will return up to 25 results.",
+          "in": "query",
+          "name": "maxresults",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxresults"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyListResult"
+          }
+        }
+      ],
+      "wire": "getKeys"
+    },
+    "get-random-bytes": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "GetRandomBytesRequest"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Get the requested number of bytes containing random values from a managed HSM.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/rng"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-random-bytes",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "RandomBytes"
+          }
+        }
+      ],
+      "wire": "getRandomBytes"
+    },
+    "import-key": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeyImportParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The import key operation may be used to import any key type into an Azure Key Vault. If the named key already exists, Azure Key Vault creates a new version of the key. This operation requires the keys/import permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "put",
+        "path": "/keys/{key-name}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "import-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Name for the imported key. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyBundle"
+          }
+        }
+      ],
+      "wire": "importKey"
+    },
+    "purge-deleted-key": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The Purge Deleted Key operation is applicable for soft-delete enabled vaults. While the operation can be invoked on any vault, it will return an error if invoked on a non soft-delete enabled vault. This operation requires the keys/purge permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "delete",
+        "path": "/deletedkeys/{key-name}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "purge-deleted-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "purgeDeletedKey"
+    },
+    "recover-deleted-key": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The Recover Deleted Key operation is applicable for deleted keys in soft-delete enabled vaults. It recovers the deleted key back to its latest version under /keys. An attempt to recover an non-deleted key will return an error. Consider this the inverse of the delete operation on soft-delete enabled vaults. This operation requires the keys/recover permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/deletedkeys/{key-name}/recover"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "recover-deleted-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the deleted key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyBundle"
+          }
+        }
+      ],
+      "wire": "recoverDeletedKey"
+    },
+    "release": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeyReleaseParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The release key operation is applicable to all key types. The target key must be marked exportable. This operation requires the keys/release permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/{key-name}/{key-version}/release"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "release",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key to get.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "Adding the version parameter retrieves a specific version of a key.",
+          "in": "path",
+          "name": "key-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyReleaseResult"
+          }
+        }
+      ],
+      "wire": "release"
+    },
+    "restore-key": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeyRestoreParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Imports a previously backed up key into Azure Key Vault, restoring the key, its key identifier, attributes and access control policies. The RESTORE operation may be used to import a previously backed up key. Individual versions of a key cannot be restored. The key is restored in its entirety with the same key name as it had when it was backed up. If the key name is not available in the target Key Vault, the RESTORE operation will be rejected. While the key name is retained during restore, the final key identifier will change if the key is restored to a different vault. Restore will restore all versions and preserve version identifiers. The RESTORE operation is subject to security constraints: The target Key Vault must be owned by the same Microsoft Azure Subscription as the source Key Vault The user must have RESTORE permission in the target Key Vault. This operation requires the keys/restore permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/restore"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "restore-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyBundle"
+          }
+        }
+      ],
+      "wire": "restoreKey"
+    },
+    "rotate-key": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The operation will rotate the key based on the key policy. It requires the keys/rotate permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/{key-name}/rotate"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "rotate-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of key to be rotated. The system will generate a new version in the specified key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyBundle"
+          }
+        }
+      ],
+      "wire": "rotateKey"
+    },
+    "secure-unwrap-key": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "SecureKeyUnWrapOperationParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The SECURE UNWRAP operation supports decryption of a symmetric key using the target key encryption key. This operation is the reverse of the SECURE WRAP operation. The SECURE UNWRAP operation applies to asymmetric and symmetric keys stored in Azure Key Vault since it uses the private portion of the key. This operation requires the keys/unwrapKey permission.\nThe SECURE UNWRAP operation ensures that MAA (Microsoft Azure Attestation Service) is used to attest the TEE (Trusted Execution Environment) before the key is unwrapped.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/{key-name}/{key-version}/secureunwrapkey"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "secure-unwrap-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "The version of the key.",
+          "in": "path",
+          "name": "key-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "SecureKeyOperationResult"
+          }
+        }
+      ],
+      "wire": "secureUnwrapKey"
+    },
+    "secure-wrap-key": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "SecureKeyWrapOperationParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The SECURE WRAP operation creates a new 256 bit AES key within the trusted execution environment(TEE) and encrypts the same with a key encryption key that has previously been stored in an Azure Key Vault. The WRAP operation is only strictly necessary for symmetric keys stored in Azure Key Vault since protection with an asymmetric key can be performed using the public portion of the key. This operation is supported for asymmetric keys as a convenience for callers that have a key-reference but do not have access to the public key material. This operation requires the keys/wrapKey permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/{key-name}/{key-version}/securewrapkey"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "secure-wrap-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "The version of the key.",
+          "in": "path",
+          "name": "key-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "SecureKeyOperationResult"
+          }
+        }
+      ],
+      "wire": "secureWrapKey"
+    },
+    "sign": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeySignParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The SIGN operation is applicable to asymmetric and symmetric keys stored in Azure Key Vault since this operation uses the private portion of the key. This operation requires the keys/sign permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/{key-name}/{key-version}/sign"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "sign",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "The version of the key.",
+          "in": "path",
+          "name": "key-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyOperationResult"
+          }
+        }
+      ],
+      "wire": "sign"
+    },
+    "unwrap-key": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeyOperationsParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The UNWRAP operation supports decryption of a symmetric key using the target key encryption key. This operation is the reverse of the WRAP operation. The UNWRAP operation applies to asymmetric and symmetric keys stored in Azure Key Vault since it uses the private portion of the key. This operation requires the keys/unwrapKey permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/{key-name}/{key-version}/unwrapkey"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "unwrap-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "The version of the key.",
+          "in": "path",
+          "name": "key-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyOperationResult"
+          }
+        }
+      ],
+      "wire": "unwrapKey"
+    },
+    "update-key": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeyUpdateParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "In order to perform this operation, the key must already exist in the Key Vault. Note: The cryptographic material of a key itself cannot be changed. This operation requires the keys/update permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "patch",
+        "path": "/keys/{key-name}/{key-version}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "update-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of key to update.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "The version of the key to update.",
+          "in": "path",
+          "name": "key-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyBundle"
+          }
+        }
+      ],
+      "wire": "updateKey"
+    },
+    "update-key-rotation-policy": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "key-rotation-policy",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeyRotationPolicy"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Set specified members in the key policy. Leave others as undefined. This operation requires the keys/update permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "put",
+        "path": "/keys/{key-name}/rotationpolicy"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "update-key-rotation-policy",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key in the given vault.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyRotationPolicy"
+          }
+        }
+      ],
+      "wire": "updateKeyRotationPolicy"
+    },
+    "verify": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeyVerifyParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The VERIFY operation is applicable to symmetric keys stored in Azure Key Vault. VERIFY is not strictly necessary for asymmetric keys stored in Azure Key Vault since signature verification can be performed using the public portion of the key but this operation is supported as a convenience for callers that only have a key-reference and not the public portion of the key. This operation requires the keys/verify permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/{key-name}/{key-version}/verify"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "verify",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "The version of the key.",
+          "in": "path",
+          "name": "key-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyVerifyResult"
+          }
+        }
+      ],
+      "wire": "verify"
+    },
+    "wrap-key": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "KeyOperationsParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The WRAP operation supports encryption of a symmetric key using a key encryption key that has previously been stored in an Azure Key Vault. The WRAP operation is only strictly necessary for symmetric keys stored in Azure Key Vault since protection with an asymmetric key can be performed using the public portion of the key. This operation is supported for asymmetric keys as a convenience for callers that have a key-reference but do not have access to the public key material. This operation requires the keys/wrapKey permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/keys/{key-name}/{key-version}/wrapkey"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "wrap-key",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the key.",
+          "in": "path",
+          "name": "key-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-name"
+        },
+        {
+          "client-param": false,
+          "docs": "The version of the key.",
+          "in": "path",
+          "name": "key-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "key-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "KeyOperationResult"
+          }
+        }
+      ],
+      "wire": "wrapKey"
+    }
+  },
+  "provenance": {
+    "emitter": "0.1.0",
+    "overlay": {
+      "git-blob": "20f90dcd1cd22e208f38a398104d23fc1737f90a",
+      "path": "keyvault.keys/client.tsp"
+    },
+    "spec-commit": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",
+    "spec-directory": "specification/keyvault/data-plane/Keys",
+    "spec-repo": "Azure/azure-rest-api-specs",
+    "tcgc": "0.74.0",
+    "typespec-compiler": "1.18.0"
+  },
+  "service": {
+    "api-version": "2026-04-01",
+    "api-versions": [
+      "7.5",
+      "7.6-preview.2",
+      "7.6",
+      "2025-06-01-preview",
+      "2025-07-01",
+      "2026-01-01-preview",
+      "2026-03-01-preview",
+      "2026-04-01",
+      "2026-05-01-preview",
+      "2026-07-01-preview"
+    ],
+    "docs": "The key vault client performs cryptographic key operations and vault operations against the Key Vault service.",
+    "id": "keyvault.keys",
+    "resource-provider-namespace": "Microsoft.KeyVault",
+    "title": "KeyVaultClient"
+  },
+  "types": {
+    "BackupKeyResult": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The backup key result, containing the backup blob.",
+      "kind": "model",
+      "name": "BackupKeyResult",
+      "properties": [
+        {
+          "docs": "The backup blob containing the backed up key.",
+          "name": "value",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DeletedKeyBundle": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A DeletedKeyBundle consisting of a WebKey plus its Attributes and deletion info",
+      "kind": "model",
+      "name": "DeletedKeyBundle",
+      "properties": [
+        {
+          "docs": "The Json web key.",
+          "name": "key",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKey"
+          },
+          "wire": "key"
+        },
+        {
+          "docs": "The key management attributes.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "True if the key's lifetime is managed by key vault. If this is a key backing a certificate, then managed will be true.",
+          "name": "managed",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "managed"
+        },
+        {
+          "docs": "The policy rules under which the key can be exported.",
+          "name": "release-policy",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyReleasePolicy"
+          },
+          "wire": "release_policy"
+        },
+        {
+          "docs": "The url of the recovery object, used to identify and recover the deleted key.",
+          "name": "recovery-id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "recoveryId"
+        },
+        {
+          "docs": "The time when the key is scheduled to be purged, in UTC",
+          "name": "scheduled-purge-date",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "scheduledPurgeDate"
+        },
+        {
+          "docs": "The time when the key was deleted, in UTC",
+          "name": "deleted-date",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "deletedDate"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DeletedKeyItem": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The deleted key item containing the deleted key metadata and information about deletion.",
+      "kind": "model",
+      "name": "DeletedKeyItem",
+      "properties": [
+        {
+          "docs": "Key identifier.",
+          "name": "kid",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "kid"
+        },
+        {
+          "docs": "The key management attributes.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "True if the key's lifetime is managed by key vault. If this is a key backing a certificate, then managed will be true.",
+          "name": "managed",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "managed"
+        },
+        {
+          "docs": "The url of the recovery object, used to identify and recover the deleted key.",
+          "name": "recovery-id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "recoveryId"
+        },
+        {
+          "docs": "The time when the key is scheduled to be purged, in UTC",
+          "name": "scheduled-purge-date",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "scheduledPurgeDate"
+        },
+        {
+          "docs": "The time when the key was deleted, in UTC",
+          "name": "deleted-date",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "deletedDate"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DeletedKeyListResult": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A list of keys that have been deleted in this vault.",
+      "kind": "model",
+      "name": "DeletedKeyListResult",
+      "properties": [
+        {
+          "docs": "A response message containing a list of deleted keys in the key vault along with a link to the next page of deleted keys.",
+          "name": "value",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DeletedKeyItem"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "The URL to get the next set of deleted keys.",
+          "name": "next-link",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "nextLink"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DeletionRecoveryLevel": {
+      "docs": "Reflects the deletion recovery level currently in effect for certificates in the current vault. If it contains 'Purgeable', the certificate can be permanently deleted by a privileged user; otherwise, only the system can purge the certificate, at the end of the retention interval.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DeletionRecoveryLevel",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Denotes a vault state in which deletion is an irreversible operation, without the possibility for recovery. This level corresponds to no protection being available against a Delete operation; the data is irretrievably lost upon accepting a Delete operation at the entity level or higher (vault, resource group, subscription etc.)",
+          "name": "purgeable",
+          "value": "Purgeable"
+        },
+        {
+          "docs": "Denotes a vault state in which deletion is recoverable, and which also permits immediate and permanent deletion (i.e. purge). This level guarantees the recoverability of the deleted entity during the retention interval (90 days), unless a Purge operation is requested, or the subscription is cancelled. System wil permanently delete it after 90 days, if not recovered",
+          "name": "recoverable-purgeable",
+          "value": "Recoverable+Purgeable"
+        },
+        {
+          "docs": "Denotes a vault state in which deletion is recoverable without the possibility for immediate and permanent deletion (i.e. purge). This level guarantees the recoverability of the deleted entity during the retention interval(90 days) and while the subscription is still available. System wil permanently delete it after 90 days, if not recovered",
+          "name": "recoverable",
+          "value": "Recoverable"
+        },
+        {
+          "docs": "Denotes a vault and subscription state in which deletion is recoverable within retention interval (90 days), immediate and permanent deletion (i.e. purge) is not permitted, and in which the subscription itself  cannot be permanently canceled. System wil permanently delete it after 90 days, if not recovered",
+          "name": "recoverable-protected-subscription",
+          "value": "Recoverable+ProtectedSubscription"
+        },
+        {
+          "docs": "Denotes a vault state in which deletion is recoverable, and which also permits immediate and permanent deletion (i.e. purge when 7 <= SoftDeleteRetentionInDays < 90). This level guarantees the recoverability of the deleted entity during the retention interval, unless a Purge operation is requested, or the subscription is cancelled.",
+          "name": "customized-recoverable-purgeable",
+          "value": "CustomizedRecoverable+Purgeable"
+        },
+        {
+          "docs": "Denotes a vault state in which deletion is recoverable without the possibility for immediate and permanent deletion (i.e. purge when 7 <= SoftDeleteRetentionInDays < 90).This level guarantees the recoverability of the deleted entity during the retention interval and while the subscription is still available.",
+          "name": "customized-recoverable",
+          "value": "CustomizedRecoverable"
+        },
+        {
+          "docs": "Denotes a vault and subscription state in which deletion is recoverable, immediate and permanent deletion (i.e. purge) is not permitted, and in which the subscription itself cannot be permanently canceled when 7 <= SoftDeleteRetentionInDays < 90. This level guarantees the recoverability of the deleted entity during the retention interval, and also reflects the fact that the subscription itself cannot be cancelled.",
+          "name": "customized-recoverable-protected-subscription",
+          "value": "CustomizedRecoverable+ProtectedSubscription"
+        }
+      ]
+    },
+    "ExternalKey": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "External Key parameters.",
+      "kind": "model",
+      "name": "ExternalKey",
+      "properties": [
+        {
+          "docs": "The external key identifier. The valid id can only contain characters in the set [a-zA-Z0-9-]. Maximum length is 64 characters.",
+          "name": "id",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        }
+      ],
+      "subtypes": {}
+    },
+    "GetRandomBytesRequest": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The get random bytes request object.",
+      "kind": "model",
+      "name": "GetRandomBytesRequest",
+      "properties": [
+        {
+          "docs": "The requested number of random bytes.",
+          "name": "count",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "count"
+        }
+      ],
+      "subtypes": {}
+    },
+    "JsonWebKey": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "As of http://tools.ietf.org/html/draft-ietf-jose-json-web-key-18",
+      "kind": "model",
+      "name": "JsonWebKey",
+      "properties": [
+        {
+          "docs": "Key identifier.",
+          "name": "kid",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "kid"
+        },
+        {
+          "docs": "JsonWebKey Key Type (kty), as defined in https://tools.ietf.org/html/draft-ietf-jose-json-web-algorithms-40.",
+          "name": "kty",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKeyType"
+          },
+          "wire": "kty"
+        },
+        {
+          "docs": "Json web key operations. For more information on possible key operations, see JsonWebKeyOperation.",
+          "name": "key-ops",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "key_ops"
+        },
+        {
+          "docs": "RSA modulus.",
+          "name": "n",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "n"
+        },
+        {
+          "docs": "RSA public exponent.",
+          "name": "e",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "e"
+        },
+        {
+          "docs": "RSA private exponent, or the D component of an EC private key.",
+          "name": "d",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "d"
+        },
+        {
+          "docs": "RSA private key parameter.",
+          "name": "dp",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "dp"
+        },
+        {
+          "docs": "RSA private key parameter.",
+          "name": "dq",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "dq"
+        },
+        {
+          "docs": "RSA private key parameter.",
+          "name": "qi",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "qi"
+        },
+        {
+          "docs": "RSA secret prime.",
+          "name": "p",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "p"
+        },
+        {
+          "docs": "RSA secret prime, with p < q.",
+          "name": "q",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "q"
+        },
+        {
+          "docs": "Symmetric key.",
+          "name": "k",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "k"
+        },
+        {
+          "docs": "Protected Key, used with 'Bring Your Own Key'.",
+          "name": "t",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "key_hsm"
+        },
+        {
+          "docs": "Elliptic curve name. For valid values, see JsonWebKeyCurveName.",
+          "name": "crv",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKeyCurveName"
+          },
+          "wire": "crv"
+        },
+        {
+          "docs": "X component of an EC public key.",
+          "name": "x",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "x"
+        },
+        {
+          "docs": "Y component of an EC public key.",
+          "name": "y",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "y"
+        }
+      ],
+      "subtypes": {}
+    },
+    "JsonWebKeyCurveName": {
+      "docs": "Elliptic curve name. For valid values, see JsonWebKeyCurveName.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "JsonWebKeyCurveName",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "The NIST P-256 elliptic curve, AKA SECG curve SECP256R1.",
+          "name": "p256",
+          "value": "P-256"
+        },
+        {
+          "docs": "The NIST P-384 elliptic curve, AKA SECG curve SECP384R1.",
+          "name": "p384",
+          "value": "P-384"
+        },
+        {
+          "docs": "The NIST P-521 elliptic curve, AKA SECG curve SECP521R1.",
+          "name": "p521",
+          "value": "P-521"
+        },
+        {
+          "docs": "The SECG SECP256K1 elliptic curve.",
+          "name": "p256-k",
+          "value": "P-256K"
+        }
+      ]
+    },
+    "JsonWebKeyEncryptionAlgorithm": {
+      "docs": "An algorithm used for encryption and decryption.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "JsonWebKeyEncryptionAlgorithm",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "[Not recommended] RSAES using Optimal Asymmetric Encryption Padding (OAEP), as described in https://tools.ietf.org/html/rfc3447, with the default parameters specified by RFC 3447 in Section A.2.1. Those default parameters are using a hash function of SHA-1 and a mask generation function of MGF1 with SHA-1. Microsoft recommends using RSA_OAEP_256 or stronger algorithms for enhanced security. Microsoft does *not* recommend RSA_OAEP, which is included solely for backwards compatibility. RSA_OAEP utilizes SHA1, which has known collision problems.",
+          "name": "rsa-oaep",
+          "value": "RSA-OAEP"
+        },
+        {
+          "docs": "RSAES using Optimal Asymmetric Encryption Padding with a hash function of SHA-256 and a mask generation function of MGF1 with SHA-256.",
+          "name": "rsa-oaep256",
+          "value": "RSA-OAEP-256"
+        },
+        {
+          "docs": "[Not recommended] RSAES-PKCS1-V1_5 key encryption, as described in https://tools.ietf.org/html/rfc3447. Microsoft recommends using RSA_OAEP_256 or stronger algorithms for enhanced security. Microsoft does *not* recommend RSA_1_5, which is included solely for backwards compatibility. Cryptographic standards no longer consider RSA with the PKCS#1 v1.5 padding scheme secure for encryption.",
+          "name": "rsa1-5",
+          "value": "RSA1_5"
+        },
+        {
+          "docs": "128-bit AES-GCM.",
+          "name": "a128-gcm",
+          "value": "A128GCM"
+        },
+        {
+          "docs": "192-bit AES-GCM.",
+          "name": "a192-gcm",
+          "value": "A192GCM"
+        },
+        {
+          "docs": "256-bit AES-GCM.",
+          "name": "a256-gcm",
+          "value": "A256GCM"
+        },
+        {
+          "docs": "128-bit AES key wrap.",
+          "name": "a128-kw",
+          "value": "A128KW"
+        },
+        {
+          "docs": "192-bit AES key wrap.",
+          "name": "a192-kw",
+          "value": "A192KW"
+        },
+        {
+          "docs": "256-bit AES key wrap.",
+          "name": "a256-kw",
+          "value": "A256KW"
+        },
+        {
+          "docs": "128-bit AES-CBC.",
+          "name": "a128-cbc",
+          "value": "A128CBC"
+        },
+        {
+          "docs": "192-bit AES-CBC.",
+          "name": "a192-cbc",
+          "value": "A192CBC"
+        },
+        {
+          "docs": "256-bit AES-CBC.",
+          "name": "a256-cbc",
+          "value": "A256CBC"
+        },
+        {
+          "docs": "128-bit AES-CBC with PKCS padding.",
+          "name": "a128-cbcpad",
+          "value": "A128CBCPAD"
+        },
+        {
+          "docs": "192-bit AES-CBC with PKCS padding.",
+          "name": "a192-cbcpad",
+          "value": "A192CBCPAD"
+        },
+        {
+          "docs": "256-bit AES-CBC with PKCS padding.",
+          "name": "a256-cbcpad",
+          "value": "A256CBCPAD"
+        },
+        {
+          "docs": "CKM AES key wrap.",
+          "name": "ckm-aes-key-wrap",
+          "value": "CKM_AES_KEY_WRAP"
+        },
+        {
+          "docs": "CKM AES key wrap with padding.",
+          "name": "ckm-aes-key-wrap-pad",
+          "value": "CKM_AES_KEY_WRAP_PAD"
+        }
+      ]
+    },
+    "JsonWebKeyOperation": {
+      "docs": "JSON web key operations. For more information, see JsonWebKeyOperation.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "JsonWebKeyOperation",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Indicates that the key can be used to encrypt.",
+          "name": "encrypt",
+          "value": "encrypt"
+        },
+        {
+          "docs": "Indicates that the key can be used to decrypt.",
+          "name": "decrypt",
+          "value": "decrypt"
+        },
+        {
+          "docs": "Indicates that the key can be used to sign.",
+          "name": "sign",
+          "value": "sign"
+        },
+        {
+          "docs": "Indicates that the key can be used to verify.",
+          "name": "verify",
+          "value": "verify"
+        },
+        {
+          "docs": "Indicates that the key can be used to wrap another key.",
+          "name": "wrap-key",
+          "value": "wrapKey"
+        },
+        {
+          "docs": "Indicates that the key can be used to unwrap another key.",
+          "name": "unwrap-key",
+          "value": "unwrapKey"
+        },
+        {
+          "docs": "Indicates that the key can be imported during creation.",
+          "name": "import",
+          "value": "import"
+        },
+        {
+          "docs": "Indicates that the private component of the key can be exported.",
+          "name": "export",
+          "value": "export"
+        }
+      ]
+    },
+    "JsonWebKeySignatureAlgorithm": {
+      "docs": "The signing/verification algorithm identifier. For more information on possible algorithm types, see JsonWebKeySignatureAlgorithm.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "JsonWebKeySignatureAlgorithm",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "RSASSA-PSS using SHA-256 and MGF1 with SHA-256, as described in https://tools.ietf.org/html/rfc7518",
+          "name": "ps256",
+          "value": "PS256"
+        },
+        {
+          "docs": "RSASSA-PSS using SHA-384 and MGF1 with SHA-384, as described in https://tools.ietf.org/html/rfc7518",
+          "name": "ps384",
+          "value": "PS384"
+        },
+        {
+          "docs": "RSASSA-PSS using SHA-512 and MGF1 with SHA-512, as described in https://tools.ietf.org/html/rfc7518",
+          "name": "ps512",
+          "value": "PS512"
+        },
+        {
+          "docs": "RSASSA-PKCS1-v1_5 using SHA-256, as described in https://tools.ietf.org/html/rfc7518",
+          "name": "rs256",
+          "value": "RS256"
+        },
+        {
+          "docs": "RSASSA-PKCS1-v1_5 using SHA-384, as described in https://tools.ietf.org/html/rfc7518",
+          "name": "rs384",
+          "value": "RS384"
+        },
+        {
+          "docs": "RSASSA-PKCS1-v1_5 using SHA-512, as described in https://tools.ietf.org/html/rfc7518",
+          "name": "rs512",
+          "value": "RS512"
+        },
+        {
+          "docs": "HMAC using SHA-256, as described in  https://tools.ietf.org/html/rfc7518",
+          "name": "hs256",
+          "value": "HS256"
+        },
+        {
+          "docs": "HMAC using SHA-384, as described in https://tools.ietf.org/html/rfc7518",
+          "name": "hs384",
+          "value": "HS384"
+        },
+        {
+          "docs": "HMAC using SHA-512, as described in https://tools.ietf.org/html/rfc7518",
+          "name": "hs512",
+          "value": "HS512"
+        },
+        {
+          "docs": "Reserved",
+          "name": "rsnull",
+          "value": "RSNULL"
+        },
+        {
+          "docs": "ECDSA using P-256 and SHA-256, as described in https://tools.ietf.org/html/rfc7518.",
+          "name": "es256",
+          "value": "ES256"
+        },
+        {
+          "docs": "ECDSA using P-384 and SHA-384, as described in https://tools.ietf.org/html/rfc7518",
+          "name": "es384",
+          "value": "ES384"
+        },
+        {
+          "docs": "ECDSA using P-521 and SHA-512, as described in https://tools.ietf.org/html/rfc7518",
+          "name": "es512",
+          "value": "ES512"
+        },
+        {
+          "docs": "ECDSA using P-256K and SHA-256, as described in https://tools.ietf.org/html/rfc7518",
+          "name": "es256-k",
+          "value": "ES256K"
+        }
+      ]
+    },
+    "JsonWebKeyType": {
+      "docs": "JsonWebKey Key Type (kty), as defined in https://tools.ietf.org/html/draft-ietf-jose-json-web-algorithms-40.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "JsonWebKeyType",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Elliptic Curve.",
+          "name": "ec",
+          "value": "EC"
+        },
+        {
+          "docs": "Elliptic Curve with a private key which is stored in the HSM.",
+          "name": "ec-hsm",
+          "value": "EC-HSM"
+        },
+        {
+          "docs": "RSA (https://tools.ietf.org/html/rfc3447)",
+          "name": "rsa",
+          "value": "RSA"
+        },
+        {
+          "docs": "RSA with a private key which is stored in the HSM.",
+          "name": "rsa-hsm",
+          "value": "RSA-HSM"
+        },
+        {
+          "docs": "Octet sequence (used to represent symmetric keys)",
+          "name": "oct",
+          "value": "oct"
+        },
+        {
+          "docs": "Octet sequence (used to represent symmetric keys) which is stored the HSM.",
+          "name": "oct-hsm",
+          "value": "oct-HSM"
+        }
+      ]
+    },
+    "JsonWebKeyWrapAlgorithm": {
+      "docs": "An algorithm used for key wrapping and unwrapping.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "JsonWebKeyWrapAlgorithm",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "RSAES using Optimal Asymmetric Encryption Padding with a hash function of SHA-256 and a mask generation function of MGF1 with SHA-256.",
+          "name": "rsa-oaep256",
+          "value": "RSA-OAEP-256"
+        },
+        {
+          "docs": "128-bit AES key wrap.",
+          "name": "a128-kw",
+          "value": "A128KW"
+        },
+        {
+          "docs": "192-bit AES key wrap.",
+          "name": "a192-kw",
+          "value": "A192KW"
+        },
+        {
+          "docs": "256-bit AES key wrap.",
+          "name": "a256-kw",
+          "value": "A256KW"
+        },
+        {
+          "docs": "128-bit AES key wrap with padding.",
+          "name": "a128-kwpad",
+          "value": "A128KWPAD"
+        },
+        {
+          "docs": "192-bit AES key wrap with padding.",
+          "name": "a192-kwpad",
+          "value": "A192KWPAD"
+        },
+        {
+          "docs": "256-bit AES key wrap with padding.",
+          "name": "a256-kwpad",
+          "value": "A256KWPAD"
+        },
+        {
+          "docs": "CKM AES key wrap.",
+          "name": "ckm-aes-key-wrap",
+          "value": "CKM_AES_KEY_WRAP"
+        },
+        {
+          "docs": "CKM AES key wrap with padding.",
+          "name": "ckm-aes-key-wrap-pad",
+          "value": "CKM_AES_KEY_WRAP_PAD"
+        }
+      ]
+    },
+    "KeyAttestation": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key attestation information.",
+      "kind": "model",
+      "name": "KeyAttestation",
+      "properties": [
+        {
+          "docs": "A base64url-encoded string containing certificates in PEM format, used for attestation validation.",
+          "name": "certificate-pem-file",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "certificatePemFile"
+        },
+        {
+          "docs": "The attestation blob bytes encoded as base64url string corresponding to a private key.",
+          "name": "private-key-attestation",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "privateKeyAttestation"
+        },
+        {
+          "docs": "The attestation blob bytes encoded as base64url string corresponding to a public key in case of asymmetric key.",
+          "name": "public-key-attestation",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "publicKeyAttestation"
+        },
+        {
+          "docs": "The version of the attestation.",
+          "name": "version",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "version"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyAttributes": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The attributes of a key managed by the key vault service.",
+      "kind": "model",
+      "name": "KeyAttributes",
+      "properties": [
+        {
+          "docs": "Determines whether the object is enabled.",
+          "name": "enabled",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "enabled"
+        },
+        {
+          "docs": "Not before date in UTC.",
+          "name": "not-before",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "nbf"
+        },
+        {
+          "docs": "Expiry date in UTC.",
+          "name": "expires",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "exp"
+        },
+        {
+          "docs": "Creation time in UTC.",
+          "name": "created",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "created"
+        },
+        {
+          "docs": "Last updated time in UTC.",
+          "name": "updated",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "updated"
+        },
+        {
+          "docs": "softDelete data retention days. Value should be >=7 and <=90 when softDelete enabled, otherwise 0.",
+          "name": "recoverable-days",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "recoverableDays"
+        },
+        {
+          "docs": "Reflects the deletion recovery level currently in effect for keys in the current vault. If it contains 'Purgeable' the key can be permanently deleted by a privileged user; otherwise, only the system can purge the key, at the end of the retention interval.",
+          "name": "recovery-level",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DeletionRecoveryLevel"
+          },
+          "wire": "recoveryLevel"
+        },
+        {
+          "docs": "Indicates if the private key can be exported. Release policy must be provided when creating the first version of an exportable key.",
+          "name": "exportable",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "exportable"
+        },
+        {
+          "docs": "The underlying HSM Platform.",
+          "name": "hsm-platform",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "hsmPlatform"
+        },
+        {
+          "docs": "The key or key version attestation information.",
+          "name": "attestation",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyAttestation"
+          },
+          "wire": "attestation"
+        },
+        {
+          "docs": "The external key information.",
+          "name": "external-key",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "ExternalKey"
+          },
+          "wire": "external_key"
+        },
+        {
+          "docs": "The optional key size in bits for symmetric keys. For example: 128, 192, or 256 for AES keys.",
+          "name": "key-size",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "key_size"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyBundle": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A KeyBundle consisting of a WebKey plus its attributes.",
+      "kind": "model",
+      "name": "KeyBundle",
+      "properties": [
+        {
+          "docs": "The Json web key.",
+          "name": "key",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKey"
+          },
+          "wire": "key"
+        },
+        {
+          "docs": "The key management attributes.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "True if the key's lifetime is managed by key vault. If this is a key backing a certificate, then managed will be true.",
+          "name": "managed",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "managed"
+        },
+        {
+          "docs": "The policy rules under which the key can be exported.",
+          "name": "release-policy",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyReleasePolicy"
+          },
+          "wire": "release_policy"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyCreateParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key create parameters.",
+      "kind": "model",
+      "name": "KeyCreateParameters",
+      "properties": [
+        {
+          "docs": "The type of key to create. For valid values, see JsonWebKeyType.",
+          "name": "kty",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKeyType"
+          },
+          "wire": "kty"
+        },
+        {
+          "docs": "The key size in bits. For example: 2048, 3072, or 4096 for RSA.",
+          "name": "key-size",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "key_size"
+        },
+        {
+          "docs": "The public exponent for a RSA key.",
+          "name": "public-exponent",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "public_exponent"
+        },
+        {
+          "docs": "Json web key operations. For more information on possible key operations, see JsonWebKeyOperation.",
+          "name": "key-ops",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "JsonWebKeyOperation"
+            },
+            "kind": "array"
+          },
+          "wire": "key_ops"
+        },
+        {
+          "docs": "The attributes of a key managed by the key vault service.",
+          "name": "key-attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "Elliptic curve name. For valid values, see JsonWebKeyCurveName.",
+          "name": "curve",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKeyCurveName"
+          },
+          "wire": "crv"
+        },
+        {
+          "docs": "The policy rules under which the key can be exported.",
+          "name": "release-policy",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyReleasePolicy"
+          },
+          "wire": "release_policy"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyEncryptionAlgorithm": {
+      "docs": "The encryption algorithm to use to protected the exported key material",
+      "extensible": true,
+      "kind": "enum",
+      "name": "KeyEncryptionAlgorithm",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "The CKM_RSA_AES_KEY_WRAP key wrap mechanism.",
+          "name": "ckm-rsa-aes-key-wrap",
+          "value": "CKM_RSA_AES_KEY_WRAP"
+        },
+        {
+          "docs": "The RSA_AES_KEY_WRAP_256 key wrap mechanism.",
+          "name": "rsa-aes-key-wrap-256",
+          "value": "RSA_AES_KEY_WRAP_256"
+        },
+        {
+          "docs": "The RSA_AES_KEY_WRAP_384 key wrap mechanism.",
+          "name": "rsa-aes-key-wrap-384",
+          "value": "RSA_AES_KEY_WRAP_384"
+        }
+      ]
+    },
+    "KeyImportParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key import parameters.",
+      "kind": "model",
+      "name": "KeyImportParameters",
+      "properties": [
+        {
+          "docs": "Whether to import as a hardware key (HSM) or software key.",
+          "name": "hsm",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "Hsm"
+        },
+        {
+          "docs": "The Json web key",
+          "name": "key",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKey"
+          },
+          "wire": "key"
+        },
+        {
+          "docs": "The key management attributes.",
+          "name": "key-attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "The policy rules under which the key can be exported.",
+          "name": "release-policy",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyReleasePolicy"
+          },
+          "wire": "release_policy"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyItem": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key item containing key metadata.",
+      "kind": "model",
+      "name": "KeyItem",
+      "properties": [
+        {
+          "docs": "Key identifier.",
+          "name": "kid",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "kid"
+        },
+        {
+          "docs": "The key management attributes.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "True if the key's lifetime is managed by key vault. If this is a key backing a certificate, then managed will be true.",
+          "name": "managed",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "managed"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyListResult": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key list result.",
+      "kind": "model",
+      "name": "KeyListResult",
+      "properties": [
+        {
+          "docs": "A response message containing a list of keys in the key vault along with a link to the next page of keys.",
+          "name": "value",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "KeyItem"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "The URL to get the next set of keys.",
+          "name": "next-link",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "nextLink"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyOperationResult": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key operation result.",
+      "kind": "model",
+      "name": "KeyOperationResult",
+      "properties": [
+        {
+          "docs": "Key identifier",
+          "name": "kid",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "kid"
+        },
+        {
+          "docs": "The result of the operation.",
+          "name": "result",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "Cryptographically random, non-repeating initialization vector for symmetric algorithms.",
+          "name": "iv",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "iv"
+        },
+        {
+          "docs": "The tag to authenticate when performing decryption with an authenticated algorithm.",
+          "name": "authentication-tag",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "tag"
+        },
+        {
+          "docs": "Additional data to authenticate but not encrypt/decrypt when using authenticated crypto algorithms.",
+          "name": "additional-authenticated-data",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "aad"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyOperationsParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key operations parameters.",
+      "kind": "model",
+      "name": "KeyOperationsParameters",
+      "properties": [
+        {
+          "docs": "algorithm identifier",
+          "name": "algorithm",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKeyEncryptionAlgorithm"
+          },
+          "wire": "alg"
+        },
+        {
+          "docs": "The value to operate on.",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "Cryptographically random, non-repeating initialization vector for symmetric algorithms.",
+          "name": "iv",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "iv"
+        },
+        {
+          "docs": "Additional data to authenticate but not encrypt/decrypt when using authenticated crypto algorithms.",
+          "name": "aad",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "aad"
+        },
+        {
+          "docs": "The tag to authenticate when performing decryption with an authenticated algorithm.",
+          "name": "tag",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "tag"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyReleaseParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The release key parameters.",
+      "kind": "model",
+      "name": "KeyReleaseParameters",
+      "properties": [
+        {
+          "docs": "The attestation assertion for the target of the key release.",
+          "name": "target-attestation-token",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "target"
+        },
+        {
+          "docs": "A client provided nonce for freshness.",
+          "name": "nonce",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "nonce"
+        },
+        {
+          "docs": "The encryption algorithm to use to protected the exported key material",
+          "name": "enc",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyEncryptionAlgorithm"
+          },
+          "wire": "enc"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyReleasePolicy": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The policy rules under which the key can be exported.",
+      "kind": "model",
+      "name": "KeyReleasePolicy",
+      "properties": [
+        {
+          "docs": "Content type and version of key release policy",
+          "name": "content-type",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "contentType"
+        },
+        {
+          "docs": "Defines the mutability state of the policy. Once marked immutable, this flag cannot be reset and the policy cannot be changed under any circumstances.",
+          "name": "immutable",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "immutable"
+        },
+        {
+          "docs": "Blob encoding the policy rules under which the key can be released. Blob must be base64 URL encoded.",
+          "name": "encoded-policy",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "data"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyReleaseResult": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The release result, containing the released key.",
+      "kind": "model",
+      "name": "KeyReleaseResult",
+      "properties": [
+        {
+          "docs": "A signed object containing the released key.",
+          "name": "value",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyRestoreParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key restore parameters.",
+      "kind": "model",
+      "name": "KeyRestoreParameters",
+      "properties": [
+        {
+          "docs": "The backup blob associated with a key bundle.",
+          "name": "key-bundle-backup",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyRotationPolicy": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Management policy for a key.",
+      "kind": "model",
+      "name": "KeyRotationPolicy",
+      "properties": [
+        {
+          "docs": "The key policy id.",
+          "name": "id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "Actions that will be performed by Key Vault over the lifetime of a key. For preview, lifetimeActions can only have two items at maximum: one for rotate, one for notify. Notification time would be default to 30 days before expiry and it is not configurable.",
+          "name": "lifetime-actions",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "LifetimeActions"
+            },
+            "kind": "array"
+          },
+          "wire": "lifetimeActions"
+        },
+        {
+          "docs": "The key rotation policy attributes.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyRotationPolicyAttributes"
+          },
+          "wire": "attributes"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyRotationPolicyAction": {
+      "docs": "The type of the action. The value should be compared case-insensitively.",
+      "extensible": false,
+      "kind": "enum",
+      "name": "KeyRotationPolicyAction",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Rotate the key based on the key policy.",
+          "name": "rotate",
+          "value": "Rotate"
+        },
+        {
+          "docs": "Trigger Event Grid events. Defaults to 30 days before expiry. Key Vault only.",
+          "name": "notify",
+          "value": "Notify"
+        }
+      ]
+    },
+    "KeyRotationPolicyAttributes": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key rotation policy attributes.",
+      "kind": "model",
+      "name": "KeyRotationPolicyAttributes",
+      "properties": [
+        {
+          "docs": "The expiryTime will be applied on the new key version. It should be at least 28 days. It will be in ISO 8601 Format. Examples: 90 days: P90D, 3 months: P3M, 48 hours: PT48H, 1 year and 10 days: P1Y10D",
+          "name": "expiry-time",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "expiryTime"
+        },
+        {
+          "docs": "The key rotation policy created time in UTC.",
+          "name": "created",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "created"
+        },
+        {
+          "docs": "The key rotation policy's last updated time in UTC.",
+          "name": "updated",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "updated"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeySignParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key operations parameters.",
+      "kind": "model",
+      "name": "KeySignParameters",
+      "properties": [
+        {
+          "docs": "The signing/verification algorithm identifier. For more information on possible algorithm types, see JsonWebKeySignatureAlgorithm.",
+          "name": "algorithm",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKeySignatureAlgorithm"
+          },
+          "wire": "alg"
+        },
+        {
+          "docs": "The value to operate on.",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyUpdateParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key update parameters.",
+      "kind": "model",
+      "name": "KeyUpdateParameters",
+      "properties": [
+        {
+          "docs": "Json web key operations. For more information on possible key operations, see JsonWebKeyOperation.",
+          "name": "key-ops",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "JsonWebKeyOperation"
+            },
+            "kind": "array"
+          },
+          "wire": "key_ops"
+        },
+        {
+          "docs": "The attributes of a key managed by the key vault service.",
+          "name": "key-attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "The policy rules under which the key can be exported.",
+          "name": "release-policy",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyReleasePolicy"
+          },
+          "wire": "release_policy"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyVaultError": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key vault error exception.",
+      "kind": "model",
+      "name": "KeyVaultError",
+      "properties": [
+        {
+          "docs": "The key vault server error.",
+          "name": "error",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "nullable",
+            "type": {
+              "kind": "ref",
+              "name": "KeyVaultErrorError"
+            }
+          },
+          "wire": "error"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyVaultErrorError": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "kind": "model",
+      "name": "KeyVaultErrorError",
+      "properties": [
+        {
+          "docs": "The error code.",
+          "name": "code",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "code"
+        },
+        {
+          "docs": "The error message.",
+          "name": "message",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "message"
+        },
+        {
+          "docs": "The key vault server error.",
+          "name": "inner-error",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "nullable",
+            "type": {
+              "kind": "ref",
+              "name": "KeyVaultErrorError"
+            }
+          },
+          "wire": "innererror"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyVerifyParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key verify parameters.",
+      "kind": "model",
+      "name": "KeyVerifyParameters",
+      "properties": [
+        {
+          "docs": "The signing/verification algorithm. For more information on possible algorithm types, see JsonWebKeySignatureAlgorithm.",
+          "name": "algorithm",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKeySignatureAlgorithm"
+          },
+          "wire": "alg"
+        },
+        {
+          "docs": "The digest used for signing.",
+          "name": "digest",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "digest"
+        },
+        {
+          "docs": "The signature to be verified.",
+          "name": "signature",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyVerifyResult": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key verify result.",
+      "kind": "model",
+      "name": "KeyVerifyResult",
+      "properties": [
+        {
+          "docs": "True if the signature is verified, otherwise false.",
+          "name": "value",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "LifetimeActions": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Action and its trigger that will be performed by Key Vault over the lifetime of a key.",
+      "kind": "model",
+      "name": "LifetimeActions",
+      "properties": [
+        {
+          "docs": "The condition that will execute the action.",
+          "name": "trigger",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "LifetimeActionsTrigger"
+          },
+          "wire": "trigger"
+        },
+        {
+          "docs": "The action that will be executed.",
+          "name": "action",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "LifetimeActionsType"
+          },
+          "wire": "action"
+        }
+      ],
+      "subtypes": {}
+    },
+    "LifetimeActionsTrigger": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A condition to be satisfied for an action to be executed.",
+      "kind": "model",
+      "name": "LifetimeActionsTrigger",
+      "properties": [
+        {
+          "docs": "Time after creation to attempt to rotate. It only applies to rotate. It will be in ISO 8601 duration format. Example: 90 days : \"P90D\"",
+          "name": "time-after-create",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "timeAfterCreate"
+        },
+        {
+          "docs": "Time before expiry to attempt to rotate or notify. It will be in ISO 8601 duration format. Example: 90 days : \"P90D\"",
+          "name": "time-before-expiry",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "timeBeforeExpiry"
+        }
+      ],
+      "subtypes": {}
+    },
+    "LifetimeActionsType": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The action that will be executed.",
+      "kind": "model",
+      "name": "LifetimeActionsType",
+      "properties": [
+        {
+          "docs": "The type of the action. The value should be compared case-insensitively.",
+          "name": "type",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyRotationPolicyAction"
+          },
+          "wire": "type"
+        }
+      ],
+      "subtypes": {}
+    },
+    "RandomBytes": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The get random bytes response object containing the bytes.",
+      "kind": "model",
+      "name": "RandomBytes",
+      "properties": [
+        {
+          "docs": "The bytes encoded as a base64url string.",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "SecureKeyOperationResult": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The secure key wrap operation result.",
+      "kind": "model",
+      "name": "SecureKeyOperationResult",
+      "properties": [
+        {
+          "docs": "Key identifier",
+          "name": "kid",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "kid"
+        },
+        {
+          "docs": "The algorithm used for the operation.",
+          "name": "algorithm",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKeyWrapAlgorithm"
+          },
+          "wire": "alg"
+        },
+        {
+          "docs": "The result of the operation.",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "SecureKeyUnWrapOperationParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The Secure Key unwrap attributes.",
+      "kind": "model",
+      "name": "SecureKeyUnWrapOperationParameters",
+      "properties": [
+        {
+          "docs": "algorithm identifier",
+          "name": "algorithm",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKeyWrapAlgorithm"
+          },
+          "wire": "alg"
+        },
+        {
+          "docs": "The value to operate on.",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "The attestation assertion for the target of the key release.",
+          "name": "target-attestation-token",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "target"
+        }
+      ],
+      "subtypes": {}
+    },
+    "SecureKeyWrapOperationParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The Secure Key wrap attributes.",
+      "kind": "model",
+      "name": "SecureKeyWrapOperationParameters",
+      "properties": [
+        {
+          "docs": "algorithm identifier",
+          "name": "algorithm",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKeyWrapAlgorithm"
+          },
+          "wire": "alg"
+        }
+      ],
+      "subtypes": {}
+    }
+  }
+}
