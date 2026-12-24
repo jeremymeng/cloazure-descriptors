@@ -29,6 +29,14 @@
         }
       }
     },
+    "documentintelligence": {
+      "api-versions": {
+        "2024-11-30": {
+          "path": "descriptors/documentintelligence/2024-11-30.json",
+          "sha256": "4fc7bf00c9b299c8955ec81d96c04e78cba6122d39c909b65decb361b4f0e8d3"
+        }
+      }
+    },
     "keyvault.secrets": {
       "api-versions": {
         "2025-06-01-preview": {
