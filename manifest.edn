@@ -16,6 +16,13 @@
                     :commit "8d26a90e002e0d93d4f557a1affe5b70d9331458"
                     :directory "specification/resources/resource-manager/Microsoft.Resources/resources"}
              :api-versions ["2025-04-01"]}
+            {:id "documentintelligence"
+             :source :typespec
+             :spec {:repo "Azure/azure-rest-api-specs"
+                    :commit "da3bbe59ba9d7c03f07679671bbdf2112a86abf0"
+                    :directory "specification/ai/data-plane/DocumentIntelligence"}
+             :resource-provider-namespace "Microsoft.CognitiveServices"
+             :api-versions ["2024-11-30"]}
             {:id "keyvault.secrets"
              :source :typespec
              :spec {:repo "Azure/azure-rest-api-specs"

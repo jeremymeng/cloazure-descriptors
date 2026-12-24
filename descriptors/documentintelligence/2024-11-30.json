@@ -1,0 +1,3714 @@
+{
+  "auth": [
+    {
+      "in": "header",
+      "name": "Ocp-Apim-Subscription-Key",
+      "type": "api-key"
+    },
+    {
+      "scopes": [
+        "https://cognitiveservices.azure.com/.default"
+      ],
+      "type": "oauth2"
+    }
+  ],
+  "clients": {
+    "document-analysis-protocol-client": {
+      "endpoint": {
+        "params": [
+          {
+            "client-param": true,
+            "docs": "The Document Intelligence service endpoint.",
+            "in": "endpoint",
+            "name": "endpoint",
+            "required": true,
+            "style": null,
+            "type": {
+              "format": "url",
+              "kind": "string"
+            },
+            "wire": "endpoint"
+          }
+        ],
+        "template": "{endpoint}/documentintelligence"
+      },
+      "name": "document-analysis-protocol-client",
+      "operations": [],
+      "params": [],
+      "parent": null
+    },
+    "document-intelligence-administration-client": {
+      "endpoint": {
+        "params": [
+          {
+            "client-param": true,
+            "docs": "The Document Intelligence service endpoint.",
+            "in": "endpoint",
+            "name": "endpoint",
+            "required": true,
+            "style": null,
+            "type": {
+              "format": "url",
+              "kind": "string"
+            },
+            "wire": "endpoint"
+          }
+        ],
+        "template": "{endpoint}/documentintelligence"
+      },
+      "name": "document-intelligence-administration-client",
+      "operations": [],
+      "params": [],
+      "parent": null
+    },
+    "document-intelligence-client": {
+      "endpoint": {
+        "params": [
+          {
+            "client-param": true,
+            "docs": "The Document Intelligence service endpoint.",
+            "in": "endpoint",
+            "name": "endpoint",
+            "required": true,
+            "style": null,
+            "type": {
+              "format": "url",
+              "kind": "string"
+            },
+            "wire": "endpoint"
+          }
+        ],
+        "template": "{endpoint}/documentintelligence"
+      },
+      "name": "document-intelligence-client",
+      "operations": [
+        "analyze-document-from-stream",
+        "get-analyze-result",
+        "analyze-document",
+        "get-analyze-result-pdf",
+        "get-analyze-result-figure",
+        "delete-analyze-result"
+      ],
+      "params": [
+        {
+          "client-param": true,
+          "default": "2024-11-30",
+          "docs": "The API version to use for this operation.",
+          "in": "query",
+          "name": "api-version",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "api-version"
+        }
+      ],
+      "parent": null
+    }
+  },
+  "descriptor-version": 1,
+  "operations": {
+    "analyze-document": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "analyze-request",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "AnalyzeDocumentRequest"
+          }
+        }
+      },
+      "client": "document-intelligence-client",
+      "deprecated": false,
+      "docs": "Analyzes document with document model.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "DocumentIntelligenceErrorResponse"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/documentModels/{modelId}:analyze"
+      },
+      "kind": "lro",
+      "lro": {
+        "final-state-via": "operation-location",
+        "final-type": {
+          "kind": "ref",
+          "name": "AnalyzeResult"
+        },
+        "polling": {
+          "default-interval-ms": 1000
+        },
+        "result-path": [
+          "analyzeResult"
+        ]
+      },
+      "name": "analyze-document",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique document model name.",
+          "in": "path",
+          "name": "model-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "modelId"
+        },
+        {
+          "client-param": false,
+          "docs": "1-based page numbers to analyze.  Ex. \"1-3,5,7-9\"",
+          "in": "query",
+          "name": "pages",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "pages"
+        },
+        {
+          "client-param": false,
+          "docs": "Locale hint for text recognition and document analysis.  Value may contain only\nthe language code (ex. \"en\", \"fr\") or BCP 47 language tag (ex. \"en-US\").",
+          "in": "query",
+          "name": "locale",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "locale"
+        },
+        {
+          "client-param": false,
+          "docs": "Method used to compute string offset and length.",
+          "in": "query",
+          "name": "string-index-type",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "ref",
+            "name": "StringIndexType"
+          },
+          "wire": "stringIndexType"
+        },
+        {
+          "client-param": false,
+          "docs": "List of optional analysis features.",
+          "in": "query",
+          "name": "features",
+          "required": false,
+          "style": {
+            "collection": "csv"
+          },
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentAnalysisFeature"
+            },
+            "kind": "array"
+          },
+          "wire": "features"
+        },
+        {
+          "client-param": false,
+          "docs": "List of additional fields to extract.  Ex. \"NumberOfGuests,StoreNumber\"",
+          "in": "query",
+          "name": "query-fields",
+          "required": false,
+          "style": {
+            "collection": "csv"
+          },
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "queryFields"
+        },
+        {
+          "client-param": false,
+          "docs": "Format of the analyze result top-level content.",
+          "in": "query",
+          "name": "output-content-format",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentContentFormat"
+          },
+          "wire": "outputContentFormat"
+        },
+        {
+          "client-param": false,
+          "docs": "Additional outputs to generate during analysis.",
+          "in": "query",
+          "name": "output",
+          "required": false,
+          "style": {
+            "collection": "csv"
+          },
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "AnalyzeOutputOption"
+            },
+            "kind": "array"
+          },
+          "wire": "output"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Input content type.",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content-type"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [
+            {
+              "name": "retry-after",
+              "type": {
+                "kind": "int32"
+              },
+              "wire": "Retry-After"
+            },
+            {
+              "name": "operation-location",
+              "type": {
+                "format": "url",
+                "kind": "string"
+              },
+              "wire": "Operation-Location"
+            }
+          ],
+          "status": [
+            202
+          ],
+          "type": null
+        }
+      ],
+      "wire": "analyzeDocument"
+    },
+    "analyze-document-from-stream": {
+      "body": {
+        "content-types": [
+          "application/octet-stream",
+          "application/pdf",
+          "image/jpeg",
+          "image/png",
+          "image/tiff",
+          "image/bmp",
+          "image/heif",
+          "text/html",
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "input",
+          "required": true,
+          "type": {
+            "encoding": "binary",
+            "kind": "bytes"
+          }
+        }
+      },
+      "client": "document-intelligence-client",
+      "deprecated": false,
+      "docs": "Analyzes document with document model.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "DocumentIntelligenceErrorResponse"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/documentModels/{modelId}:analyze"
+      },
+      "kind": "lro",
+      "lro": {
+        "final-state-via": "operation-location",
+        "final-type": {
+          "kind": "ref",
+          "name": "AnalyzeResult"
+        },
+        "polling": {
+          "default-interval-ms": 1000
+        },
+        "result-path": [
+          "analyzeResult"
+        ]
+      },
+      "name": "analyze-document-from-stream",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique document model name.",
+          "in": "path",
+          "name": "model-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "modelId"
+        },
+        {
+          "client-param": false,
+          "docs": "1-based page numbers to analyze.  Ex. \"1-3,5,7-9\"",
+          "in": "query",
+          "name": "pages",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "pages"
+        },
+        {
+          "client-param": false,
+          "docs": "Locale hint for text recognition and document analysis.  Value may contain only\nthe language code (ex. \"en\", \"fr\") or BCP 47 language tag (ex. \"en-US\").",
+          "in": "query",
+          "name": "locale",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "locale"
+        },
+        {
+          "client-param": false,
+          "docs": "Method used to compute string offset and length.",
+          "in": "query",
+          "name": "string-index-type",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "ref",
+            "name": "StringIndexType"
+          },
+          "wire": "stringIndexType"
+        },
+        {
+          "client-param": false,
+          "docs": "List of optional analysis features.",
+          "in": "query",
+          "name": "features",
+          "required": false,
+          "style": {
+            "collection": "csv"
+          },
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentAnalysisFeature"
+            },
+            "kind": "array"
+          },
+          "wire": "features"
+        },
+        {
+          "client-param": false,
+          "docs": "List of additional fields to extract.  Ex. \"NumberOfGuests,StoreNumber\"",
+          "in": "query",
+          "name": "query-fields",
+          "required": false,
+          "style": {
+            "collection": "csv"
+          },
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "queryFields"
+        },
+        {
+          "client-param": false,
+          "docs": "Format of the analyze result top-level content.",
+          "in": "query",
+          "name": "output-content-format",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentContentFormat"
+          },
+          "wire": "outputContentFormat"
+        },
+        {
+          "client-param": false,
+          "docs": "Additional outputs to generate during analysis.",
+          "in": "query",
+          "name": "output",
+          "required": false,
+          "style": {
+            "collection": "csv"
+          },
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "AnalyzeOutputOption"
+            },
+            "kind": "array"
+          },
+          "wire": "output"
+        },
+        {
+          "client-param": false,
+          "docs": "Input content type.",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "ref",
+            "name": "AnalyzeDocumentFromStreamRequestContentType"
+          },
+          "wire": "content-type"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [
+            {
+              "name": "retry-after",
+              "type": {
+                "kind": "int32"
+              },
+              "wire": "Retry-After"
+            },
+            {
+              "name": "operation-location",
+              "type": {
+                "format": "url",
+                "kind": "string"
+              },
+              "wire": "Operation-Location"
+            }
+          ],
+          "status": [
+            202
+          ],
+          "type": null
+        }
+      ],
+      "wire": "analyzeDocumentFromStream"
+    },
+    "delete-analyze-result": {
+      "body": null,
+      "client": "document-intelligence-client",
+      "deprecated": false,
+      "docs": "Mark the result of document analysis for deletion.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "DocumentIntelligenceErrorResponse"
+        }
+      },
+      "http": {
+        "method": "delete",
+        "path": "/documentModels/{modelId}/analyzeResults/{resultId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "delete-analyze-result",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique document model name.",
+          "in": "path",
+          "name": "model-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "modelId"
+        },
+        {
+          "client-param": false,
+          "docs": "Analyze operation result ID.",
+          "in": "path",
+          "name": "result-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "resultId"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "deleteAnalyzeResult"
+    },
+    "get-analyze-result": {
+      "body": null,
+      "client": "document-intelligence-client",
+      "deprecated": false,
+      "docs": "Gets the result of document analysis.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "DocumentIntelligenceErrorResponse"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/documentModels/{modelId}/analyzeResults/{resultId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-analyze-result",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique document model name.",
+          "in": "path",
+          "name": "model-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "modelId"
+        },
+        {
+          "client-param": false,
+          "docs": "Analyze operation result ID.",
+          "in": "path",
+          "name": "result-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "resultId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "AnalyzeOperation"
+          }
+        }
+      ],
+      "wire": "getAnalyzeResult"
+    },
+    "get-analyze-result-figure": {
+      "body": null,
+      "client": "document-intelligence-client",
+      "deprecated": false,
+      "docs": "Gets the generated cropped image of specified figure from document analysis.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "DocumentIntelligenceErrorResponse"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/documentModels/{modelId}/analyzeResults/{resultId}/figures/{figureId}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-analyze-result-figure",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique document model name.",
+          "in": "path",
+          "name": "model-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "modelId"
+        },
+        {
+          "client-param": false,
+          "docs": "Analyze operation result ID.",
+          "in": "path",
+          "name": "result-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "resultId"
+        },
+        {
+          "client-param": false,
+          "docs": "Figure ID.",
+          "in": "path",
+          "name": "figure-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "figureId"
+        },
+        {
+          "client-param": false,
+          "constant": "image/png",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "image/png"
+          ],
+          "headers": [
+            {
+              "name": "content-type",
+              "type": {
+                "kind": "constant",
+                "value": "image/png"
+              },
+              "wire": "content-type"
+            }
+          ],
+          "status": [
+            200
+          ],
+          "type": {
+            "encoding": "binary",
+            "kind": "bytes"
+          }
+        }
+      ],
+      "wire": "getAnalyzeResultFigure"
+    },
+    "get-analyze-result-pdf": {
+      "body": null,
+      "client": "document-intelligence-client",
+      "deprecated": false,
+      "docs": "Gets the generated searchable PDF output from document analysis.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "DocumentIntelligenceErrorResponse"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/documentModels/{modelId}/analyzeResults/{resultId}/pdf"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-analyze-result-pdf",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Unique document model name.",
+          "in": "path",
+          "name": "model-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "modelId"
+        },
+        {
+          "client-param": false,
+          "docs": "Analyze operation result ID.",
+          "in": "path",
+          "name": "result-id",
+          "required": true,
+          "style": null,
+          "type": {
+            "format": "uuid",
+            "kind": "string"
+          },
+          "wire": "resultId"
+        },
+        {
+          "client-param": false,
+          "constant": "application/pdf",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/pdf"
+          ],
+          "headers": [
+            {
+              "name": "content-type",
+              "type": {
+                "kind": "constant",
+                "value": "application/pdf"
+              },
+              "wire": "content-type"
+            }
+          ],
+          "status": [
+            200
+          ],
+          "type": {
+            "encoding": "binary",
+            "kind": "bytes"
+          }
+        }
+      ],
+      "wire": "getAnalyzeResultPdf"
+    }
+  },
+  "provenance": {
+    "emitter": "0.1.0",
+    "overlay": {
+      "git-blob": "7549869c0174b4f5c330f5633eaa296ce53a786c",
+      "path": "documentintelligence/client.tsp"
+    },
+    "spec-commit": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",
+    "spec-directory": "specification/ai/data-plane/DocumentIntelligence",
+    "spec-repo": "Azure/azure-rest-api-specs",
+    "tcgc": "0.74.0",
+    "typespec-compiler": "1.18.0"
+  },
+  "service": {
+    "api-version": "2024-11-30",
+    "api-versions": [
+      "2024-11-30"
+    ],
+    "docs": "Extracts content, layout, and structured data from documents.",
+    "id": "documentintelligence",
+    "resource-provider-namespace": "Microsoft.CognitiveServices",
+    "title": "Document Intelligence (formerly Form Recognizer)"
+  },
+  "types": {
+    "AddressValue": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Address field value.",
+      "kind": "model",
+      "name": "AddressValue",
+      "properties": [
+        {
+          "docs": "House or building number.",
+          "name": "house-number",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "houseNumber"
+        },
+        {
+          "docs": "Post office box number.",
+          "name": "po-box",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "poBox"
+        },
+        {
+          "docs": "Street name.",
+          "name": "road",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "road"
+        },
+        {
+          "docs": "Name of city, town, village, etc.",
+          "name": "city",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "city"
+        },
+        {
+          "docs": "First-level administrative division.",
+          "name": "state",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "state"
+        },
+        {
+          "docs": "Postal code used for mail sorting.",
+          "name": "postal-code",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "postalCode"
+        },
+        {
+          "docs": "Country/region.",
+          "name": "country-region",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "countryRegion"
+        },
+        {
+          "docs": "Street-level address, excluding city, state, countryRegion, and postalCode.",
+          "name": "street-address",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "streetAddress"
+        },
+        {
+          "docs": "Apartment or office number",
+          "name": "unit",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "unit"
+        },
+        {
+          "docs": "Districts or boroughs within a city, such as Brooklyn in New York City or City\nof Westminster in London.",
+          "name": "city-district",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "cityDistrict"
+        },
+        {
+          "docs": "Second-level administrative division used in certain locales.",
+          "name": "state-district",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "stateDistrict"
+        },
+        {
+          "docs": "Unofficial neighborhood name, like Chinatown.",
+          "name": "suburb",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "suburb"
+        },
+        {
+          "docs": "Build name, such as World Trade Center.",
+          "name": "house",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "house"
+        },
+        {
+          "docs": "Floor number, such as 3F.",
+          "name": "level",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "level"
+        }
+      ],
+      "subtypes": {}
+    },
+    "AnalyzeDocumentFromStreamRequestContentType": {
+      "extensible": false,
+      "kind": "enum",
+      "name": "AnalyzeDocumentFromStreamRequestContentType",
+      "value-type": "string",
+      "values": [
+        {
+          "name": "application-octet-stream",
+          "value": "application/octet-stream"
+        },
+        {
+          "name": "application-pdf",
+          "value": "application/pdf"
+        },
+        {
+          "name": "image-jpeg",
+          "value": "image/jpeg"
+        },
+        {
+          "name": "image-png",
+          "value": "image/png"
+        },
+        {
+          "name": "image-tiff",
+          "value": "image/tiff"
+        },
+        {
+          "name": "image-bmp",
+          "value": "image/bmp"
+        },
+        {
+          "name": "image-heif",
+          "value": "image/heif"
+        },
+        {
+          "name": "text-html",
+          "value": "text/html"
+        },
+        {
+          "name": "application-vnd-openxmlformats-officedocument-wordprocessingml-document",
+          "value": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        },
+        {
+          "name": "application-vnd-openxmlformats-officedocument-spreadsheetml-sheet",
+          "value": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        },
+        {
+          "name": "application-vnd-openxmlformats-officedocument-presentationml-presentation",
+          "value": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+        }
+      ]
+    },
+    "AnalyzeDocumentRequest": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Document analysis parameters.",
+      "kind": "model",
+      "name": "AnalyzeDocumentRequest",
+      "properties": [
+        {
+          "docs": "Document URL to analyze.  Either urlSource or base64Source must be specified.",
+          "name": "url-source",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "format": "url",
+            "kind": "string"
+          },
+          "wire": "urlSource"
+        },
+        {
+          "docs": "Base64 encoding of the document to analyze.  Either urlSource or base64Source\nmust be specified.",
+          "name": "base64-source",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64",
+            "kind": "bytes"
+          },
+          "wire": "base64Source"
+        }
+      ],
+      "subtypes": {}
+    },
+    "AnalyzeOperation": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Status and result of the analyze operation.",
+      "kind": "model",
+      "name": "AnalyzeOperation",
+      "properties": [
+        {
+          "docs": "Operation status.  notStarted, running, succeeded, or failed",
+          "name": "status",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentIntelligenceOperationStatus"
+          },
+          "wire": "status"
+        },
+        {
+          "docs": "Date and time (UTC) when the analyze operation was submitted.",
+          "name": "created-date-time",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "createdDateTime"
+        },
+        {
+          "docs": "Date and time (UTC) when the status was last updated.",
+          "name": "last-updated-date-time",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "rfc3339",
+            "kind": "datetime"
+          },
+          "wire": "lastUpdatedDateTime"
+        },
+        {
+          "docs": "Encountered error during document analysis.",
+          "name": "error",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentIntelligenceError"
+          },
+          "wire": "error"
+        },
+        {
+          "docs": "Document analysis result.",
+          "name": "analyze-result",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "AnalyzeResult"
+          },
+          "wire": "analyzeResult"
+        }
+      ],
+      "subtypes": {}
+    },
+    "AnalyzeOutputOption": {
+      "docs": "Additional output to generate during analysis.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "AnalyzeOutputOption",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Generate searchable PDF output.",
+          "name": "pdf",
+          "value": "pdf"
+        },
+        {
+          "docs": "Generate cropped images of detected figures.",
+          "name": "figures",
+          "value": "figures"
+        }
+      ]
+    },
+    "AnalyzeResult": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Document analysis result.",
+      "kind": "model",
+      "name": "AnalyzeResult",
+      "properties": [
+        {
+          "docs": "API version used to produce this result.",
+          "name": "api-version",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "apiVersion"
+        },
+        {
+          "docs": "Document model ID used to produce this result.",
+          "name": "model-id",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "modelId"
+        },
+        {
+          "docs": "Method used to compute string offset and length.",
+          "name": "string-index-type",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "StringIndexType"
+          },
+          "wire": "stringIndexType"
+        },
+        {
+          "docs": "Format of the analyze result top-level content.",
+          "name": "content-format",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentContentFormat"
+          },
+          "wire": "contentFormat"
+        },
+        {
+          "docs": "Concatenate string representation of all textual and visual elements in reading\norder.",
+          "name": "content",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content"
+        },
+        {
+          "docs": "Analyzed pages.",
+          "name": "pages",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentPage"
+            },
+            "kind": "array"
+          },
+          "wire": "pages"
+        },
+        {
+          "docs": "Extracted paragraphs.",
+          "name": "paragraphs",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentParagraph"
+            },
+            "kind": "array"
+          },
+          "wire": "paragraphs"
+        },
+        {
+          "docs": "Extracted tables.",
+          "name": "tables",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentTable"
+            },
+            "kind": "array"
+          },
+          "wire": "tables"
+        },
+        {
+          "docs": "Extracted figures.",
+          "name": "figures",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentFigure"
+            },
+            "kind": "array"
+          },
+          "wire": "figures"
+        },
+        {
+          "docs": "Extracted sections.",
+          "name": "sections",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSection"
+            },
+            "kind": "array"
+          },
+          "wire": "sections"
+        },
+        {
+          "docs": "Extracted key-value pairs.",
+          "name": "key-value-pairs",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentKeyValuePair"
+            },
+            "kind": "array"
+          },
+          "wire": "keyValuePairs"
+        },
+        {
+          "docs": "Extracted font styles.",
+          "name": "styles",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentStyle"
+            },
+            "kind": "array"
+          },
+          "wire": "styles"
+        },
+        {
+          "docs": "Detected languages.",
+          "name": "languages",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentLanguage"
+            },
+            "kind": "array"
+          },
+          "wire": "languages"
+        },
+        {
+          "docs": "Extracted documents.",
+          "name": "documents",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "AnalyzedDocument"
+            },
+            "kind": "array"
+          },
+          "wire": "documents"
+        },
+        {
+          "docs": "List of warnings encountered.",
+          "name": "warnings",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentIntelligenceWarning"
+            },
+            "kind": "array"
+          },
+          "wire": "warnings"
+        }
+      ],
+      "subtypes": {}
+    },
+    "AnalyzedDocument": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An object describing the location and semantic content of a document.",
+      "kind": "model",
+      "name": "AnalyzedDocument",
+      "properties": [
+        {
+          "docs": "Document type.",
+          "name": "doc-type",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "docType"
+        },
+        {
+          "docs": "Bounding regions covering the document.",
+          "name": "bounding-regions",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "BoundingRegion"
+            },
+            "kind": "array"
+          },
+          "wire": "boundingRegions"
+        },
+        {
+          "docs": "Location of the document in the reading order concatenated content.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        },
+        {
+          "docs": "Dictionary of named field values.",
+          "name": "fields",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "ref",
+              "name": "DocumentField"
+            }
+          },
+          "wire": "fields"
+        },
+        {
+          "docs": "Confidence of correctly extracting the document.",
+          "name": "confidence",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "confidence"
+        }
+      ],
+      "subtypes": {}
+    },
+    "BoundingRegion": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Bounding polygon on a specific page of the input.",
+      "kind": "model",
+      "name": "BoundingRegion",
+      "properties": [
+        {
+          "docs": "1-based page number of page containing the bounding region.",
+          "name": "page-number",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "pageNumber"
+        },
+        {
+          "docs": "Bounding polygon on the page, or the entire page if not specified.\nCoordinates specified relative to the top-left of the page. The numbers\nrepresent the x, y values of the polygon vertices, clockwise from the left\n(-180 degrees inclusive) relative to the element orientation.",
+          "name": "polygon",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "float32"
+            },
+            "kind": "array"
+          },
+          "wire": "polygon"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CurrencyValue": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Currency field value.",
+      "kind": "model",
+      "name": "CurrencyValue",
+      "properties": [
+        {
+          "docs": "Currency amount.",
+          "name": "amount",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "amount"
+        },
+        {
+          "docs": "Currency symbol label, if any.",
+          "name": "currency-symbol",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "currencySymbol"
+        },
+        {
+          "docs": "Resolved currency code (ISO 4217), if any.",
+          "name": "currency-code",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "currencyCode"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentAnalysisFeature": {
+      "docs": "Document analysis features to enable.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DocumentAnalysisFeature",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Perform OCR at a higher resolution to handle documents with fine print.",
+          "name": "ocr-high-resolution",
+          "value": "ocrHighResolution"
+        },
+        {
+          "docs": "Enable the detection of the text content language.",
+          "name": "languages",
+          "value": "languages"
+        },
+        {
+          "docs": "Enable the detection of barcodes in the document.",
+          "name": "barcodes",
+          "value": "barcodes"
+        },
+        {
+          "docs": "Enable the detection of mathematical expressions in the document.",
+          "name": "formulas",
+          "value": "formulas"
+        },
+        {
+          "docs": "Enable the detection of general key value pairs (form fields) in the document.",
+          "name": "key-value-pairs",
+          "value": "keyValuePairs"
+        },
+        {
+          "docs": "Enable the recognition of various font styles.",
+          "name": "style-font",
+          "value": "styleFont"
+        },
+        {
+          "docs": "Enable the extraction of additional fields via the queryFields query parameter.",
+          "name": "query-fields",
+          "value": "queryFields"
+        }
+      ]
+    },
+    "DocumentBarcode": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A barcode object.",
+      "kind": "model",
+      "name": "DocumentBarcode",
+      "properties": [
+        {
+          "docs": "Barcode kind.",
+          "name": "kind",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentBarcodeKind"
+          },
+          "wire": "kind"
+        },
+        {
+          "docs": "Barcode value.",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "Bounding polygon of the barcode, with coordinates specified relative to the\ntop-left of the page. The numbers represent the x, y values of the polygon\nvertices, clockwise from the left (-180 degrees inclusive) relative to the\nelement orientation.",
+          "name": "polygon",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "float32"
+            },
+            "kind": "array"
+          },
+          "wire": "polygon"
+        },
+        {
+          "docs": "Location of the barcode in the reading order concatenated content.",
+          "name": "span",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentSpan"
+          },
+          "wire": "span"
+        },
+        {
+          "docs": "Confidence of correctly extracting the barcode.",
+          "name": "confidence",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "confidence"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentBarcodeKind": {
+      "docs": "Barcode kind.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DocumentBarcodeKind",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "QR code, as defined in ISO/IEC 18004:2015.",
+          "name": "qr-code",
+          "value": "QRCode"
+        },
+        {
+          "docs": "PDF417, as defined in ISO 15438.",
+          "name": "pdf417",
+          "value": "PDF417"
+        },
+        {
+          "docs": "GS1 12-digit Universal Product Code.",
+          "name": "upca",
+          "value": "UPCA"
+        },
+        {
+          "docs": "GS1 6-digit Universal Product Code.",
+          "name": "upce",
+          "value": "UPCE"
+        },
+        {
+          "docs": "Code 39 barcode, as defined in ISO/IEC 16388:2007.",
+          "name": "code39",
+          "value": "Code39"
+        },
+        {
+          "docs": "Code 128 barcode, as defined in ISO/IEC 15417:2007.",
+          "name": "code128",
+          "value": "Code128"
+        },
+        {
+          "docs": "GS1 8-digit International Article Number (European Article Number).",
+          "name": "ean8",
+          "value": "EAN8"
+        },
+        {
+          "docs": "GS1 13-digit International Article Number (European Article Number).",
+          "name": "ean13",
+          "value": "EAN13"
+        },
+        {
+          "docs": "GS1 DataBar barcode.",
+          "name": "data-bar",
+          "value": "DataBar"
+        },
+        {
+          "docs": "Code 93 barcode, as defined in ANSI/AIM BC5-1995.",
+          "name": "code93",
+          "value": "Code93"
+        },
+        {
+          "docs": "Codabar barcode, as defined in ANSI/AIM BC3-1995.",
+          "name": "codabar",
+          "value": "Codabar"
+        },
+        {
+          "docs": "GS1 DataBar Expanded barcode.",
+          "name": "data-bar-expanded",
+          "value": "DataBarExpanded"
+        },
+        {
+          "docs": "Interleaved 2 of 5 barcode, as defined in ANSI/AIM BC2-1995.",
+          "name": "itf",
+          "value": "ITF"
+        },
+        {
+          "docs": "Micro QR code, as defined in ISO/IEC 23941:2022.",
+          "name": "micro-qr-code",
+          "value": "MicroQRCode"
+        },
+        {
+          "docs": "Aztec code, as defined in ISO/IEC 24778:2008.",
+          "name": "aztec",
+          "value": "Aztec"
+        },
+        {
+          "docs": "Data matrix code, as defined in ISO/IEC 16022:2006.",
+          "name": "data-matrix",
+          "value": "DataMatrix"
+        },
+        {
+          "docs": "MaxiCode, as defined in ISO/IEC 16023:2000.",
+          "name": "maxi-code",
+          "value": "MaxiCode"
+        }
+      ]
+    },
+    "DocumentCaption": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A caption object describing a table or figure.",
+      "kind": "model",
+      "name": "DocumentCaption",
+      "properties": [
+        {
+          "docs": "Content of the caption.",
+          "name": "content",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content"
+        },
+        {
+          "docs": "Bounding regions covering the caption.",
+          "name": "bounding-regions",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "BoundingRegion"
+            },
+            "kind": "array"
+          },
+          "wire": "boundingRegions"
+        },
+        {
+          "docs": "Location of the caption in the reading order concatenated content.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        },
+        {
+          "docs": "Child elements of the caption.",
+          "name": "elements",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "elements"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentContentFormat": {
+      "docs": "Format of the content in analyzed result.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DocumentContentFormat",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Plain text representation of the document content without any formatting.",
+          "name": "text",
+          "value": "text"
+        },
+        {
+          "docs": "Markdown representation of the document content with section headings, tables,\netc.",
+          "name": "markdown",
+          "value": "markdown"
+        }
+      ]
+    },
+    "DocumentField": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An object representing the content and location of a field value.",
+      "kind": "model",
+      "name": "DocumentField",
+      "properties": [
+        {
+          "docs": "Data type of the field value.",
+          "name": "type",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentFieldType"
+          },
+          "wire": "type"
+        },
+        {
+          "docs": "String value.",
+          "name": "value-string",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "valueString"
+        },
+        {
+          "docs": "Date value in YYYY-MM-DD format (ISO 8601).",
+          "name": "value-date",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "date"
+          },
+          "wire": "valueDate"
+        },
+        {
+          "docs": "Time value in hh:mm:ss format (ISO 8601).",
+          "name": "value-time",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "time"
+          },
+          "wire": "valueTime"
+        },
+        {
+          "docs": "Phone number value in E.164 format (ex. +19876543210).",
+          "name": "value-phone-number",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "valuePhoneNumber"
+        },
+        {
+          "docs": "Floating point value.",
+          "name": "value-number",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "float64"
+          },
+          "wire": "valueNumber"
+        },
+        {
+          "docs": "Integer value.",
+          "name": "value-integer",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int64"
+          },
+          "wire": "valueInteger"
+        },
+        {
+          "docs": "Selection mark value.",
+          "name": "value-selection-mark",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentSelectionMarkState"
+          },
+          "wire": "valueSelectionMark"
+        },
+        {
+          "docs": "Presence of signature.",
+          "name": "value-signature",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentSignatureType"
+          },
+          "wire": "valueSignature"
+        },
+        {
+          "docs": "3-letter country code value (ISO 3166-1 alpha-3).",
+          "name": "value-country-region",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "valueCountryRegion"
+        },
+        {
+          "docs": "Array of field values.",
+          "name": "value-array",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentField"
+            },
+            "kind": "array"
+          },
+          "wire": "valueArray"
+        },
+        {
+          "docs": "Dictionary of named field values.",
+          "name": "value-object",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "ref",
+              "name": "DocumentField"
+            }
+          },
+          "wire": "valueObject"
+        },
+        {
+          "docs": "Currency value.",
+          "name": "value-currency",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CurrencyValue"
+          },
+          "wire": "valueCurrency"
+        },
+        {
+          "docs": "Address value.",
+          "name": "value-address",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "AddressValue"
+          },
+          "wire": "valueAddress"
+        },
+        {
+          "docs": "Boolean value.",
+          "name": "value-boolean",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "valueBoolean"
+        },
+        {
+          "docs": "Selection group value.",
+          "name": "value-selection-group",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "valueSelectionGroup"
+        },
+        {
+          "docs": "Field content.",
+          "name": "content",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content"
+        },
+        {
+          "docs": "Bounding regions covering the field.",
+          "name": "bounding-regions",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "BoundingRegion"
+            },
+            "kind": "array"
+          },
+          "wire": "boundingRegions"
+        },
+        {
+          "docs": "Location of the field in the reading order concatenated content.",
+          "name": "spans",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        },
+        {
+          "docs": "Confidence of correctly extracting the field.",
+          "name": "confidence",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "confidence"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentFieldType": {
+      "docs": "Semantic data type of the field value.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DocumentFieldType",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Plain text.",
+          "name": "string",
+          "value": "string"
+        },
+        {
+          "docs": "Date, normalized to ISO 8601 (YYYY-MM-DD) format.",
+          "name": "date",
+          "value": "date"
+        },
+        {
+          "docs": "Time, normalized to ISO 8601 (hh:mm:ss) format.",
+          "name": "time",
+          "value": "time"
+        },
+        {
+          "docs": "Phone number, normalized to E.164 (+{CountryCode}{SubscriberNumber}) format.",
+          "name": "phone-number",
+          "value": "phoneNumber"
+        },
+        {
+          "docs": "Floating point number, normalized to double precision floating point.",
+          "name": "number",
+          "value": "number"
+        },
+        {
+          "docs": "Integer number, normalized to 64-bit signed integer.",
+          "name": "integer",
+          "value": "integer"
+        },
+        {
+          "docs": "Is field selected?",
+          "name": "selection-mark",
+          "value": "selectionMark"
+        },
+        {
+          "docs": "Country/region, normalized to ISO 3166-1 alpha-3 format (ex. USA).",
+          "name": "country-region",
+          "value": "countryRegion"
+        },
+        {
+          "docs": "Is signature present?",
+          "name": "signature",
+          "value": "signature"
+        },
+        {
+          "docs": "List of subfields of the same type.",
+          "name": "array",
+          "value": "array"
+        },
+        {
+          "docs": "Named list of subfields of potentially different types.",
+          "name": "object",
+          "value": "object"
+        },
+        {
+          "docs": "Currency amount with optional currency symbol and unit.",
+          "name": "currency",
+          "value": "currency"
+        },
+        {
+          "docs": "Parsed address.",
+          "name": "address",
+          "value": "address"
+        },
+        {
+          "docs": "Boolean value, normalized to true or false.",
+          "name": "boolean",
+          "value": "boolean"
+        },
+        {
+          "docs": "Array of selected string values.",
+          "name": "selection-group",
+          "value": "selectionGroup"
+        }
+      ]
+    },
+    "DocumentFigure": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An object representing a figure in the document.",
+      "kind": "model",
+      "name": "DocumentFigure",
+      "properties": [
+        {
+          "docs": "Bounding regions covering the figure.",
+          "name": "bounding-regions",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "BoundingRegion"
+            },
+            "kind": "array"
+          },
+          "wire": "boundingRegions"
+        },
+        {
+          "docs": "Location of the figure in the reading order concatenated content.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        },
+        {
+          "docs": "Child elements of the figure, excluding any caption or footnotes.",
+          "name": "elements",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "elements"
+        },
+        {
+          "docs": "Caption associated with the figure.",
+          "name": "caption",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentCaption"
+          },
+          "wire": "caption"
+        },
+        {
+          "docs": "List of footnotes associated with the figure.",
+          "name": "footnotes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentFootnote"
+            },
+            "kind": "array"
+          },
+          "wire": "footnotes"
+        },
+        {
+          "docs": "Figure ID.",
+          "name": "id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentFontStyle": {
+      "docs": "Font style.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DocumentFontStyle",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Characters are represented normally.",
+          "name": "normal",
+          "value": "normal"
+        },
+        {
+          "docs": "Characters are visually slanted to the right.",
+          "name": "italic",
+          "value": "italic"
+        }
+      ]
+    },
+    "DocumentFontWeight": {
+      "docs": "Font weight.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DocumentFontWeight",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Characters are represented normally.",
+          "name": "normal",
+          "value": "normal"
+        },
+        {
+          "docs": "Characters are represented with thicker strokes.",
+          "name": "bold",
+          "value": "bold"
+        }
+      ]
+    },
+    "DocumentFootnote": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A footnote object describing a table or figure.",
+      "kind": "model",
+      "name": "DocumentFootnote",
+      "properties": [
+        {
+          "docs": "Content of the footnote.",
+          "name": "content",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content"
+        },
+        {
+          "docs": "Bounding regions covering the footnote.",
+          "name": "bounding-regions",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "BoundingRegion"
+            },
+            "kind": "array"
+          },
+          "wire": "boundingRegions"
+        },
+        {
+          "docs": "Location of the footnote in the reading order concatenated content.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        },
+        {
+          "docs": "Child elements of the footnote.",
+          "name": "elements",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "elements"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentFormula": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A formula object.",
+      "kind": "model",
+      "name": "DocumentFormula",
+      "properties": [
+        {
+          "docs": "Formula kind.",
+          "name": "kind",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentFormulaKind"
+          },
+          "wire": "kind"
+        },
+        {
+          "docs": "LaTex expression describing the formula.",
+          "name": "value",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "Bounding polygon of the formula, with coordinates specified relative to the\ntop-left of the page. The numbers represent the x, y values of the polygon\nvertices, clockwise from the left (-180 degrees inclusive) relative to the\nelement orientation.",
+          "name": "polygon",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "float32"
+            },
+            "kind": "array"
+          },
+          "wire": "polygon"
+        },
+        {
+          "docs": "Location of the formula in the reading order concatenated content.",
+          "name": "span",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentSpan"
+          },
+          "wire": "span"
+        },
+        {
+          "docs": "Confidence of correctly extracting the formula.",
+          "name": "confidence",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "confidence"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentFormulaKind": {
+      "docs": "Formula kind.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DocumentFormulaKind",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "A formula embedded within the content of a paragraph.",
+          "name": "inline",
+          "value": "inline"
+        },
+        {
+          "docs": "A formula in display mode that takes up an entire line.",
+          "name": "display",
+          "value": "display"
+        }
+      ]
+    },
+    "DocumentIntelligenceError": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The error object.",
+      "kind": "model",
+      "name": "DocumentIntelligenceError",
+      "properties": [
+        {
+          "docs": "One of a server-defined set of error codes.",
+          "name": "code",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "code"
+        },
+        {
+          "docs": "A human-readable representation of the error.",
+          "name": "message",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "message"
+        },
+        {
+          "docs": "The target of the error.",
+          "name": "target",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "target"
+        },
+        {
+          "docs": "An array of details about specific errors that led to this reported error.",
+          "name": "details",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentIntelligenceError"
+            },
+            "kind": "array"
+          },
+          "wire": "details"
+        },
+        {
+          "docs": "An object containing more specific information than the current object about the error.",
+          "name": "innererror",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentIntelligenceInnerError"
+          },
+          "wire": "innererror"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentIntelligenceErrorResponse": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Error response object.",
+      "kind": "model",
+      "name": "DocumentIntelligenceErrorResponse",
+      "properties": [
+        {
+          "docs": "Error info.",
+          "name": "error",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentIntelligenceError"
+          },
+          "wire": "error"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentIntelligenceInnerError": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An object containing more specific information about the error.",
+      "kind": "model",
+      "name": "DocumentIntelligenceInnerError",
+      "properties": [
+        {
+          "docs": "One of a server-defined set of error codes.",
+          "name": "code",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "code"
+        },
+        {
+          "docs": "A human-readable representation of the error.",
+          "name": "message",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "message"
+        },
+        {
+          "docs": "Inner error.",
+          "name": "innererror",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentIntelligenceInnerError"
+          },
+          "wire": "innererror"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentIntelligenceOperationStatus": {
+      "docs": "Operation status.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DocumentIntelligenceOperationStatus",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "The operation has not started yet.",
+          "name": "not-started",
+          "value": "notStarted"
+        },
+        {
+          "docs": "The operation is in progress.",
+          "name": "running",
+          "value": "running"
+        },
+        {
+          "docs": "The operation has failed.",
+          "name": "failed",
+          "value": "failed"
+        },
+        {
+          "docs": "The operation has succeeded.",
+          "name": "succeeded",
+          "value": "succeeded"
+        },
+        {
+          "docs": "The operation has been canceled.",
+          "name": "canceled",
+          "value": "canceled"
+        },
+        {
+          "docs": "The operation has been skipped.",
+          "name": "skipped",
+          "value": "skipped"
+        }
+      ]
+    },
+    "DocumentIntelligenceWarning": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The error object.",
+      "kind": "model",
+      "name": "DocumentIntelligenceWarning",
+      "properties": [
+        {
+          "docs": "One of a server-defined set of warning codes.",
+          "name": "code",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "code"
+        },
+        {
+          "docs": "A human-readable representation of the warning.",
+          "name": "message",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "message"
+        },
+        {
+          "docs": "The target of the error.",
+          "name": "target",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "target"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentKeyValueElement": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An object representing the field key or value in a key-value pair.",
+      "kind": "model",
+      "name": "DocumentKeyValueElement",
+      "properties": [
+        {
+          "docs": "Concatenated content of the key-value element in reading order.",
+          "name": "content",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content"
+        },
+        {
+          "docs": "Bounding regions covering the key-value element.",
+          "name": "bounding-regions",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "BoundingRegion"
+            },
+            "kind": "array"
+          },
+          "wire": "boundingRegions"
+        },
+        {
+          "docs": "Location of the key-value element in the reading order concatenated content.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentKeyValuePair": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An object representing a form field with distinct field label (key) and field\nvalue (may be empty).",
+      "kind": "model",
+      "name": "DocumentKeyValuePair",
+      "properties": [
+        {
+          "docs": "Field label of the key-value pair.",
+          "name": "key",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentKeyValueElement"
+          },
+          "wire": "key"
+        },
+        {
+          "docs": "Field value of the key-value pair.",
+          "name": "value",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentKeyValueElement"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "Confidence of correctly extracting the key-value pair.",
+          "name": "confidence",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "confidence"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentLanguage": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An object representing the detected language for a given text span.",
+      "kind": "model",
+      "name": "DocumentLanguage",
+      "properties": [
+        {
+          "docs": "Detected language.  Value may an ISO 639-1 language code (ex. \"en\", \"fr\")\nor BCP 47 language tag (ex. \"zh-Hans\").",
+          "name": "locale",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "locale"
+        },
+        {
+          "docs": "Location of the text elements in the concatenated content the language applies\nto.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        },
+        {
+          "docs": "Confidence of correctly identifying the language.",
+          "name": "confidence",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "confidence"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentLine": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A content line object consisting of an adjacent sequence of content elements,\nsuch as words and selection marks.",
+      "kind": "model",
+      "name": "DocumentLine",
+      "properties": [
+        {
+          "docs": "Concatenated content of the contained elements in reading order.",
+          "name": "content",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content"
+        },
+        {
+          "docs": "Bounding polygon of the line, with coordinates specified relative to the\ntop-left of the page. The numbers represent the x, y values of the polygon\nvertices, clockwise from the left (-180 degrees inclusive) relative to the\nelement orientation.",
+          "name": "polygon",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "float32"
+            },
+            "kind": "array"
+          },
+          "wire": "polygon"
+        },
+        {
+          "docs": "Location of the line in the reading order concatenated content.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentPage": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Content and layout elements extracted from a page from the input.",
+      "kind": "model",
+      "name": "DocumentPage",
+      "properties": [
+        {
+          "docs": "1-based page number in the input document.",
+          "name": "page-number",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "pageNumber"
+        },
+        {
+          "docs": "The general orientation of the content in clockwise direction, measured in\ndegrees between (-180, 180].",
+          "name": "angle",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "angle"
+        },
+        {
+          "docs": "The width of the image/PDF in pixels/inches, respectively.",
+          "name": "width",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "width"
+        },
+        {
+          "docs": "The height of the image/PDF in pixels/inches, respectively.",
+          "name": "height",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "height"
+        },
+        {
+          "docs": "The unit used by the width, height, and polygon properties. For images, the\nunit is \"pixel\". For PDF, the unit is \"inch\".",
+          "name": "unit",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "LengthUnit"
+          },
+          "wire": "unit"
+        },
+        {
+          "docs": "Location of the page in the reading order concatenated content.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        },
+        {
+          "docs": "Extracted words from the page.",
+          "name": "words",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentWord"
+            },
+            "kind": "array"
+          },
+          "wire": "words"
+        },
+        {
+          "docs": "Extracted selection marks from the page.",
+          "name": "selection-marks",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSelectionMark"
+            },
+            "kind": "array"
+          },
+          "wire": "selectionMarks"
+        },
+        {
+          "docs": "Extracted lines from the page, potentially containing both textual and visual\nelements.",
+          "name": "lines",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentLine"
+            },
+            "kind": "array"
+          },
+          "wire": "lines"
+        },
+        {
+          "docs": "Extracted barcodes from the page.",
+          "name": "barcodes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentBarcode"
+            },
+            "kind": "array"
+          },
+          "wire": "barcodes"
+        },
+        {
+          "docs": "Extracted formulas from the page.",
+          "name": "formulas",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentFormula"
+            },
+            "kind": "array"
+          },
+          "wire": "formulas"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentParagraph": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A paragraph object consisting with contiguous lines generally with common\nalignment and spacing.",
+      "kind": "model",
+      "name": "DocumentParagraph",
+      "properties": [
+        {
+          "docs": "Semantic role of the paragraph.",
+          "name": "role",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "ParagraphRole"
+          },
+          "wire": "role"
+        },
+        {
+          "docs": "Concatenated content of the paragraph in reading order.",
+          "name": "content",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content"
+        },
+        {
+          "docs": "Bounding regions covering the paragraph.",
+          "name": "bounding-regions",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "BoundingRegion"
+            },
+            "kind": "array"
+          },
+          "wire": "boundingRegions"
+        },
+        {
+          "docs": "Location of the paragraph in the reading order concatenated content.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentSection": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An object representing a section in the document.",
+      "kind": "model",
+      "name": "DocumentSection",
+      "properties": [
+        {
+          "docs": "Location of the section in the reading order concatenated content.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        },
+        {
+          "docs": "Child elements of the section.",
+          "name": "elements",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "elements"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentSelectionMark": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A selection mark object representing check boxes, radio buttons, and other\nelements indicating a selection.",
+      "kind": "model",
+      "name": "DocumentSelectionMark",
+      "properties": [
+        {
+          "docs": "State of the selection mark.",
+          "name": "state",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentSelectionMarkState"
+          },
+          "wire": "state"
+        },
+        {
+          "docs": "Bounding polygon of the selection mark, with coordinates specified relative\nto the top-left of the page. The numbers represent the x, y values of the\npolygon vertices, clockwise from the left (-180 degrees inclusive) relative\nto the element orientation.",
+          "name": "polygon",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "float32"
+            },
+            "kind": "array"
+          },
+          "wire": "polygon"
+        },
+        {
+          "docs": "Location of the selection mark in the reading order concatenated content.",
+          "name": "span",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentSpan"
+          },
+          "wire": "span"
+        },
+        {
+          "docs": "Confidence of correctly extracting the selection mark.",
+          "name": "confidence",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "confidence"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentSelectionMarkState": {
+      "docs": "State of the selection mark.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DocumentSelectionMarkState",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "The selection mark is selected, often indicated by a check ✓ or cross X inside\nthe selection mark.",
+          "name": "selected",
+          "value": "selected"
+        },
+        {
+          "docs": "The selection mark is not selected.",
+          "name": "unselected",
+          "value": "unselected"
+        }
+      ]
+    },
+    "DocumentSignatureType": {
+      "docs": "Presence of signature.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DocumentSignatureType",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "A signature is detected.",
+          "name": "signed",
+          "value": "signed"
+        },
+        {
+          "docs": "No signatures are detected.",
+          "name": "unsigned",
+          "value": "unsigned"
+        }
+      ]
+    },
+    "DocumentSpan": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Contiguous region of the concatenated content property, specified as an offset\nand length.",
+      "kind": "model",
+      "name": "DocumentSpan",
+      "properties": [
+        {
+          "docs": "Zero-based index of the content represented by the span.",
+          "name": "offset",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "offset"
+        },
+        {
+          "docs": "Number of characters in the content represented by the span.",
+          "name": "length",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "length"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentStyle": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An object representing observed text styles.",
+      "kind": "model",
+      "name": "DocumentStyle",
+      "properties": [
+        {
+          "docs": "Is content handwritten?",
+          "name": "is-handwritten",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "isHandwritten"
+        },
+        {
+          "docs": "Visually most similar font from among the set of supported font families, with\nfallback fonts following CSS convention (ex. 'Arial, sans-serif').",
+          "name": "similar-font-family",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "similarFontFamily"
+        },
+        {
+          "docs": "Font style.",
+          "name": "font-style",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentFontStyle"
+          },
+          "wire": "fontStyle"
+        },
+        {
+          "docs": "Font weight.",
+          "name": "font-weight",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentFontWeight"
+          },
+          "wire": "fontWeight"
+        },
+        {
+          "docs": "Foreground color in #rrggbb hexadecimal format.",
+          "name": "color",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "color"
+        },
+        {
+          "docs": "Background color in #rrggbb hexadecimal format..",
+          "name": "background-color",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "backgroundColor"
+        },
+        {
+          "docs": "Location of the text elements in the concatenated content the style applies to.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        },
+        {
+          "docs": "Confidence of correctly identifying the style.",
+          "name": "confidence",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "confidence"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentTable": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A table object consisting table cells arranged in a rectangular layout.",
+      "kind": "model",
+      "name": "DocumentTable",
+      "properties": [
+        {
+          "docs": "Number of rows in the table.",
+          "name": "row-count",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "rowCount"
+        },
+        {
+          "docs": "Number of columns in the table.",
+          "name": "column-count",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "columnCount"
+        },
+        {
+          "docs": "Cells contained within the table.",
+          "name": "cells",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentTableCell"
+            },
+            "kind": "array"
+          },
+          "wire": "cells"
+        },
+        {
+          "docs": "Bounding regions covering the table.",
+          "name": "bounding-regions",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "BoundingRegion"
+            },
+            "kind": "array"
+          },
+          "wire": "boundingRegions"
+        },
+        {
+          "docs": "Location of the table in the reading order concatenated content.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        },
+        {
+          "docs": "Caption associated with the table.",
+          "name": "caption",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentCaption"
+          },
+          "wire": "caption"
+        },
+        {
+          "docs": "List of footnotes associated with the table.",
+          "name": "footnotes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentFootnote"
+            },
+            "kind": "array"
+          },
+          "wire": "footnotes"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentTableCell": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "An object representing the location and content of a table cell.",
+      "kind": "model",
+      "name": "DocumentTableCell",
+      "properties": [
+        {
+          "docs": "Table cell kind.",
+          "name": "kind",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentTableCellKind"
+          },
+          "wire": "kind"
+        },
+        {
+          "docs": "Row index of the cell.",
+          "name": "row-index",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "rowIndex"
+        },
+        {
+          "docs": "Column index of the cell.",
+          "name": "column-index",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "columnIndex"
+        },
+        {
+          "docs": "Number of rows spanned by this cell.",
+          "name": "row-span",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "rowSpan"
+        },
+        {
+          "docs": "Number of columns spanned by this cell.",
+          "name": "column-span",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "columnSpan"
+        },
+        {
+          "docs": "Concatenated content of the table cell in reading order.",
+          "name": "content",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content"
+        },
+        {
+          "docs": "Bounding regions covering the table cell.",
+          "name": "bounding-regions",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "BoundingRegion"
+            },
+            "kind": "array"
+          },
+          "wire": "boundingRegions"
+        },
+        {
+          "docs": "Location of the table cell in the reading order concatenated content.",
+          "name": "spans",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DocumentSpan"
+            },
+            "kind": "array"
+          },
+          "wire": "spans"
+        },
+        {
+          "docs": "Child elements of the table cell.",
+          "name": "elements",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "elements"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DocumentTableCellKind": {
+      "docs": "Table cell kind.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DocumentTableCellKind",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Contains the main content/data.",
+          "name": "content",
+          "value": "content"
+        },
+        {
+          "docs": "Describes the content of the row.",
+          "name": "row-header",
+          "value": "rowHeader"
+        },
+        {
+          "docs": "Describes the content of the column.",
+          "name": "column-header",
+          "value": "columnHeader"
+        },
+        {
+          "docs": "Describes the row headers, usually located at the top left corner of a table.",
+          "name": "stub-head",
+          "value": "stubHead"
+        },
+        {
+          "docs": "Describes the content in (parts of) the table.",
+          "name": "description",
+          "value": "description"
+        }
+      ]
+    },
+    "DocumentWord": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A word object consisting of a contiguous sequence of characters.  For non-space\ndelimited languages, such as Chinese, Japanese, and Korean, each character is\nrepresented as its own word.",
+      "kind": "model",
+      "name": "DocumentWord",
+      "properties": [
+        {
+          "docs": "Text content of the word.",
+          "name": "content",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "content"
+        },
+        {
+          "docs": "Bounding polygon of the word, with coordinates specified relative to the\ntop-left of the page. The numbers represent the x, y values of the polygon\nvertices, clockwise from the left (-180 degrees inclusive) relative to the\nelement orientation.",
+          "name": "polygon",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "float32"
+            },
+            "kind": "array"
+          },
+          "wire": "polygon"
+        },
+        {
+          "docs": "Location of the word in the reading order concatenated content.",
+          "name": "span",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "DocumentSpan"
+          },
+          "wire": "span"
+        },
+        {
+          "docs": "Confidence of correctly extracting the word.",
+          "name": "confidence",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "float32"
+          },
+          "wire": "confidence"
+        }
+      ],
+      "subtypes": {}
+    },
+    "LengthUnit": {
+      "docs": "The unit used by the width, height, and polygon properties. For images, the unit is \"pixel\". For PDF, the unit is \"inch\".",
+      "extensible": true,
+      "kind": "enum",
+      "name": "LengthUnit",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Length unit for image files.",
+          "name": "pixel",
+          "value": "pixel"
+        },
+        {
+          "docs": "Length unit for PDF files.",
+          "name": "inch",
+          "value": "inch"
+        }
+      ]
+    },
+    "ParagraphRole": {
+      "docs": "Semantic role of the paragraph.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "ParagraphRole",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Text near the top edge of the page.",
+          "name": "page-header",
+          "value": "pageHeader"
+        },
+        {
+          "docs": "Text near the bottom edge of the page.",
+          "name": "page-footer",
+          "value": "pageFooter"
+        },
+        {
+          "docs": "Page number.",
+          "name": "page-number",
+          "value": "pageNumber"
+        },
+        {
+          "docs": "Top-level title describing the entire document.",
+          "name": "title",
+          "value": "title"
+        },
+        {
+          "docs": "Sub heading describing a section of the document.",
+          "name": "section-heading",
+          "value": "sectionHeading"
+        },
+        {
+          "docs": "A note usually placed after the main content on a page.",
+          "name": "footnote",
+          "value": "footnote"
+        },
+        {
+          "docs": "A block of formulas, often with shared alignment.",
+          "name": "formula-block",
+          "value": "formulaBlock"
+        }
+      ]
+    },
+    "StringIndexType": {
+      "docs": "Method used to compute string offset and length.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "StringIndexType",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "User-perceived display character, or grapheme cluster, as defined by Unicode\n8.0.0.",
+          "name": "text-elements",
+          "value": "textElements"
+        },
+        {
+          "docs": "Character unit represented by a single unicode code point.  Used by Python 3.",
+          "name": "unicode-code-point",
+          "value": "unicodeCodePoint"
+        },
+        {
+          "docs": "Character unit represented by a 16-bit Unicode code unit.  Used by JavaScript,\nJava, and .NET.",
+          "name": "utf16-code-unit",
+          "value": "utf16CodeUnit"
+        }
+      ]
+    }
+  }
+}

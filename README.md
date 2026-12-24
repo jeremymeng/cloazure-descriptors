@@ -138,6 +138,24 @@ pattern when the key is set; `npm run verify` checks that every descriptor has a
 valid value equal to the manifest's when the manifest sets one. `bump` and
 `onboard` keep the key when they rewrite the manifest.
 
+### Document Intelligence
+
+`documentintelligence` targets `2024-11-30` and uses the
+`https://cognitiveservices.azure.com/.default` OAuth scope. Supply the resource
+endpoint without `/documentintelligence`; the descriptor appends that segment.
+All operations belong to `document-intelligence-client`.
+
+- `analyze-document` takes `analyze-request` with either `url-source` or
+  `base64-source` (bytes encoded as base64 in JSON).
+- `analyze-document-from-stream` takes raw bytes in `input` and an explicit
+  `content-type`, such as `application/pdf`.
+
+Both operations require `model-id` and support `pages`, `locale`, `features`
+(CSV), `output-content-format`, and `string-index-type`. Both poll
+`Operation-Location` and return the nested `analyzeResult`. The descriptor
+also exposes direct result retrieval, figure and PDF retrieval, and result
+deletion, but not model administration, classification, or batch analysis.
+
 ### Storage File Share
 
 `storage.file-share` follows the pinned File Storage spec's API versions. It
