@@ -37,6 +37,14 @@
         }
       }
     },
+    "keyvault.certificates": {
+      "api-versions": {
+        "2026-04-01": {
+          "path": "descriptors/keyvault.certificates/2026-04-01.json",
+          "sha256": "bd1aadff69f1d03710d3accba8cb89d24eb814962f32f13675f83391c95e34a5"
+        }
+      }
+    },
     "keyvault.keys": {
       "api-versions": {
         "2026-04-01": {

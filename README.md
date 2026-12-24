@@ -175,6 +175,30 @@ deletion, but not model administration, classification, or batch analysis.
   `KeyVerifyResult.value` is a boolean. `external_mu` and `context` only appear
   in `2026-05-01-preview`.
 
+### Key Vault Certificates
+
+`keyvault.certificates` publishes only stable `2026-04-01`. It imports the
+spec's `client.tsp` like the other Key Vault services and uses the same
+`https://vault.azure.net/.default` scope and `{vaultBaseUrl}` endpoint.
+
+- `create-certificate` (`POST /certificates/{certificate-name}/create`) takes
+  `parameters` (`CertificateCreateParameters`) and returns `202` with a
+  `CertificateOperation`. The spec has no LRO metadata, so it is a `basic`
+  operation with no `lro`: poll `get-certificate-operation`
+  (`GET /certificates/{certificate-name}/pending`) until `status` (a free-form
+  string such as `inProgress` or `completed`) settles. `update-certificate-operation`
+  (`PATCH .../pending`, body `certificate-operation` with required
+  `cancellation-requested`, wire `cancellation_requested`) cancels it,
+  `delete-certificate-operation` deletes it and `merge-certificate`
+  (`POST .../pending/merge`, `201` `CertificateBundle`) merges an externally
+  signed certificate.
+- `get-certificate` and `update-certificate` have an optional
+  `certificate-version`, as in `get-key`; omitting it targets the latest version.
+- `get-certificates`, `get-certificate-versions`, `get-deleted-certificates` and
+  `get-certificate-issuers` page through `nextLink` with items under `value`
+  and accept an optional `maxresults`. `get-certificates` and
+  `get-deleted-certificates` also accept an optional `include-pending`.
+
 ### Storage File Share
 
 `storage.file-share` follows the pinned File Storage spec's API versions. It

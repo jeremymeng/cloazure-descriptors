@@ -1,0 +1,4435 @@
+{
+  "auth": [
+    {
+      "scopes": [
+        "https://vault.azure.net/.default"
+      ],
+      "type": "oauth2"
+    }
+  ],
+  "clients": {
+    "key-vault-client": {
+      "docs": "The key vault client performs cryptographic key operations and vault operations against the Key Vault service.",
+      "endpoint": {
+        "params": [
+          {
+            "client-param": true,
+            "in": "endpoint",
+            "name": "vault-base-url",
+            "required": true,
+            "style": null,
+            "type": {
+              "format": "url",
+              "kind": "string"
+            },
+            "wire": "vaultBaseUrl"
+          }
+        ],
+        "template": "{vaultBaseUrl}"
+      },
+      "name": "key-vault-client",
+      "operations": [
+        "get-certificates",
+        "delete-certificate",
+        "set-certificate-contacts",
+        "get-certificate-contacts",
+        "delete-certificate-contacts",
+        "get-certificate-issuers",
+        "set-certificate-issuer",
+        "update-certificate-issuer",
+        "get-certificate-issuer",
+        "delete-certificate-issuer",
+        "create-certificate",
+        "import-certificate",
+        "get-certificate-versions",
+        "get-certificate-policy",
+        "update-certificate-policy",
+        "update-certificate",
+        "get-certificate",
+        "update-certificate-operation",
+        "get-certificate-operation",
+        "delete-certificate-operation",
+        "merge-certificate",
+        "backup-certificate",
+        "restore-certificate",
+        "get-deleted-certificates",
+        "get-deleted-certificate",
+        "purge-deleted-certificate",
+        "recover-deleted-certificate"
+      ],
+      "params": [
+        {
+          "client-param": true,
+          "default": "2026-04-01",
+          "docs": "The API version to use for this operation.",
+          "in": "query",
+          "name": "api-version",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "api-version"
+        }
+      ],
+      "parent": null
+    }
+  },
+  "descriptor-version": 1,
+  "operations": {
+    "backup-certificate": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Requests that a backup of the specified certificate be downloaded to the client. All versions of the certificate will be downloaded. This operation requires the certificates/backup permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/certificates/{certificate-name}/backup"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "backup-certificate",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "BackupCertificateResult"
+          }
+        }
+      ],
+      "wire": "backupCertificate"
+    },
+    "create-certificate": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateCreateParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "If this is the first version, the certificate resource is created. This operation requires the certificates/create permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/certificates/{certificate-name}/create"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "create-certificate",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            202
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateOperation"
+          }
+        }
+      ],
+      "wire": "createCertificate"
+    },
+    "delete-certificate": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Deletes all versions of a certificate object along with its associated policy. Delete certificate cannot be used to remove individual versions of a certificate object. This operation requires the certificates/delete permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "delete",
+        "path": "/certificates/{certificate-name}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "delete-certificate",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "DeletedCertificateBundle"
+          }
+        }
+      ],
+      "wire": "deleteCertificate"
+    },
+    "delete-certificate-contacts": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Deletes the certificate contacts for a specified key vault certificate. This operation requires the certificates/managecontacts permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "delete",
+        "path": "/certificates/contacts"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "delete-certificate-contacts",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "Contacts"
+          }
+        }
+      ],
+      "wire": "deleteCertificateContacts"
+    },
+    "delete-certificate-issuer": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The DeleteCertificateIssuer operation permanently removes the specified certificate issuer from the vault. This operation requires the certificates/manageissuers/deleteissuers permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "delete",
+        "path": "/certificates/issuers/{issuer-name}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "delete-certificate-issuer",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the issuer.",
+          "in": "path",
+          "name": "issuer-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "issuer-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "IssuerBundle"
+          }
+        }
+      ],
+      "wire": "deleteCertificateIssuer"
+    },
+    "delete-certificate-operation": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Deletes the creation operation for a specified certificate that is in the process of being created. The certificate is no longer created. This operation requires the certificates/update permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "delete",
+        "path": "/certificates/{certificate-name}/pending"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "delete-certificate-operation",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateOperation"
+          }
+        }
+      ],
+      "wire": "deleteCertificateOperation"
+    },
+    "get-certificate": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Gets information about a specific certificate. This operation requires the certificates/get permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/certificates/{certificate-name}/{certificate-version}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-certificate",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate in the given vault.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "docs": "The version of the certificate. This URI fragment is optional. If not specified, the latest version of the certificate is returned.",
+          "in": "path",
+          "name": "certificate-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateBundle"
+          }
+        }
+      ],
+      "wire": "getCertificate"
+    },
+    "get-certificate-contacts": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The GetCertificateContacts operation returns the set of certificate contact resources in the specified key vault. This operation requires the certificates/managecontacts permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/certificates/contacts"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-certificate-contacts",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "Contacts"
+          }
+        }
+      ],
+      "wire": "getCertificateContacts"
+    },
+    "get-certificate-issuer": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The GetCertificateIssuer operation returns the specified certificate issuer resources in the specified key vault. This operation requires the certificates/manageissuers/getissuers permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/certificates/issuers/{issuer-name}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-certificate-issuer",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the issuer.",
+          "in": "path",
+          "name": "issuer-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "issuer-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "IssuerBundle"
+          }
+        }
+      ],
+      "wire": "getCertificateIssuer"
+    },
+    "get-certificate-issuers": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The GetCertificateIssuers operation returns the set of certificate issuer resources in the specified key vault. This operation requires the certificates/manageissuers/getissuers permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/certificates/issuers"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "get-certificate-issuers",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Maximum number of results to return in a page. If not specified the service will return up to 25 results.",
+          "in": "query",
+          "name": "maxresults",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxresults"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateIssuerListResult"
+          }
+        }
+      ],
+      "wire": "getCertificateIssuers"
+    },
+    "get-certificate-operation": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Gets the creation operation associated with a specified certificate. This operation requires the certificates/get permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/certificates/{certificate-name}/pending"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-certificate-operation",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateOperation"
+          }
+        }
+      ],
+      "wire": "getCertificateOperation"
+    },
+    "get-certificate-policy": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The GetCertificatePolicy operation returns the specified certificate policy resources in the specified key vault. This operation requires the certificates/get permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/certificates/{certificate-name}/policy"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-certificate-policy",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate in a given key vault.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificatePolicy"
+          }
+        }
+      ],
+      "wire": "getCertificatePolicy"
+    },
+    "get-certificate-versions": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The GetCertificateVersions operation returns the versions of a certificate in the specified key vault. This operation requires the certificates/list permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/certificates/{certificate-name}/versions"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "get-certificate-versions",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "docs": "Maximum number of results to return in a page. If not specified the service will return up to 25 results.",
+          "in": "query",
+          "name": "maxresults",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxresults"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateListResult"
+          }
+        }
+      ],
+      "wire": "getCertificateVersions"
+    },
+    "get-certificates": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The GetCertificates operation returns the set of certificates resources in the specified key vault. This operation requires the certificates/list permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/certificates"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "get-certificates",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Maximum number of results to return in a page. If not specified the service will return up to 25 results.",
+          "in": "query",
+          "name": "maxresults",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxresults"
+        },
+        {
+          "client-param": false,
+          "docs": "Specifies whether to include certificates which are not completely provisioned.",
+          "in": "query",
+          "name": "include-pending",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "includePending"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateListResult"
+          }
+        }
+      ],
+      "wire": "getCertificates"
+    },
+    "get-deleted-certificate": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The GetDeletedCertificate operation retrieves the deleted certificate information plus its attributes, such as retention interval, scheduled permanent deletion and the current deletion recovery level. This operation requires the certificates/get permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/deletedcertificates/{certificate-name}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "get-deleted-certificate",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "DeletedCertificateBundle"
+          }
+        }
+      ],
+      "wire": "getDeletedCertificate"
+    },
+    "get-deleted-certificates": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The GetDeletedCertificates operation retrieves the certificates in the current vault which are in a deleted state and ready for recovery or purging. This operation includes deletion-specific information. This operation requires the certificates/get/list permission. This operation can only be enabled on soft-delete enabled vaults.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "get",
+        "path": "/deletedcertificates"
+      },
+      "kind": "paging",
+      "lro": null,
+      "name": "get-deleted-certificates",
+      "paging": {
+        "continuation": null,
+        "item-path": [
+          "value"
+        ],
+        "next-link-op": null,
+        "next-link-path": [
+          "nextLink"
+        ],
+        "next-link-reinject": []
+      },
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "Maximum number of results to return in a page. If not specified the service will return up to 25 results.",
+          "in": "query",
+          "name": "maxresults",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "maxresults"
+        },
+        {
+          "client-param": false,
+          "docs": "Specifies whether to include certificates which are not completely provisioned.",
+          "in": "query",
+          "name": "include-pending",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "includePending"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "DeletedCertificateListResult"
+          }
+        }
+      ],
+      "wire": "getDeletedCertificates"
+    },
+    "import-certificate": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateImportParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Imports an existing valid certificate, containing a private key, into Azure Key Vault. This operation requires the certificates/import permission. The certificate to be imported can be in either PFX or PEM format. If the certificate is in PEM format the PEM file must contain the key as well as x509 certificates. Key Vault will only accept a key in PKCS#8 format.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/certificates/{certificate-name}/import"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "import-certificate",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateBundle"
+          }
+        }
+      ],
+      "wire": "importCertificate"
+    },
+    "merge-certificate": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateMergeParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The MergeCertificate operation performs the merging of a certificate or certificate chain with a key pair currently available in the service. This operation requires the certificates/create permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/certificates/{certificate-name}/pending/merge"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "merge-certificate",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            201
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateBundle"
+          }
+        }
+      ],
+      "wire": "mergeCertificate"
+    },
+    "purge-deleted-certificate": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The PurgeDeletedCertificate operation performs an irreversible deletion of the specified certificate, without possibility for recovery. The operation is not available if the recovery level does not specify 'Purgeable'. This operation requires the certificate/purge permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "delete",
+        "path": "/deletedcertificates/{certificate-name}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "purge-deleted-certificate",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [],
+          "headers": [],
+          "status": [
+            204
+          ],
+          "type": null
+        }
+      ],
+      "wire": "purgeDeletedCertificate"
+    },
+    "recover-deleted-certificate": {
+      "body": null,
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The RecoverDeletedCertificate operation performs the reversal of the Delete operation. The operation is applicable in vaults enabled for soft-delete, and must be issued during the retention interval (available in the deleted certificate's attributes). This operation requires the certificates/recover permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/deletedcertificates/{certificate-name}/recover"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "recover-deleted-certificate",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the deleted certificate",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateBundle"
+          }
+        }
+      ],
+      "wire": "recoverDeletedCertificate"
+    },
+    "restore-certificate": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateRestoreParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Restores a backed up certificate, and all its versions, to a vault. This operation requires the certificates/restore permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "post",
+        "path": "/certificates/restore"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "restore-certificate",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateBundle"
+          }
+        }
+      ],
+      "wire": "restoreCertificate"
+    },
+    "set-certificate-contacts": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "contacts",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "Contacts"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Sets the certificate contacts for the specified key vault. This operation requires the certificates/managecontacts permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "put",
+        "path": "/certificates/contacts"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "set-certificate-contacts",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "Contacts"
+          }
+        }
+      ],
+      "wire": "setCertificateContacts"
+    },
+    "set-certificate-issuer": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameter",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateIssuerSetParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The SetCertificateIssuer operation adds or updates the specified certificate issuer. This operation requires the certificates/setissuers permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "put",
+        "path": "/certificates/issuers/{issuer-name}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "set-certificate-issuer",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the issuer. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.",
+          "in": "path",
+          "name": "issuer-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "issuer-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "IssuerBundle"
+          }
+        }
+      ],
+      "wire": "setCertificateIssuer"
+    },
+    "update-certificate": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameters",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateUpdateParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The UpdateCertificate operation applies the specified update on the given certificate; the only elements updated are the certificate's attributes. This operation requires the certificates/update permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "patch",
+        "path": "/certificates/{certificate-name}/{certificate-version}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "update-certificate",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate in the given key vault.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "docs": "The version of the certificate.",
+          "in": "path",
+          "name": "certificate-version",
+          "required": false,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-version"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateBundle"
+          }
+        }
+      ],
+      "wire": "updateCertificate"
+    },
+    "update-certificate-issuer": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "parameter",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateIssuerUpdateParameters"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "The UpdateCertificateIssuer operation performs an update on the specified certificate issuer entity. This operation requires the certificates/setissuers permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "patch",
+        "path": "/certificates/issuers/{issuer-name}"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "update-certificate-issuer",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the issuer.",
+          "in": "path",
+          "name": "issuer-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "issuer-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "IssuerBundle"
+          }
+        }
+      ],
+      "wire": "updateCertificateIssuer"
+    },
+    "update-certificate-operation": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "certificate-operation",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateOperationUpdateParameter"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Updates a certificate creation operation that is already in progress. This operation requires the certificates/update permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "patch",
+        "path": "/certificates/{certificate-name}/pending"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "update-certificate-operation",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificateOperation"
+          }
+        }
+      ],
+      "wire": "updateCertificateOperation"
+    },
+    "update-certificate-policy": {
+      "body": {
+        "content-types": [
+          "application/json"
+        ],
+        "mode": "param",
+        "param": {
+          "name": "certificate-policy",
+          "required": true,
+          "type": {
+            "kind": "ref",
+            "name": "CertificatePolicy"
+          }
+        }
+      },
+      "client": "key-vault-client",
+      "deprecated": false,
+      "docs": "Set specified members in the certificate policy. Leave others as null. This operation requires the certificates/update permission.",
+      "error": {
+        "type": {
+          "kind": "ref",
+          "name": "KeyVaultError"
+        }
+      },
+      "http": {
+        "method": "patch",
+        "path": "/certificates/{certificate-name}/policy"
+      },
+      "kind": "basic",
+      "lro": null,
+      "name": "update-certificate-policy",
+      "paging": null,
+      "params": [
+        {
+          "client-param": true,
+          "name": "api-version"
+        },
+        {
+          "client-param": false,
+          "docs": "The name of the certificate in the given vault.",
+          "in": "path",
+          "name": "certificate-name",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificate-name"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "docs": "Body parameter's content type. Known values are application/json",
+          "in": "header",
+          "name": "content-type",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Content-Type"
+        },
+        {
+          "client-param": false,
+          "constant": "application/json",
+          "in": "header",
+          "name": "accept",
+          "required": true,
+          "style": null,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "Accept"
+        }
+      ],
+      "responses": [
+        {
+          "content-types": [
+            "application/json"
+          ],
+          "headers": [],
+          "status": [
+            200
+          ],
+          "type": {
+            "kind": "ref",
+            "name": "CertificatePolicy"
+          }
+        }
+      ],
+      "wire": "updateCertificatePolicy"
+    }
+  },
+  "provenance": {
+    "emitter": "0.1.0",
+    "overlay": {
+      "git-blob": "fe08836d7f4f4d43d0947bb05ffe92ccac1873d3",
+      "path": "keyvault.certificates/client.tsp"
+    },
+    "spec-commit": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",
+    "spec-directory": "specification/keyvault/data-plane/Certificates",
+    "spec-repo": "Azure/azure-rest-api-specs",
+    "tcgc": "0.74.0",
+    "typespec-compiler": "1.18.0"
+  },
+  "service": {
+    "api-version": "2026-04-01",
+    "api-versions": [
+      "7.5",
+      "7.6-preview.2",
+      "7.6",
+      "2025-06-01-preview",
+      "2025-07-01",
+      "2026-01-01-preview",
+      "2026-03-01-preview",
+      "2026-04-01",
+      "2026-05-01-preview",
+      "2026-07-01-preview"
+    ],
+    "docs": "The key vault client performs cryptographic key operations and vault operations against the Key Vault service.",
+    "id": "keyvault.certificates",
+    "resource-provider-namespace": "Microsoft.KeyVault",
+    "title": "KeyVaultClient"
+  },
+  "types": {
+    "Action": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The action that will be executed.",
+      "kind": "model",
+      "name": "Action",
+      "properties": [
+        {
+          "docs": "The type of the action.",
+          "name": "action-type",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificatePolicyAction"
+          },
+          "wire": "action_type"
+        }
+      ],
+      "subtypes": {}
+    },
+    "AdministratorDetails": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Details of the organization administrator of the certificate issuer.",
+      "kind": "model",
+      "name": "AdministratorDetails",
+      "properties": [
+        {
+          "docs": "First name.",
+          "name": "first-name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "first_name"
+        },
+        {
+          "docs": "Last name.",
+          "name": "last-name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "last_name"
+        },
+        {
+          "docs": "Email address.",
+          "name": "email-address",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "email"
+        },
+        {
+          "docs": "Phone number.",
+          "name": "phone",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "phone"
+        }
+      ],
+      "subtypes": {}
+    },
+    "BackupCertificateResult": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The backup certificate result, containing the backup blob.",
+      "kind": "model",
+      "name": "BackupCertificateResult",
+      "properties": [
+        {
+          "docs": "The backup blob containing the backed up certificate.",
+          "name": "value",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateAttributes": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate management attributes.",
+      "kind": "model",
+      "name": "CertificateAttributes",
+      "properties": [
+        {
+          "docs": "Determines whether the object is enabled.",
+          "name": "enabled",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "enabled"
+        },
+        {
+          "docs": "Not before date in UTC.",
+          "name": "not-before",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "nbf"
+        },
+        {
+          "docs": "Expiry date in UTC.",
+          "name": "expires",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "exp"
+        },
+        {
+          "docs": "Creation time in UTC.",
+          "name": "created",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "created"
+        },
+        {
+          "docs": "Last updated time in UTC.",
+          "name": "updated",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "updated"
+        },
+        {
+          "docs": "softDelete data retention days. Value should be >=7 and <=90 when softDelete enabled, otherwise 0.",
+          "name": "recoverable-days",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "recoverableDays"
+        },
+        {
+          "docs": "Reflects the deletion recovery level currently in effect for certificates in the current vault. If it contains 'Purgeable', the certificate can be permanently deleted by a privileged user; otherwise, only the system can purge the certificate, at the end of the retention interval.",
+          "name": "recovery-level",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "DeletionRecoveryLevel"
+          },
+          "wire": "recoveryLevel"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateBundle": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A certificate bundle consists of a certificate (X509) plus its attributes.",
+      "kind": "model",
+      "name": "CertificateBundle",
+      "properties": [
+        {
+          "docs": "The certificate id.",
+          "name": "id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "The key id.",
+          "name": "kid",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "kid"
+        },
+        {
+          "docs": "The secret id.",
+          "name": "sid",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "sid"
+        },
+        {
+          "docs": "Thumbprint of the certificate.",
+          "name": "x509-thumbprint",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "x5t"
+        },
+        {
+          "docs": "The management policy.",
+          "name": "policy",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificatePolicy"
+          },
+          "wire": "policy"
+        },
+        {
+          "docs": "CER contents of x509 certificate.",
+          "name": "cer",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64",
+            "kind": "bytes"
+          },
+          "wire": "cer"
+        },
+        {
+          "docs": "The content type of the secret. eg. 'application/x-pem-file' or 'application/x-pkcs12'.",
+          "name": "content-type",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "contentType"
+        },
+        {
+          "docs": "The certificate attributes.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "Specifies whether the certificate chain preserves its original order. The default value is false, which sets the leaf certificate at index 0.",
+          "name": "preserve-cert-order",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "preserveCertOrder"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateCreateParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate create parameters.",
+      "kind": "model",
+      "name": "CertificateCreateParameters",
+      "properties": [
+        {
+          "docs": "The management policy for the certificate.",
+          "name": "certificate-policy",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificatePolicy"
+          },
+          "wire": "policy"
+        },
+        {
+          "docs": "The attributes of the certificate (optional).",
+          "name": "certificate-attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "Specifies whether the certificate chain preserves its original order. The default value is false, which sets the leaf certificate at index 0.",
+          "name": "preserve-cert-order",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "preserveCertOrder"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateImportParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate import parameters.",
+      "kind": "model",
+      "name": "CertificateImportParameters",
+      "properties": [
+        {
+          "docs": "Base64 encoded representation of the certificate object to import. This certificate needs to contain the private key.",
+          "name": "base64-encoded-certificate",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "If the private key in base64EncodedCertificate is encrypted, the password used for encryption.",
+          "name": "password",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "pwd"
+        },
+        {
+          "docs": "The management policy for the certificate.",
+          "name": "certificate-policy",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificatePolicy"
+          },
+          "wire": "policy"
+        },
+        {
+          "docs": "The attributes of the certificate (optional).",
+          "name": "certificate-attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "Specifies whether the certificate chain preserves its original order. The default value is false, which sets the leaf certificate at index 0.",
+          "name": "preserve-cert-order",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "preserveCertOrder"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateIssuerItem": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate issuer item containing certificate issuer metadata.",
+      "kind": "model",
+      "name": "CertificateIssuerItem",
+      "properties": [
+        {
+          "docs": "Certificate Identifier.",
+          "name": "id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "The issuer provider.",
+          "name": "provider",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "provider"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateIssuerListResult": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate issuer list result.",
+      "kind": "model",
+      "name": "CertificateIssuerListResult",
+      "properties": [
+        {
+          "docs": "A response message containing a list of certificate issuers in the key vault along with a link to the next page of certificate issuers.",
+          "name": "value",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "CertificateIssuerItem"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "The URL to get the next set of certificate issuers.",
+          "name": "next-link",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "nextLink"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateIssuerSetParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate issuer set parameters.",
+      "kind": "model",
+      "name": "CertificateIssuerSetParameters",
+      "properties": [
+        {
+          "docs": "The issuer provider.",
+          "name": "provider",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "provider"
+        },
+        {
+          "docs": "The credentials to be used for the issuer.",
+          "name": "credentials",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "IssuerCredentials"
+          },
+          "wire": "credentials"
+        },
+        {
+          "docs": "Details of the organization as provided to the issuer.",
+          "name": "organization-details",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "OrganizationDetails"
+          },
+          "wire": "org_details"
+        },
+        {
+          "docs": "Attributes of the issuer object.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "IssuerAttributes"
+          },
+          "wire": "attributes"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateIssuerUpdateParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate issuer update parameters.",
+      "kind": "model",
+      "name": "CertificateIssuerUpdateParameters",
+      "properties": [
+        {
+          "docs": "The issuer provider.",
+          "name": "provider",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "provider"
+        },
+        {
+          "docs": "The credentials to be used for the issuer.",
+          "name": "credentials",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "IssuerCredentials"
+          },
+          "wire": "credentials"
+        },
+        {
+          "docs": "Details of the organization as provided to the issuer.",
+          "name": "organization-details",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "OrganizationDetails"
+          },
+          "wire": "org_details"
+        },
+        {
+          "docs": "Attributes of the issuer object.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "IssuerAttributes"
+          },
+          "wire": "attributes"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateItem": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate item containing certificate metadata.",
+      "kind": "model",
+      "name": "CertificateItem",
+      "properties": [
+        {
+          "docs": "Certificate identifier.",
+          "name": "id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "The certificate management attributes.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "Thumbprint of the certificate.",
+          "name": "x509-thumbprint",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "x5t"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateListResult": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate list result.",
+      "kind": "model",
+      "name": "CertificateListResult",
+      "properties": [
+        {
+          "docs": "A response message containing a list of certificates in the key vault along with a link to the next page of certificates.",
+          "name": "value",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "CertificateItem"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "The URL to get the next set of certificates.",
+          "name": "next-link",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "nextLink"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateMergeParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate merge parameters",
+      "kind": "model",
+      "name": "CertificateMergeParameters",
+      "properties": [
+        {
+          "docs": "The certificate or the certificate chain to merge.",
+          "name": "x509-certificates",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "items": {
+              "encoding": "base64",
+              "kind": "bytes"
+            },
+            "kind": "array"
+          },
+          "wire": "x5c"
+        },
+        {
+          "docs": "The attributes of the certificate (optional).",
+          "name": "certificate-attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateOperation": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A certificate operation is returned in case of asynchronous requests.",
+      "kind": "model",
+      "name": "CertificateOperation",
+      "properties": [
+        {
+          "docs": "The certificate id.",
+          "name": "id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "Parameters for the issuer of the X509 component of a certificate.",
+          "name": "issuer-parameters",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "IssuerParameters"
+          },
+          "wire": "issuer"
+        },
+        {
+          "docs": "The certificate signing request (CSR) that is being used in the certificate operation.",
+          "name": "csr",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64",
+            "kind": "bytes"
+          },
+          "wire": "csr"
+        },
+        {
+          "docs": "Indicates if cancellation was requested on the certificate operation.",
+          "name": "cancellation-requested",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "cancellation_requested"
+        },
+        {
+          "docs": "Status of the certificate operation.",
+          "name": "status",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "status"
+        },
+        {
+          "docs": "The status details of the certificate operation.",
+          "name": "status-details",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "status_details"
+        },
+        {
+          "docs": "Error encountered, if any, during the certificate operation.",
+          "name": "error",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "nullable",
+            "type": {
+              "kind": "ref",
+              "name": "KeyVaultErrorError"
+            }
+          },
+          "wire": "error"
+        },
+        {
+          "docs": "Location which contains the result of the certificate operation.",
+          "name": "target",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "target"
+        },
+        {
+          "docs": "Specifies whether the certificate chain preserves its original order. The default value is false, which sets the leaf certificate at index 0.",
+          "name": "preserve-cert-order",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "preserveCertOrder"
+        },
+        {
+          "docs": "Identifier for the certificate operation.",
+          "name": "request-id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "request_id"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateOperationUpdateParameter": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate operation update parameters.",
+      "kind": "model",
+      "name": "CertificateOperationUpdateParameter",
+      "properties": [
+        {
+          "docs": "Indicates if cancellation was requested on the certificate operation.",
+          "name": "cancellation-requested",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "cancellation_requested"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificatePolicy": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Management policy for a certificate.",
+      "kind": "model",
+      "name": "CertificatePolicy",
+      "properties": [
+        {
+          "docs": "The certificate id.",
+          "name": "id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "Properties of the key backing a certificate.",
+          "name": "key-properties",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "KeyProperties"
+          },
+          "wire": "key_props"
+        },
+        {
+          "docs": "Properties of the secret backing a certificate.",
+          "name": "secret-properties",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "SecretProperties"
+          },
+          "wire": "secret_props"
+        },
+        {
+          "docs": "Properties of the X509 component of a certificate.",
+          "name": "x509-certificate-properties",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "X509CertificateProperties"
+          },
+          "wire": "x509_props"
+        },
+        {
+          "docs": "Actions that will be performed by Key Vault over the lifetime of a certificate.",
+          "name": "lifetime-actions",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "LifetimeAction"
+            },
+            "kind": "array"
+          },
+          "wire": "lifetime_actions"
+        },
+        {
+          "docs": "Parameters for the issuer of the X509 component of a certificate.",
+          "name": "issuer-parameters",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "IssuerParameters"
+          },
+          "wire": "issuer"
+        },
+        {
+          "docs": "The certificate attributes.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Configuration that enables the platform to manage the certificate on behalf of the user. This feature is currently intended for internal use only.",
+          "name": "platform-managed",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "PlatformManaged"
+          },
+          "wire": "platformManaged"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificatePolicyAction": {
+      "docs": "The type of the action.",
+      "extensible": false,
+      "kind": "enum",
+      "name": "CertificatePolicyAction",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "A certificate policy that will email certificate contacts.",
+          "name": "email-contacts",
+          "value": "EmailContacts"
+        },
+        {
+          "docs": "A certificate policy that will auto-renew a certificate.",
+          "name": "auto-renew",
+          "value": "AutoRenew"
+        }
+      ]
+    },
+    "CertificateRestoreParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate restore parameters.",
+      "kind": "model",
+      "name": "CertificateRestoreParameters",
+      "properties": [
+        {
+          "docs": "The backup blob associated with a certificate bundle.",
+          "name": "certificate-bundle-backup",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "value"
+        }
+      ],
+      "subtypes": {}
+    },
+    "CertificateUpdateParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The certificate update parameters.",
+      "kind": "model",
+      "name": "CertificateUpdateParameters",
+      "properties": [
+        {
+          "docs": "The management policy for the certificate.",
+          "name": "certificate-policy",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificatePolicy"
+          },
+          "wire": "policy"
+        },
+        {
+          "docs": "The attributes of the certificate (optional).",
+          "name": "certificate-attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        }
+      ],
+      "subtypes": {}
+    },
+    "Contact": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The contact information for the vault certificates.",
+      "kind": "model",
+      "name": "Contact",
+      "properties": [
+        {
+          "docs": "Email address.",
+          "name": "email-address",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "email"
+        },
+        {
+          "docs": "Name.",
+          "name": "name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        },
+        {
+          "docs": "Phone number.",
+          "name": "phone",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "phone"
+        }
+      ],
+      "subtypes": {}
+    },
+    "Contacts": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The contacts for the vault certificates.",
+      "kind": "model",
+      "name": "Contacts",
+      "properties": [
+        {
+          "docs": "Identifier for the contacts collection.",
+          "name": "id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "The contact list for the vault certificates.",
+          "name": "contact-list",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "Contact"
+            },
+            "kind": "array"
+          },
+          "wire": "contacts"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DeletedCertificateBundle": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A Deleted Certificate consisting of its previous id, attributes and its tags, as well as information on when it will be purged.",
+      "kind": "model",
+      "name": "DeletedCertificateBundle",
+      "properties": [
+        {
+          "docs": "The certificate id.",
+          "name": "id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "The key id.",
+          "name": "kid",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "kid"
+        },
+        {
+          "docs": "The secret id.",
+          "name": "sid",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "sid"
+        },
+        {
+          "docs": "Thumbprint of the certificate.",
+          "name": "x509-thumbprint",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "x5t"
+        },
+        {
+          "docs": "The management policy.",
+          "name": "policy",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificatePolicy"
+          },
+          "wire": "policy"
+        },
+        {
+          "docs": "CER contents of x509 certificate.",
+          "name": "cer",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64",
+            "kind": "bytes"
+          },
+          "wire": "cer"
+        },
+        {
+          "docs": "The content type of the secret. eg. 'application/x-pem-file' or 'application/x-pkcs12'.",
+          "name": "content-type",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "contentType"
+        },
+        {
+          "docs": "The certificate attributes.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "Specifies whether the certificate chain preserves its original order. The default value is false, which sets the leaf certificate at index 0.",
+          "name": "preserve-cert-order",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "preserveCertOrder"
+        },
+        {
+          "docs": "The url of the recovery object, used to identify and recover the deleted certificate.",
+          "name": "recovery-id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "recoveryId"
+        },
+        {
+          "docs": "The time when the certificate is scheduled to be purged, in UTC",
+          "name": "scheduled-purge-date",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "scheduledPurgeDate"
+        },
+        {
+          "docs": "The time when the certificate was deleted, in UTC",
+          "name": "deleted-date",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "deletedDate"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DeletedCertificateItem": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The deleted certificate item containing metadata about the deleted certificate.",
+      "kind": "model",
+      "name": "DeletedCertificateItem",
+      "properties": [
+        {
+          "docs": "Certificate identifier.",
+          "name": "id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "The certificate management attributes.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CertificateAttributes"
+          },
+          "wire": "attributes"
+        },
+        {
+          "docs": "Application specific metadata in the form of key-value pairs.",
+          "name": "tags",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "string"
+            }
+          },
+          "wire": "tags"
+        },
+        {
+          "docs": "Thumbprint of the certificate.",
+          "name": "x509-thumbprint",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "encoding": "base64url",
+            "kind": "bytes"
+          },
+          "wire": "x5t"
+        },
+        {
+          "docs": "The url of the recovery object, used to identify and recover the deleted certificate.",
+          "name": "recovery-id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "recoveryId"
+        },
+        {
+          "docs": "The time when the certificate is scheduled to be purged, in UTC",
+          "name": "scheduled-purge-date",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "scheduledPurgeDate"
+        },
+        {
+          "docs": "The time when the certificate was deleted, in UTC",
+          "name": "deleted-date",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "deletedDate"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DeletedCertificateListResult": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A list of certificates that have been deleted in this vault.",
+      "kind": "model",
+      "name": "DeletedCertificateListResult",
+      "properties": [
+        {
+          "docs": "A response message containing a list of deleted certificates in the vault along with a link to the next page of deleted certificates.",
+          "name": "value",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "DeletedCertificateItem"
+            },
+            "kind": "array"
+          },
+          "wire": "value"
+        },
+        {
+          "docs": "The URL to get the next set of deleted certificates.",
+          "name": "next-link",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "nextLink"
+        }
+      ],
+      "subtypes": {}
+    },
+    "DeletionRecoveryLevel": {
+      "docs": "Reflects the deletion recovery level currently in effect for secrets in the current vault. If it contains 'Purgeable', the secret can be permanently deleted by a privileged user; otherwise, only the system can purge the secret, at the end of the retention interval.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "DeletionRecoveryLevel",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Denotes a vault state in which deletion is an irreversible operation, without the possibility for recovery. This level corresponds to no protection being available against a Delete operation; the data is irretrievably lost upon accepting a Delete operation at the entity level or higher (vault, resource group, subscription etc.)",
+          "name": "purgeable",
+          "value": "Purgeable"
+        },
+        {
+          "docs": "Denotes a vault state in which deletion is recoverable, and which also permits immediate and permanent deletion (i.e. purge). This level guarantees the recoverability of the deleted entity during the retention interval (90 days), unless a Purge operation is requested, or the subscription is cancelled. System wil permanently delete it after 90 days, if not recovered",
+          "name": "recoverable-purgeable",
+          "value": "Recoverable+Purgeable"
+        },
+        {
+          "docs": "Denotes a vault state in which deletion is recoverable without the possibility for immediate and permanent deletion (i.e. purge). This level guarantees the recoverability of the deleted entity during the retention interval (90 days) and while the subscription is still available. System wil permanently delete it after 90 days, if not recovered",
+          "name": "recoverable",
+          "value": "Recoverable"
+        },
+        {
+          "docs": "Denotes a vault and subscription state in which deletion is recoverable within retention interval (90 days), immediate and permanent deletion (i.e. purge) is not permitted, and in which the subscription itself  cannot be permanently canceled. System wil permanently delete it after 90 days, if not recovered",
+          "name": "recoverable-protected-subscription",
+          "value": "Recoverable+ProtectedSubscription"
+        },
+        {
+          "docs": "Denotes a vault state in which deletion is recoverable, and which also permits immediate and permanent deletion (i.e. purge when 7 <= SoftDeleteRetentionInDays < 90). This level guarantees the recoverability of the deleted entity during the retention interval, unless a Purge operation is requested, or the subscription is cancelled.",
+          "name": "customized-recoverable-purgeable",
+          "value": "CustomizedRecoverable+Purgeable"
+        },
+        {
+          "docs": "Denotes a vault state in which deletion is recoverable without the possibility for immediate and permanent deletion (i.e. purge when 7 <= SoftDeleteRetentionInDays < 90).This level guarantees the recoverability of the deleted entity during the retention interval and while the subscription is still available.",
+          "name": "customized-recoverable",
+          "value": "CustomizedRecoverable"
+        },
+        {
+          "docs": "Denotes a vault and subscription state in which deletion is recoverable, immediate and permanent deletion (i.e. purge) is not permitted, and in which the subscription itself cannot be permanently canceled when 7 <= SoftDeleteRetentionInDays < 90. This level guarantees the recoverability of the deleted entity during the retention interval, and also reflects the fact that the subscription itself cannot be cancelled.",
+          "name": "customized-recoverable-protected-subscription",
+          "value": "CustomizedRecoverable+ProtectedSubscription"
+        }
+      ]
+    },
+    "IssuerAttributes": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The attributes of an issuer managed by the Key Vault service.",
+      "kind": "model",
+      "name": "IssuerAttributes",
+      "properties": [
+        {
+          "docs": "Determines whether the issuer is enabled.",
+          "name": "enabled",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "enabled"
+        },
+        {
+          "docs": "Creation time in UTC.",
+          "name": "created",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "created"
+        },
+        {
+          "docs": "Last updated time in UTC.",
+          "name": "updated",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "encoding": "unix-timestamp",
+            "kind": "datetime",
+            "wire-type": "integer"
+          },
+          "wire": "updated"
+        }
+      ],
+      "subtypes": {}
+    },
+    "IssuerBundle": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The issuer for Key Vault certificate.",
+      "kind": "model",
+      "name": "IssuerBundle",
+      "properties": [
+        {
+          "docs": "Identifier for the issuer object.",
+          "name": "id",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "The issuer provider.",
+          "name": "provider",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "provider"
+        },
+        {
+          "docs": "The credentials to be used for the issuer.",
+          "name": "credentials",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "IssuerCredentials"
+          },
+          "wire": "credentials"
+        },
+        {
+          "docs": "Details of the organization as provided to the issuer.",
+          "name": "organization-details",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "OrganizationDetails"
+          },
+          "wire": "org_details"
+        },
+        {
+          "docs": "Attributes of the issuer object.",
+          "name": "attributes",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "IssuerAttributes"
+          },
+          "wire": "attributes"
+        }
+      ],
+      "subtypes": {}
+    },
+    "IssuerCredentials": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The credentials to be used for the certificate issuer.",
+      "kind": "model",
+      "name": "IssuerCredentials",
+      "properties": [
+        {
+          "docs": "The user name/account name/account id.",
+          "name": "account-id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "account_id"
+        },
+        {
+          "docs": "The password/secret/account key.",
+          "name": "password",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "pwd"
+        }
+      ],
+      "subtypes": {}
+    },
+    "IssuerParameters": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Parameters for the issuer of the X509 component of a certificate.",
+      "kind": "model",
+      "name": "IssuerParameters",
+      "properties": [
+        {
+          "docs": "Name of the referenced issuer object or reserved names; for example, 'Self' or 'Unknown'.",
+          "name": "name",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "name"
+        },
+        {
+          "docs": "Certificate type as supported by the provider (optional); for example 'OV-SSL', 'EV-SSL'",
+          "name": "certificate-type",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "cty"
+        },
+        {
+          "docs": "Indicates if the certificates generated under this policy should be published to certificate transparency logs.",
+          "name": "certificate-transparency",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "cert_transparency"
+        }
+      ],
+      "subtypes": {}
+    },
+    "JsonWebKeyCurveName": {
+      "docs": "Elliptic curve name. For valid values, see JsonWebKeyCurveName.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "JsonWebKeyCurveName",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "The NIST P-256 elliptic curve, AKA SECG curve SECP256R1.",
+          "name": "p-256",
+          "value": "P-256"
+        },
+        {
+          "docs": "The NIST P-384 elliptic curve, AKA SECG curve SECP384R1.",
+          "name": "p-384",
+          "value": "P-384"
+        },
+        {
+          "docs": "The NIST P-521 elliptic curve, AKA SECG curve SECP521R1.",
+          "name": "p-521",
+          "value": "P-521"
+        },
+        {
+          "docs": "The SECG SECP256K1 elliptic curve.",
+          "name": "p-256-k",
+          "value": "P-256K"
+        }
+      ]
+    },
+    "JsonWebKeyType": {
+      "docs": "The type of key pair to be used for the certificate.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "JsonWebKeyType",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Elliptic Curve.",
+          "name": "ec",
+          "value": "EC"
+        },
+        {
+          "docs": "Elliptic Curve with a private key which is not exportable from the HSM.",
+          "name": "ec-hsm",
+          "value": "EC-HSM"
+        },
+        {
+          "docs": "RSA (https://tools.ietf.org/html/rfc3447).",
+          "name": "rsa",
+          "value": "RSA"
+        },
+        {
+          "docs": "RSA with a private key which is not exportable from the HSM.",
+          "name": "rsa-hsm",
+          "value": "RSA-HSM"
+        },
+        {
+          "docs": "Octet sequence (used to represent symmetric keys).",
+          "name": "oct",
+          "value": "oct"
+        },
+        {
+          "docs": "Octet sequence with a private key which is not exportable from the HSM.",
+          "name": "oct-hsm",
+          "value": "oct-HSM"
+        }
+      ]
+    },
+    "KeyProperties": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Properties of the key pair backing a certificate.",
+      "kind": "model",
+      "name": "KeyProperties",
+      "properties": [
+        {
+          "docs": "Indicates if the private key can be exported. Release policy must be provided when creating the first version of an exportable key.",
+          "name": "exportable",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "exportable"
+        },
+        {
+          "docs": "The type of key pair to be used for the certificate.",
+          "name": "key-type",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKeyType"
+          },
+          "wire": "kty"
+        },
+        {
+          "docs": "The key size in bits. For example: 2048, 3072, or 4096 for RSA.",
+          "name": "key-size",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "key_size"
+        },
+        {
+          "docs": "Indicates if the same key pair will be used on certificate renewal.",
+          "name": "reuse-key",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "boolean"
+          },
+          "wire": "reuse_key"
+        },
+        {
+          "docs": "Elliptic curve name. For valid values, see JsonWebKeyCurveName.",
+          "name": "curve",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "JsonWebKeyCurveName"
+          },
+          "wire": "crv"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyUsageType": {
+      "docs": "Supported usages of a certificate key.",
+      "extensible": true,
+      "kind": "enum",
+      "name": "KeyUsageType",
+      "value-type": "string",
+      "values": [
+        {
+          "docs": "Indicates that the certificate key can be used as a digital signature.",
+          "name": "digital-signature",
+          "value": "digitalSignature"
+        },
+        {
+          "docs": "Indicates that the certificate key can be used for authentication.",
+          "name": "non-repudiation",
+          "value": "nonRepudiation"
+        },
+        {
+          "docs": "Indicates that the certificate key can be used for key encryption.",
+          "name": "key-encipherment",
+          "value": "keyEncipherment"
+        },
+        {
+          "docs": "Indicates that the certificate key can be used for data encryption.",
+          "name": "data-encipherment",
+          "value": "dataEncipherment"
+        },
+        {
+          "docs": "Indicates that the certificate key can be used to determine key agreement, such as a key created using the Diffie-Hellman key agreement algorithm.",
+          "name": "key-agreement",
+          "value": "keyAgreement"
+        },
+        {
+          "docs": "Indicates that the certificate key can be used to sign certificates.",
+          "name": "key-cert-sign",
+          "value": "keyCertSign"
+        },
+        {
+          "docs": "Indicates that the certificate key can be used to sign a certificate revocation list.",
+          "name": "c-rl-sign",
+          "value": "cRLSign"
+        },
+        {
+          "docs": "Indicates that the certificate key can be used for encryption only.",
+          "name": "encipher-only",
+          "value": "encipherOnly"
+        },
+        {
+          "docs": "Indicates that the certificate key can be used for decryption only.",
+          "name": "decipher-only",
+          "value": "decipherOnly"
+        }
+      ]
+    },
+    "KeyVaultError": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The key vault error exception.",
+      "kind": "model",
+      "name": "KeyVaultError",
+      "properties": [
+        {
+          "docs": "The key vault server error.",
+          "name": "error",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "nullable",
+            "type": {
+              "kind": "ref",
+              "name": "KeyVaultErrorError"
+            }
+          },
+          "wire": "error"
+        }
+      ],
+      "subtypes": {}
+    },
+    "KeyVaultErrorError": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "kind": "model",
+      "name": "KeyVaultErrorError",
+      "properties": [
+        {
+          "docs": "The error code.",
+          "name": "code",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "code"
+        },
+        {
+          "docs": "The error message.",
+          "name": "message",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "message"
+        },
+        {
+          "docs": "The key vault server error.",
+          "name": "inner-error",
+          "read-only": true,
+          "required": false,
+          "type": {
+            "kind": "nullable",
+            "type": {
+              "kind": "ref",
+              "name": "KeyVaultErrorError"
+            }
+          },
+          "wire": "innererror"
+        }
+      ],
+      "subtypes": {}
+    },
+    "LifetimeAction": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Action and its trigger that will be performed by Key Vault over the lifetime of a certificate.",
+      "kind": "model",
+      "name": "LifetimeAction",
+      "properties": [
+        {
+          "docs": "The condition that will execute the action.",
+          "name": "trigger",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "Trigger"
+          },
+          "wire": "trigger"
+        },
+        {
+          "docs": "The action that will be executed.",
+          "name": "action",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "Action"
+          },
+          "wire": "action"
+        }
+      ],
+      "subtypes": {}
+    },
+    "OrganizationDetails": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Details of the organization of the certificate issuer.",
+      "kind": "model",
+      "name": "OrganizationDetails",
+      "properties": [
+        {
+          "docs": "Id of the organization.",
+          "name": "id",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "id"
+        },
+        {
+          "docs": "Details of the organization administrator.",
+          "name": "admin-details",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "AdministratorDetails"
+            },
+            "kind": "array"
+          },
+          "wire": "admin_details"
+        }
+      ],
+      "subtypes": {}
+    },
+    "PlatformManaged": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Properties of the platform managed certificate. This feature is currently intended for internal use only.",
+      "kind": "model",
+      "name": "PlatformManaged",
+      "properties": [
+        {
+          "docs": "The intended usage of the certificate.",
+          "name": "certificate-usage",
+          "read-only": false,
+          "required": true,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "certificateUsage"
+        },
+        {
+          "docs": "JSON-formatted platform managed metadata. The schema is intentionally undefined as this feature is currently intended for internal use only.",
+          "name": "metadata",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "dict",
+            "values": {
+              "kind": "unknown"
+            }
+          },
+          "wire": "metadata"
+        }
+      ],
+      "subtypes": {}
+    },
+    "SecretProperties": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Properties of the key backing a certificate.",
+      "kind": "model",
+      "name": "SecretProperties",
+      "properties": [
+        {
+          "docs": "The media type (MIME type).",
+          "name": "content-type",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "contentType"
+        }
+      ],
+      "subtypes": {}
+    },
+    "SubjectAlternativeNames": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "The Subject Alternative Names of a X509 object.",
+      "kind": "model",
+      "name": "SubjectAlternativeNames",
+      "properties": [
+        {
+          "docs": "Email addresses.",
+          "name": "emails",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "emails"
+        },
+        {
+          "docs": "Domain Names.",
+          "name": "dns-names",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "dns_names"
+        },
+        {
+          "docs": "User Principal Names.",
+          "name": "upns",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "upns"
+        },
+        {
+          "docs": "Uniform Resource Identifiers.",
+          "name": "uris",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "uris"
+        },
+        {
+          "docs": "IP addresses; supports IPv4 and IPv6.",
+          "name": "ip-addresses",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "ipAddresses"
+        }
+      ],
+      "subtypes": {}
+    },
+    "Trigger": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "A condition to be satisfied for an action to be executed.",
+      "kind": "model",
+      "name": "Trigger",
+      "properties": [
+        {
+          "docs": "Percentage of lifetime at which to trigger. Value should be between 1 and 99.",
+          "name": "lifetime-percentage",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "lifetime_percentage"
+        },
+        {
+          "docs": "Days before expiry to attempt renewal. Value should be between 1 and validity_in_months multiplied by 27. If validity_in_months is 36, then value should be between 1 and 972 (36 * 27).",
+          "name": "days-before-expiry",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "days_before_expiry"
+        }
+      ],
+      "subtypes": {}
+    },
+    "X509CertificateProperties": {
+      "additional-properties": null,
+      "base": null,
+      "discriminator": null,
+      "discriminator-value": null,
+      "docs": "Properties of the X509 component of a certificate.",
+      "kind": "model",
+      "name": "X509CertificateProperties",
+      "properties": [
+        {
+          "docs": "The subject name. Should be a valid X509 distinguished Name.",
+          "name": "subject",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "string"
+          },
+          "wire": "subject"
+        },
+        {
+          "docs": "The enhanced key usage.",
+          "name": "ekus",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "string"
+            },
+            "kind": "array"
+          },
+          "wire": "ekus"
+        },
+        {
+          "docs": "The subject alternative names.",
+          "name": "subject-alternative-names",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "SubjectAlternativeNames"
+          },
+          "wire": "sans"
+        },
+        {
+          "docs": "Defines how the certificate's key may be used.",
+          "name": "key-usage",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "name": "KeyUsageType"
+            },
+            "kind": "array"
+          },
+          "wire": "key_usage"
+        },
+        {
+          "docs": "The duration that the certificate is valid in months.",
+          "name": "validity-in-months",
+          "read-only": false,
+          "required": false,
+          "type": {
+            "kind": "int32"
+          },
+          "wire": "validity_months"
+        }
+      ],
+      "subtypes": {}
+    }
+  }
+}
