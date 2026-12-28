@@ -25,7 +25,7 @@
       "api-versions": {
         "2025-04-01": {
           "path": "descriptors/arm.resources/2025-04-01.json",
-          "sha256": "3bc9c72d436965ff379e53c17056b86217aff1447d84549025ff88ddf64ecbc3"
+          "sha256": "7bc6097b2a2c4fe05f7fccab59f48758c109d39f35e895cd9a90449729307306"
         }
       }
     },
@@ -39,17 +39,89 @@
     },
     "keyvault.certificates": {
       "api-versions": {
+        "2025-06-01-preview": {
+          "path": "descriptors/keyvault.certificates/2025-06-01-preview.json",
+          "sha256": "379ea0a5f3fba9748c6a599092510e058166df3381dc86abd679b41fb0a43c31"
+        },
+        "2025-07-01": {
+          "path": "descriptors/keyvault.certificates/2025-07-01.json",
+          "sha256": "153a6dafe841d4c030a5b013fa68cff03b381ee414f09544d3b5a80777cc19e2"
+        },
+        "2026-01-01-preview": {
+          "path": "descriptors/keyvault.certificates/2026-01-01-preview.json",
+          "sha256": "8c4bea094276ea6c6f5f87024c5895e9564e9fe12e44c5f54145c010c5924c51"
+        },
+        "2026-03-01-preview": {
+          "path": "descriptors/keyvault.certificates/2026-03-01-preview.json",
+          "sha256": "69765f5f111d5484619288abfb806b671366a7bb3f274107f5bfe2975bcdd165"
+        },
         "2026-04-01": {
           "path": "descriptors/keyvault.certificates/2026-04-01.json",
           "sha256": "bd1aadff69f1d03710d3accba8cb89d24eb814962f32f13675f83391c95e34a5"
+        },
+        "2026-05-01-preview": {
+          "path": "descriptors/keyvault.certificates/2026-05-01-preview.json",
+          "sha256": "01d02eef2eb0fc7864cb822aefefd9d4e9688ba6c510a2e3c86d9e884731667f"
+        },
+        "2026-07-01-preview": {
+          "path": "descriptors/keyvault.certificates/2026-07-01-preview.json",
+          "sha256": "fb2c4abdfb8b6935003da117fa4b78ec6c1a790d9f0567383283b54029049d5a"
+        },
+        "7.5": {
+          "path": "descriptors/keyvault.certificates/7.5.json",
+          "sha256": "84cd49ac5cb33137744d42d57e43332ed8223828bf608fd7a0b3ed9841987893"
+        },
+        "7.6": {
+          "path": "descriptors/keyvault.certificates/7.6.json",
+          "sha256": "9acb53545b8a79ddac4a09c069244afcea176456ae851d37e258f794159e2de0"
+        },
+        "7.6-preview.2": {
+          "path": "descriptors/keyvault.certificates/7.6-preview.2.json",
+          "sha256": "77e2e8bf36ff0e2b623dd41b428702bfd17ea6e8088e042675c067fde0d4e09f"
         }
       }
     },
     "keyvault.keys": {
       "api-versions": {
+        "2025-06-01-preview": {
+          "path": "descriptors/keyvault.keys/2025-06-01-preview.json",
+          "sha256": "d042cac67a16b372bbbbed7d0515ba24b91e051336d4287a312188658e0f51b5"
+        },
+        "2025-07-01": {
+          "path": "descriptors/keyvault.keys/2025-07-01.json",
+          "sha256": "47be0c0f63fbf838bf786f06ad6a626ef67635f4885a6061553fc28fb1858101"
+        },
+        "2026-01-01-preview": {
+          "path": "descriptors/keyvault.keys/2026-01-01-preview.json",
+          "sha256": "2d235b403f77236d9aab4d53a2c3a60d5ac9375c69416eef75b46e824707ccc7"
+        },
+        "2026-03-01-preview": {
+          "path": "descriptors/keyvault.keys/2026-03-01-preview.json",
+          "sha256": "53ccc016735168768b3d73a462ce1b3fdfaa51e49277eab3fddec314bb7bd831"
+        },
         "2026-04-01": {
           "path": "descriptors/keyvault.keys/2026-04-01.json",
           "sha256": "e8b41926fff590aa8c9ba62a86c4ce18d7c60984c0365706e4f5ee906d7da33d"
+        },
+        "2026-05-01-preview": {
+          "path": "descriptors/keyvault.keys/2026-05-01-preview.json",
+          "sha256": "0d300a966e42103586521eb747eba38bccd2c136b8191157aac872fc9a258d2c"
+        },
+        "2026-07-01-preview": {
+          "path": "descriptors/keyvault.keys/2026-07-01-preview.json",
+          "sha256": "f095b8684c5b222e6752d28b9e022dfc3dbe7db7f7a9382627fd6ac1eaca1f32"
+        },
+        "7.5": {
+          "path": "descriptors/keyvault.keys/7.5.json",
+          "sha256": "aac402a7a3f645b89093c1e7a8cbfb4fb2f23100b05ec7a1d39947574def13ef"
+        },
+        "7.6": {
+          "path": "descriptors/keyvault.keys/7.6.json",
+          "sha256": "804678057301e1730d26537b19caedefc0aedf24cbe76e68236d316016386c78"
+        },
+        "7.6-preview.2": {
+          "path": "descriptors/keyvault.keys/7.6-preview.2.json",
+          "sha256": "91a9fa8296f3e2765940bd98bdaebde89880ec1ccfc2f41eaf10ab8e7fab0813"
         }
       }
     },
