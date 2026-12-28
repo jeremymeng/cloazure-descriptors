@@ -13,7 +13,7 @@
             {:id "arm.resources"
              :source :typespec
              :spec {:repo "Azure/azure-rest-api-specs"
-                    :commit "8d26a90e002e0d93d4f557a1affe5b70d9331458"
+                    :commit "c83f77e196dcd2109f89f9b266ee3ff288a9e40d"
                     :directory "specification/resources/resource-manager/Microsoft.Resources/resources"}
              :api-versions ["2025-04-01"]}
             {:id "documentintelligence"
@@ -29,14 +29,14 @@
                     :commit "da3bbe59ba9d7c03f07679671bbdf2112a86abf0"
                     :directory "specification/keyvault/data-plane/Certificates"}
              :resource-provider-namespace "Microsoft.KeyVault"
-             :api-versions ["2026-04-01"]}
+             :api-versions ["2026-04-01" "2025-06-01-preview" "2025-07-01" "2026-01-01-preview" "2026-03-01-preview" "2026-05-01-preview" "2026-07-01-preview" "7.5" "7.6-preview.2" "7.6"]}
             {:id "keyvault.keys"
              :source :typespec
              :spec {:repo "Azure/azure-rest-api-specs"
                     :commit "da3bbe59ba9d7c03f07679671bbdf2112a86abf0"
                     :directory "specification/keyvault/data-plane/Keys"}
              :resource-provider-namespace "Microsoft.KeyVault"
-             :api-versions ["2026-04-01"]}
+             :api-versions ["2026-04-01" "2025-06-01-preview" "2025-07-01" "2026-01-01-preview" "2026-03-01-preview" "2026-05-01-preview" "2026-07-01-preview" "7.5" "7.6-preview.2" "7.6"]}
             {:id "keyvault.secrets"
              :source :typespec
              :spec {:repo "Azure/azure-rest-api-specs"
